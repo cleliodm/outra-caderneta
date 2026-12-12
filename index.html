@@ -5,19 +5,24 @@
 	<meta name="viewport" content="width=devide-width, initial-scale=1.0">
 	<link rel="shortcut icon" href="images/favicon.ico">
 	<title>outra caderneta | por clélio de melo</title>
-	<link rel="stylesheet" href="styles/style.css">
-	<link rel="stylesheet" href="styles/structure.css">
+	
+	<link rel="stylesheet" href="styles/structure.css" media="all">
+	<link rel="stylesheet" href="styles/structure-small.css" media="screen and (max-width: 820px)">
+	<link rel="stylesheet" href="styles/structure-print.css" media="print">
+
+	<link rel="stylesheet" href="styles/style.css" media="all">
+	<link rel="stylesheet" href="styles/style-print.css" media="print">
 </head>
 
 <body>
 	<div class="frame"> <!-- para criar a CSSgrid e organizar os blocos -->
 		<header>
-			<div id="header-title">
+			<section id="header-title">
 			<h1><a href="index.html">outra caderneta</a></h1>
 			<p><em>por clélio de melo</em></p>
-			</div>
+			</section>
 			
-			<nav id="header-menu" aria-label="menu principal">
+			<nav id="header-nav" aria-label="menu principal">
 				<a href="pages/sobre.html" rel="author">sobre</a>
 				<a href="pages/template-post.html">ensaios</a>
 				<a href="pages/template-post.html">poesia</a>
@@ -26,18 +31,30 @@
 				<a href="pages/blogroll.html">blogroll</a>
 			</nav>
 			
-			<div id="header-options">
-				<form id="fsearch" action="#" method="get" role= "search" autocomplete="off">
-					<input class="field" type="search" name="buscar" size="13">
-					<button type="submit">pesquisar</button>
-					</p>
+			<section id="header-options">
+				<form id="fsearch" action="#" method="get" role="search" autocomplete="off">
+					<input type="search" name="buscar" placeholder="pesquisar..." aria-label="buscar" size="19">
+					<button type="submit" aria-label="pesquisar">
+						<!-- desenho de lupa em vetor: -->
+						<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="butt" aria-hidden="true">
+      					<circle cx="11" cy="11" r="9"></circle>
+      					<line x1="22" y1="23" x2="17.36" y2="17.36"></line>
+						</svg>
+					</button>
 				</form>
+
 				<p class="placeholder">por tags v</p>
-				<form id="fsubscribe" action="#" method="post" autocomplete="off">
-					<input class="field" type="email" name="email" placeholder="receba por e-mail!" required size="15">
-					<button type="submit">assinar</button>
-				</form>
-			</div>
+
+				<div id="header-subscribe">
+					<p>receba atualizações por e-mail (sem spam, juro):</p>
+					<form id="fsubscribe" action="#" method="post" autocomplete="off">
+						<input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required size="15">
+						<button type="submit" aria-label="assinar">assinar</button>
+					</form>
+					<p id="header-rss">ou assine o RSS:
+					<p class="placeholder">RSS</p>
+				</div>
+			</section>
 		</header>
 		
 		<main>
@@ -53,7 +70,7 @@
 						<p>(visualizar modificações)</p>
 					</section>
 				</div>
-				<div class="paper-page">
+				<article class="paper-page">
 					<h2>este é o corpo do post</h2>
 					<p>
 						Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio nobis perferendis voluptatem ab sunt dicta placeat sapiente, necessitatibus labore velit odio, tenetur cum optio nihil modi iste voluptate doloremque id! Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis, possimus repellendus quis vel obcaecati ipsa, minima id, odit aut molestiae facere sapiente rem eius quo cumque officia laudantium repudiandae quam. Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore repellat numquam odio laborum dolorum omnis, nesciunt accusamus assumenda. Vero odit veritatis amet vitae magni sequi! Enim architecto voluptatum ipsum tenetur? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Animi nihil quasi veniam amet at voluptatum et qui recusandae laboriosam cupiditate maxime, perspiciatis sint officiis eaque laudantium assumenda sit, atque dolorem?
@@ -64,8 +81,8 @@
 					<p>
 						Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio nobis perferendis voluptatem ab sunt dicta placeat sapiente, necessitatibus labore velit odio, tenetur cum optio nihil modi iste voluptate doloremque id! Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis, possimus repellendus quis vel obcaecati ipsa, minima id, odit aut molestiae facere sapiente rem eius quo cumque officia laudantium repudiandae quam. Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore repellat numquam odio laborum dolorum omnis, nesciunt accusamus assumenda. Vero odit veritatis amet vitae magni sequi! Enim architecto voluptatum ipsum tenetur? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Animi nihil quasi veniam amet at voluptatum et qui recusandae laboriosam cupiditate maxime, perspiciatis sint officiis eaque laudantium assumenda sit, atque dolorem?
 					</p>
-				</div>
-				<div class="paper-notes"></div>
+				</article>
+				<aside class="paper-notes"></aside>
 			</div>
 		</main>
 

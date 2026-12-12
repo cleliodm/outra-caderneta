@@ -5,8 +5,13 @@
 	<meta name="viewport" content="width=devide-width, initial-scale=1.0">
 	<link rel="shortcut icon" href="../images/favicon.ico">
 	<title>template de post | outra caderneta</title>
-	<link rel="stylesheet" href="../styles/style.css">
-	<link rel="stylesheet" href="../styles/structure.css">
+
+	<link rel="stylesheet" href="../styles/structure.css" media="all">
+	<link rel="stylesheet" href="../styles/structure-small.css" media="screen and (max-width: 820px)">
+	<link rel="stylesheet" href="../styles/structure-print.css" media="print">
+
+	<link rel="stylesheet" href="../styles/style.css" media="all">
+	<link rel="stylesheet" href="..styles/style-print.css" media="print">
 </head>
 
 <body>
@@ -17,7 +22,7 @@
 			<p><em>por clélio de melo</em></p>
 			</div>
 			
-			<nav id="header-menu" aria-label="menu principal">
+			<nav id="header-nav" aria-label="menu principal">
 				<a href="sobre.html" rel="author">sobre</a>
 				<a href="template-post.html">ensaios</a>
 				<a href="template-post.html">poesia</a>
@@ -53,15 +58,16 @@
 						<p>(visualizar modificações)</p>
 					</section>
 				</div>
-				<div class="paper-page">
+				<article class="paper-page">
 					<h2>este é o corpo do post</h2>
 					<p>
 						Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio nobis perferendis voluptatem ab sunt dicta placeat sapiente, necessitatibus labore velit odio, tenetur cum optio nihil modi iste voluptate doloremque id! Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis, possimus repellendus quis vel obcaecati ipsa, minima id, odit aut molestiae facere sapiente rem eius quo cumque officia laudantium repudiandae quam. Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore repellat numquam odio laborum dolorum omnis, nesciunt accusamus assumenda. Vero odit veritatis amet vitae magni sequi! Enim architecto voluptatum ipsum tenetur? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Animi nihil quasi veniam amet at voluptatum et qui recusandae laboriosam cupiditate maxime, perspiciatis sint officiis eaque laudantium assumenda sit, atque dolorem?
 					</p>
-				</div>
-				<div class="paper-notes"><h2>notas</h2>
+				</article>
+				<aside class="paper-notes"><h2>notas</h2>
 					<p>1. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt assumenda eum quidem excepturi veniam hic quod soluta? Fugiat pariatur, quis aliquam eligendi neque inventore eos iusto officiis blanditiis dolor autem.</p>
-					<p>2. Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis, ipsum cum tempora autem rem ad consequuntur ut accusantium quisquam facere ex. Aperiam consectetur sint eaque nesciunt expedita dignissimos vitae laborum.</p></div>
+					<p>2. Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis, ipsum cum tempora autem rem ad consequuntur ut accusantium quisquam facere ex. Aperiam consectetur sint eaque nesciunt expedita dignissimos vitae laborum.</p>
+				</aside>
 			</div>
 		</main>
 

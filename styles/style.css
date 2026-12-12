@@ -1,4 +1,8 @@
-/*	seletores personalizados:
+@charset "UTF-8";
+
+/*	ESTILOS PADRÃO
+
+seletores personalizados:
 	#	= 	id (p/ elemento individual)
 	.	= 	class (p/ vários de elementos)
 	:	= 	pseudo-class (p/ estados especiais, ex.: :hover, :focus)
@@ -6,7 +10,7 @@
 	>	= 	children (elemento interno a outro)
 	--	=	variáveis
 */
-@charset "UTF-8";
+
 @import url("https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Limelight&display=swap"); /* fontes */
 
 :root {	/* raiz da árvore do documento, serve para o arquivo inteiro, variáveis globais */
@@ -30,7 +34,7 @@ body {	/* seletor universal, todos os elementos do body */
 	background-color: var(--color-bkg);
 } */
 
-/*	============== HEADER ================	*/
+/*		HEADER 		*/
 header {
 	box-shadow: 0px 1px 4px #0000004b;	/* desloc. hor., desloc. vert., embaçamento, cor */
 	background-color: var(--color-main);
@@ -43,44 +47,54 @@ header {
 	#header-title a:hover {
 		color: var(--color-bkg);
 	}
-	#header-title a:hover::after, #header-menu a:hover:after { 	/* tira as setinhas aplicadas por padrão em links */
+	#header-title a:hover::after, #header-nav a:hover:after { 	/* tira as setinhas aplicadas por padrão em links */
 		content: none;
 	}
 #header-title p {
 	color: var(--color-emphasis);
 }
-#header-menu a {
+#header-nav a {
 	font: normal 0.95rem/1 var(--font-a);
 	text-decoration: none;
 	color: var(--color-emphasis);
 }
-	#header-menu a:hover {
+	#header-nav a:hover {
 	color: var(--color-bkg);
 	text-decoration: underline 2px;
 	}
+#header-subscribe {
+	font: italic 1rem/1 var(--font-p);
+	color: var(--color-bkg);
+}
+#header-options input {
+	font: normal 1rem/1rem var(--font-p);
+	color: var(--color-emphasis2);
+	background-color: #e6e6e6;
+	padding: 4px;
+	vertical-align: middle;
+}
 #header-options button {
 	font: bold 0.95rem/1rem var(--font-a);
 	text-decoration: none;
 	color: var(--color-emphasis2);
 	background-color: var(--color-emphasis);
-	padding: 4px;
+	padding: 5px;
+	cursor: pointer;
+	vertical-align: middle;
 }
 	#header-options button:hover {
 	color: var(--color-text);
 	background-color: var(--color-bkg);
 	}
-.field {
-	font: normal 1rem/1rem var(--font-p);
-	color: var(--color-emphasis2);
-	background-color: #e6e6e6;
-	padding: 4px;
-	margin: 1px;
+#fsearch button {
+	padding: 4px 14px;
 }
 .placeholder {
 	width: fit-content;
 	background-color: var(--color-emphasis);
-	padding: 4px 10px;
+	padding: 2px 10px;
 	font: bold 0.95rem/1rem var(--font-a);
+	color: var(--color-emphasis2);
 }
 	.placeholder:hover {
 		background-color:var(--color-bkg);
@@ -91,7 +105,7 @@ header {
 		font: 1.8rem/1.25 var(--font-title);
 	}
 }
-/*	============== MAIN ================	*/
+/*		MAIN	*/
 main {
 	background-color: var(--color-bkg);
 }
@@ -110,8 +124,7 @@ main {
 .paper-page h2 {
 	font: 1.6rem/1.1 var(--font-p);
 	color: var(--color-main);
-	margin-bottom: 1.5rem;
-
+	margin-bottom: 1rem;
 }
 .paper-page p {
 	margin-bottom: 1.5rem;
@@ -126,13 +139,13 @@ main {
 .paper-notes p {
 	font: italic 0.9rem var(--font-notes);
 }
-/*	============== FOOTER ================	*/
+/*		FOOTER		*/
  footer {
 	border-top: 1px dashed var(--color-emphasis2);
 	background-color: var(--color-bkg);
 }
 
-/*	============== LINKS ================	*/
+/*		LINKS		*/
 a {
 	font: 0.9rem/1 var(--font-a);
 	color: var(--color-a-internal);
@@ -161,7 +174,7 @@ a[rel~="external"] {
 	a[rel~="external"]:hover::after {
 		content: " ↗" / ""; 	/* a /+"" para leitores de tela ignorarem */
 	}
-/*	============== ETC. ================	*/
+/*		ETC.	*/
 #author {
 	border-top: 1px dashed #161616;
 	display: flex;

@@ -1,0 +1,82 @@
+@charset "UTF-8";
+
+/*	LAYOUT RESPONSIVO (header sobe se TELA < 820px)
+		
+seletores personalizados:
+	#	= 	id (p/ elemento individual)
+	.	= 	class (p/ vários de elementos)
+	:	= 	pseudo-class (p/ estados especiais, ex.: :hover, :focus)
+	::	= 	pseudo-element (p/ parte específica de um elemento, e.: ::before, ::after, ::first-letter)
+	>	= 	children (elemento interno a outro)
+	--	=	variáveis
+*/
+
+.frame {
+	grid-template-columns: minmax(0, 1fr);	/* apenas 1 coluna, ocupando 100%, blindada contra estouro */
+	grid-template-rows: auto 1fr auto;	/* header, depois main, depois footer */
+	grid-template-areas:
+		"header"
+		"main"
+		"footer";
+}
+/*		HEADER		*/
+header {
+	position: static; /* cancela o sticky */ 
+	min-height: auto; /* libera a altura para não cobrir a tela */
+	padding: 12px 16px;
+	display: grid;
+	grid-template-columns: minmax(0, 1.3fr) minmax(min-content, 1fr); /* coluna 1, esq, espaço livre, mas impedindo que espaços longos empurrem o layout */
+	gap: 6px 16px;
+	align-items: start;
+}
+#header-title {
+	grid-column: 2; /* h1 na coluna da direita */
+	grid-row: 1 / span 2; /*h1 e descrição ocupam a altura das duas linhas*/
+	text-align: right;	
+	min-width: 0; /* destrava a coluna pro título quebrar */
+}
+#header-title h1 {
+	margin: 0;
+}
+#header-nav {
+	grid-column: 1;
+	grid-row: 1;
+	margin: 0;
+	padding: 0;
+	gap: 5px 11px;
+}
+#header-options {
+	grid-column: 1;
+	grid-row: 2;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 8px 25px;
+	margin: 0;
+}
+#fsubscribe {
+	margin-top: 0;
+}
+
+/*		MAIN	*/
+main {
+	padding: 24px 12px 40px 12px;
+}
+
+/*	se MAIN < 670px (min. paper-page  [480px] + min. paper-notes [190px])	*/
+@container main-area (max-width: 670px) {
+	.paper, .paper:has(.paper-notes:empty) {
+		--paper-x: 24px; /* reduz o recuo lateral de todos os blocos */
+		width: 100%;
+		max-width: 650px;
+		margin-inline: auto; /* centraliza a folha mesmo com flex-end */
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"paper-header"
+			"paper-page"
+			"paper-notes";
+	}
+	.paper-page, .paper-notes {
+		padding-left: var(--paper-x);
+		padding-right: var(--paper-x);
+	}
+}	

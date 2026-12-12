@@ -5,8 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="shortcut icon" href="../images/favicon.ico">
     <title>blogroll | outra caderneta</title>
-    <link rel="stylesheet" href="../styles/style.css">
-    <link rel="stylesheet" href="../styles/structure.css">
+    
+	<link rel="stylesheet" href="../styles/structure.css" media="all">
+	<link rel="stylesheet" href="../styles/structure-small.css" media="screen and (max-width: 820px)">
+	<link rel="stylesheet" href="../styles/structure-print.css" media="print">
+
+	<link rel="stylesheet" href="../styles/style.css" media="all">
+	<link rel="stylesheet" href="..styles/style-print.css" media="print">
 </head>
 
 <body>
@@ -17,7 +22,7 @@
 			<p><em>por clélio de melo</em></p>
 			</div>
 			
-			<nav id="header-menu" aria-label="menu principal">
+			<nav id="header-nav" aria-label="menu principal">
                 <a href="sobre.html" rel="author">sobre</a>
                 <a href="template-post.html">ensaios</a>
                 <a href="template-post.html">poesia</a>
@@ -53,7 +58,7 @@
 						<p>(visualizar modificações)</p>
 					</section>
 				</div>
-                <div class="paper-page">
+                <article class="paper-page">
                     <p>blogs que recomendo:</p>
                     <ul id="blogroll">
                         <li><a rel="external noopener" target="_blank" href="https://thepavania.wordpress.com/">The Pavania</a></li>
@@ -67,8 +72,8 @@
                         <li><a rel="external noopener" target="_blank" href="https://masmorrasemalucos.blogspot.com/">MASMORRAS E MALUCOS</a></li>
                         <li><a rel="external noopener" target="_blank" href="https://alexsandermusik.art/">Alexsander Musik</a></li>
                     </ul>
-                </div>
-                <div class="paper-notes"></div>
+                </article>
+                <aside class="paper-notes"></aside>
 			</div>
 		</main>
 		
