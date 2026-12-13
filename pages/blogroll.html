@@ -7,42 +7,51 @@
     <title>blogroll | outra caderneta</title>
     
 	<link rel="stylesheet" href="../styles/structure.css" media="all">
-	<link rel="stylesheet" href="../styles/structure-small.css" media="screen and (max-width: 820px)">
-	<link rel="stylesheet" href="../styles/structure-print.css" media="print">
-
 	<link rel="stylesheet" href="../styles/style.css" media="all">
-	<link rel="stylesheet" href="..styles/style-print.css" media="print">
+	<link rel="stylesheet" href="../styles/mobile.css" media="screen and (max-width: 900px)">
+	<link rel="stylesheet" href="../styles/print.css" media="print">
 </head>
 
 <body>
     <div class="frame"> <!-- para criar a CSSgrid e organizar os blocos -->
 		<header>
-			<div id="header-title">
+			<section id="header-title">
 			<h1><a href="../index.html">outra caderneta</a></h1>
-			<p><em>por clélio de melo</em></p>
-			</div>
+			<p>por clélio de melo</p>
+			</section>
 			
 			<nav id="header-nav" aria-label="menu principal">
-                <a href="sobre.html" rel="author">sobre</a>
-                <a href="template-post.html">ensaios</a>
-                <a href="template-post.html">poesia</a>
-                <a href="template-post.html">ficção</a>
-                <a href="template-post.html">blog</a>
-                <a href="blogroll.html">blogroll</a>
+				<a href="sobre.html" rel="author">sobre</a>
+				<a href="template-post.html">ensaios</a>
+				<a href="template-post.html">poesia</a>
+				<a href="template-post.html">ficção</a>
+				<a href="template-post.html">blog</a>
+				<a href="blogroll.html">blogroll</a>
 			</nav>
 			
-			<div id="header-options">
-				<form id="fsearch" action="#" method="get" role= "search" autocomplete="off">
-					<input class="field" type="search" name="buscar" size="13">
-					<button type="submit">pesquisar</button>
-					</p>
+			<section id="header-search">
+				<form id="fsearch" action="#" method="get" role="search" autocomplete="off">
+					<input type="search" name="buscar" placeholder="pesquisar..." aria-label="buscar" size="19">
+					<button type="submit" aria-label="pesquisar">
+						<!-- desenho de lupa em vetor: -->
+						<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="butt" aria-hidden="true">
+      					<circle cx="11" cy="11" r="9"></circle>
+      					<line x1="22" y1="23" x2="17.36" y2="17.36"></line>
+						</svg>
+					</button>
 				</form>
 				<p class="placeholder">por tags v</p>
-				<form id="fsubscribe" action="#" method="post" autocomplete="off">
-					<input class="field" type="email" name="email" placeholder="receba por e-mail!" required size="15">
-					<button type="submit">assinar</button>
+			</section>
+
+			<section class="section-subscribe">
+				<p>receba atualizações por e-mail (sem spam, juro):</p>
+				<form class="fsubscribe" action="#" method="post" autocomplete="off">
+					<input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required size="20">
+					<button type="submit" aria-label="assinar">assinar</button>
 				</form>
-			</div>
+				<p class="section-rss">ou assine o RSS: </p>
+				<p class="placeholder">RSS</p>
+			</section>
 		</header>
 		
 		<main>
@@ -78,8 +87,19 @@
 		</main>
 		
 		<footer>
-		<p><strong>aqui vem o rodapé</strong></p>
-		<p><em>blog sendo criado por clélio de melo, na raça e na ignorância.</em></p>
+			<section id="footer-basic">
+				<p><strong>aqui vem o rodapé</strong></p>
+				<p><em>blog sendo criado por clélio de melo, na raça e na ignorância.</em></p>
+			</section>
+			<section class="section-subscribe">
+				<p>receba atualizações por e-mail (sem spam, juro):</p>
+				<form class="fsubscribe" action="#" method="post" autocomplete="off">
+					<input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required size="20">
+					<button type="submit" aria-label="assinar">assinar</button>
+				</form>
+				<p class="section-rss">ou assine o RSS: </p>
+				<p class="placeholder">RSS</p>
+			</section>
 		</footer>
 	</div>	
 </body>

@@ -1,0 +1,160 @@
+@charset "UTF-8";
+
+/* ===== LAYOUT RESPONSIVO (header sobe se TELA < 900px) =====
+obs.:	
+	celular: 600px a 786x
+	tablet: 786px a 992px
+	desktop: 992px a 1200px
+
+seletores personalizados:
+	#	= 	id (p/ elemento individual)
+	.	= 	class (p/ vários de elementos)
+	:	= 	pseudo-class (p/ estados especiais, ex.: :hover, :focus)
+	::	= 	pseudo-element (p/ parte específica de um elemento, e.: ::before, ::after, ::first-letter)
+	>	= 	children (elemento interno a outro)
+	--	=	variáveis
+*/
+
+.frame {
+	grid-template-columns: minmax(0, 1fr);	/* apenas 1 coluna, ocupando 100%, blindada contra estouro */
+	grid-template-rows: auto 1fr auto;	/* header, depois main, depois footer */
+	grid-template-areas:
+		"header"
+		"main"
+		"footer";
+}
+/* =============== HEADER =============== */
+header {
+	position: static; /* cancela o sticky */ 
+	align-self: stretch; 
+	min-height: auto; /* remove o min-height de 100vh do layout padrão */
+	padding: 14px 18px;
+	display: grid;
+	grid-template-columns: minmax(110px, 1fr) minmax(min-content, max-content);
+	align-items: end;
+	gap: 15px;
+}
+#header-nav { 	
+	grid-column: 1;
+	grid-row: 1;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;  /* espaça ponta a ponta */
+	gap: 6px 15px;
+	padding: 0;
+	margin: 0;
+	min-width: 0;  /* destrava a container flex */
+	max-width: 260px;
+}
+#header-nav a {
+	font-size: 0.95rem;
+}
+#header-title {
+	grid-column: 2;
+	grid-row: 1;  /* título ocupa duas linhas */
+	align-self: start;
+	justify-self: end;
+	text-align: right;
+}
+#header-title h1 {
+	margin: 0;
+	line-height: 1;
+}
+#header-title a {
+	font: 1.6rem/1.1 var(--font-title);
+}
+#header-title p {
+	font-size: 0.9rem;
+	margin: 4px 0 0 0;
+	white-space: nowrap;
+}
+#header-search {   /* bloco de pesquisa */
+	grid-column: 1 / -1;
+	grid-row: 2;
+	display: flex;
+	align-items: center;
+	gap: 35px;
+	min-width: 0;
+}
+#fsearch {    /* só form+button */
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+}
+#header-search #fsearch input {
+	flex: 1;  /* faz o item crescer e encolher dentro do flexbox (flex-grow: 1, flex-shrink: 1 e flex-basis: 0%) */
+	width: 100%;
+	min-width: 0;
+}
+#fsearch button {
+	flex-shrink: 0;
+	min-width: 24px;
+}
+#header-search .placeholder {
+	flex-shrink: 0;
+	white-space: nowrap;  /* proíbe o texto de quebrar */
+	margin: 0;
+}
+
+header .section-subscribe {
+	display: none;
+}
+
+/* ============ MAIN ============= */
+main {
+	padding: 24px 12px 40px 12px;
+}
+
+/* ============ FOOTER ============= */
+footer {
+	padding-left: 40px;
+}
+footer .section-subscribe {  /* bloco todo */
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: right;
+	gap: 6px 15px;
+	margin-top: 30px;
+}
+footer .section-subscribe > p:first-child {  /* texto pedindo o e-mail */
+	margin: 0;
+}
+footer .fsubscribe { /* só form (input+button) */
+	display: flex;
+	align-items: center;
+	flex: 1 1 250px;   /* largura min, max e ideal (flex-grow, flex-shrink e flex-basis) */
+	max-width: 350px;
+	min-width: 0;
+}
+footer .section-subscribe input {
+	flex: 1;
+	height: 32px;
+	min-width: 0;
+}
+footer .section-subscribe button {
+	flex-shrink: 0;
+	height: 32px;
+	width: 80px;
+	min-width: 50px;
+}
+footer .section-rss {
+	flex-basis: 100%;   /* obriga a tentar ocupar toda a linha, empurra pra baixo se já estiver ocupado */
+	margin: 8px 0 0 0;
+}
+
+/* ======= se FRAME < 750px, menu do header fica compacto =======  
+@media (max-width: 750px) {
+	#header-nav {
+		menu sanduíche
+	}
+} */
+
+/* ======= se MAIN < 670px, layout fica compacto ======= */
+@container main-area (max-width: 670px) {
+	.paper, .paper:has(.paper-notes:empty) {
+		--paper-x: 30px;
+	}
+}

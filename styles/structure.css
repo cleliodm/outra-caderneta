@@ -1,6 +1,6 @@
 @charset "UTF-8";
 
-/*	LAYOUT PADRÃO (largura de tela acima de 820px)
+/* ===== LAYOUT PADRÃO (largura de tela acima de 900px) =====
 		
 seletores personalizados:
 	#	= 	id (p/ elemento individual)
@@ -30,16 +30,16 @@ html, body {
 		"footer	header";
 	min-height: 100vh; /* 100% viewport height */
 }
-/* 		HEADER 		*/
+/* =============== HEADER =============== */
 header {
 	grid-area: header;
 	position: sticky; /* gruda na posição ignorando barra de rolagem */
 	bottom: 0; /* trava quando o fundo do header alcançar o fundo da janela */
 	align-self: end;
-	min-height: 100vh; /* ocupa 100% da tela se souber, ou cresce e empurra o scroll */
+	min-height: 100vh;  /* ocupa 100% da tela se souber, ou cresce e empurra o scroll */
 	box-sizing: border-box; /* faz o padding contar dentro dos 100vh, sem estourar a altura */
 	padding: 58px 30px 20px 18px;
-	z-index: 100; /* garante que fique por cima do conteúdo */
+	z-index: 100;  /* garante que fique por cima do conteúdo */
 }
 #header-title h1 {
 	line-height: 2.8rem;
@@ -49,25 +49,57 @@ header {
 	flex-wrap: wrap;
 	justify-content: flex-start;
 	gap: 12px 20px;	
-	margin: 28px 0px 20px 0px;
+	margin: 28px 0px 30px 0px;
 	padding: 0px 20px 0px 0px;
 }
-#header-options {
+#header-search {  /* bloco todo */
 	display: flex;
-	flex-direction: column;
-	margin: 35px 0px;
-	gap: 10px;
+	flex-wrap: wrap;
+	gap: 10px 0;
 }
-#header-subscribe{
+	#fsearch {  /* só form (input+button) */
+		display: flex;
+		align-items: center;
+		width: 100%;
+		max-width: 240px;
+	}
+	#header-search input {
+		flex: 1;
+		height: 32px;
+		min-width: 0;
+	}
+	#header-search button {
+		flex-shrink: 0;
+		height: 32px;
+		width: 45px;
+	}
+header .section-subscribe {  /* bloco todo */
 	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	margin-top: 26px;
+	flex-wrap: wrap;
+	margin-top: 30px;
+	gap: 6px;
 }
-#header-rss {
-	margin-top: 16px;
+	header .fsubscribe { /* só form (input+button) */
+		display: flex;
+		align-items: center;
+		max-width: 260px;
+		margin-bottom: 6px;
+	}
+	header .section-subscribe input {
+		flex: 1;
+		height: 32px;
+		min-width: 0;
+	}
+	header .section-subscribe button {
+		flex-shrink: 0;
+		height: 32px;
+		width: 80px;
+	}
+header .section-rss {
+	width: 100%;	
 }
-/* 		MAIN 	*/
+
+/* ============ MAIN ============= */
 main {
 	container-type: inline-size; /* mede a largura (eixo horizonal) do main para gerar o @container depois */
 	container-name: main-area;
@@ -76,9 +108,9 @@ main {
 	padding: 65px 0px 50px 70px;
 }
 .paper {
-	--paper-x: 60px;	/* padding padrão dos blocos internos */
+	--paper-x: 60px;  /* padding padrão dos blocos internos */
 	display: grid;
-	grid-template-columns: minmax(480px, 650px) minmax(190px, 230px);
+	grid-template-columns: minmax(500px, 650px) minmax(200px, 230px);
 	grid-template-rows: auto 1fr;
 	grid-template-areas: /* desenho visual da grid */
 	"paper-header paper-header" 
@@ -110,7 +142,7 @@ main {
 	padding: 30px var(--paper-x) 50px 15px;
 }
 
-/* 	quando paper.notes = vazio, ceder espaço ao paper-page */
+/* ===== se PAPER-NOTES VAZIO, ceder espaço ao paper-page ===== */
 	.paper-notes:empty {
 		display: none;
 	}
@@ -127,9 +159,31 @@ main {
 		padding-right: var(--paper-x); /* iguala ao padding-left e ao paper-header*/
 		
 	}
-/*		FOOTER		*/
-	footer { /* o mesmo em ambos os layouts */
-	grid-area: footer;
+
+/* ======= se MAIN < 770px, notes vai para baixo ======= */
+@container main-area (max-width: 770px) {
+	.paper, .paper:has(.paper-notes:empty) {
+		--paper-x: 50px; /* reduz o recuo lateral de todos os blocos */
+		width: 100%;
+		max-width: 650px;
+		margin-inline: auto; /* centraliza a folha mesmo com flex-end */
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"paper-header"
+			"paper-page"
+			"paper-notes";
+	}
+	.paper-page, .paper-notes {
+		padding-left: var(--paper-x);
+		padding-right: var(--paper-x);
+	}
+}	
+
+/* =========== FOOTER =========== */
+footer { 
 	text-align: right;
-	padding: 30px 40px 70px 10px;
+	padding: 30px 40px 70px 70px;
+}
+footer .section-subscribe {  /* bloco todo */
+	display: none;
 }
