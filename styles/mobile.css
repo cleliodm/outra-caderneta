@@ -30,28 +30,27 @@ header {
 	min-height: auto; /* remove o min-height de 100vh do layout padrão */
 	padding: 14px 18px;
 	display: grid;
-	grid-template-columns: minmax(110px, 1fr) minmax(min-content, max-content);
+	grid-template-columns: minmax(46px, 1fr) minmax(min-content, max-content);
 	align-items: end;
-	gap: 15px;
+	gap: 15px 18px;
 }
 #header-nav { 	
 	grid-column: 1;
 	grid-row: 1;
 	display: flex;
-	flex-wrap: wrap;
 	justify-content: space-between;  /* espaça ponta a ponta */
-	gap: 6px 15px;
-	padding: 0;
+	gap: 15px;
+	padding: 5px 0 0 0;
 	margin: 0;
 	min-width: 0;  /* destrava a container flex */
-	max-width: 260px;
+	max-width: 440px;
 }
 #header-nav a {
 	font-size: 0.95rem;
 }
 #header-title {
 	grid-column: 2;
-	grid-row: 1;  /* título ocupa duas linhas */
+	grid-row: 1 / 3;  
 	align-self: start;
 	justify-self: end;
 	text-align: right;
@@ -61,7 +60,7 @@ header {
 	line-height: 1;
 }
 #header-title a {
-	font: 1.6rem/1.1 var(--font-title);
+	font: 1.6rem/1 var(--font-title);
 }
 #header-title p {
 	font-size: 0.9rem;
@@ -106,7 +105,49 @@ header .section-subscribe {
 main {
 	padding: 24px 12px 40px 12px;
 }
-
+/* ======= se VIEWPORT < 515px, nav sanduíche ======= */
+@media (max-width: 515px) {
+	header {
+		position: relative;  /* faz header inteiro ser referência */
+		gap: 9px 15px;
+	}
+	#header-nav-wrapper {
+		position: static;  /* menu ignora o wrapper e segue o <header> */
+		grid-column: 1;
+		grid-row: 1 / 3;
+		display: inline-flex;
+		align-items: center;
+		padding-left: 1px;
+	}
+	#header-nav-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0 0.5rem;
+	}
+	#header-nav {
+		display: none;
+		flex-direction: row;  /* todos na mesma linha */
+    	justify-content: space-around;
+		flex-wrap: wrap;
+		position: absolute;   /* flutua sem empurrar o header */
+    	top: 100%;   /* cola na base do header */
+    	left: 0;   /* começa na esquerda */
+    	width: 100%;
+    	z-index: 100; /* garante que fique por cima do resto do site */
+	}
+	#header-nav.aberto { /* javascript */
+		display: flex;
+	}
+	#header-nav a {
+		display: inline-block;
+		padding: 0.75rem 0.5rem;
+	}
+	#header-search {   /* bloco de pesquisa */
+		grid-column: 1 / -1;
+		grid-row: 3;
+	}
+}
 /* ============ FOOTER ============= */
 footer {
 	padding-left: 40px;
@@ -143,18 +184,4 @@ footer .section-subscribe button {
 footer .section-rss {
 	flex-basis: 100%;   /* obriga a tentar ocupar toda a linha, empurra pra baixo se já estiver ocupado */
 	margin: 8px 0 0 0;
-}
-
-/* ======= se FRAME < 750px, menu do header fica compacto =======  
-@media (max-width: 750px) {
-	#header-nav {
-		menu sanduíche
-	}
-} */
-
-/* ======= se MAIN < 670px, layout fica compacto ======= */
-@container main-area (max-width: 670px) {
-	.paper, .paper:has(.paper-notes:empty) {
-		--paper-x: 30px;
-	}
 }

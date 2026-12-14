@@ -18,7 +18,7 @@ seletores personalizados:
 	--color-bkg: #aaaaaa;
 	--color-text: #161616;
 	--color-emphasis: #e6e6e6;
-	--color-emphasis2: #3f3430;
+	--color-emphasis2: #615754;
 	--color-a-internal: #794735;
 	--color-a-external: #794735;
 	
@@ -55,6 +55,9 @@ header {
 #header-title p {
 	color: var(--color-emphasis);
 }
+#header-nav {
+	background-color: var(--color-main);
+}
 #header-nav a {
 	font: normal 0.95rem/1 var(--font-a);
 	text-decoration: none;
@@ -64,17 +67,26 @@ header {
 	color: var(--color-bkg);
 	text-decoration: underline 2px;
 	}
-#header-search button, .section-subscribe button, .placeholder {
-	font: bold 0.9rem/1rem var(--font-a);
+#header-search button, .section-subscribe button, .placeholder, header button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font: bold 0.9rem var(--font-a);
 	text-decoration: none;
-	color: var(--color-emphasis2);
+	color: var(--color-main);
 	background-color: var(--color-emphasis);
-	padding: 4px 8px;
 	cursor: pointer;
+	border: 2px solid transparent;
 }
-	#header-search button:hover, .section-subscribe button:hover, .placeholder:hover {
+.placeholder {   /* TEMP, botões */
+	padding: 4px 15px;
+}
+	#header-search button:hover, .section-subscribe button:hover, .placeholder:hover, header button:hover {
 		color: var(--color-emphasis);
-		background-color: var(--color-text);
+		background-color: var(--color-emphasis2);
+		border: 1px dashed var(--color-bkg);
+		border: 2px dashed var(--color-bkg);
+		
 	}
 /* ============ MAIN ============= */
 main {
@@ -85,7 +97,7 @@ main {
 	box-shadow: 0px 1px 4px #0000004b;
 }
 .paper-header {
-	border-bottom: 1px solid var(--color-emphasis2);
+	border-bottom: 1px solid var(--color-main);
 	background-color: var(--color-emphasis);
 }
 .paper-header h1 {
@@ -112,7 +124,7 @@ main {
 }
 /* =========== FOOTER =========== */
  footer {
-	border-top: 1px dashed var(--color-emphasis2);
+	border-top: 1px dashed var(--color-main);
 	background-color: var(--color-bkg);
 }
 

@@ -43,7 +43,14 @@ header {
 }
 #header-title h1 {
 	line-height: 2.8rem;
-	}
+}
+#header-nav-wrapper {
+	position: relative;
+	/* display: none; */
+}
+#header-nav-button {
+	display: none;
+}
 #header-nav {
 	display: flex;
 	flex-wrap: wrap;
@@ -178,6 +185,13 @@ main {
 		padding-right: var(--paper-x);
 	}
 }	
+
+/* ======= se MAIN < 670px, layout + compacto ======= */
+@container main-area (max-width: 670px) {
+	.paper, .paper:has(.paper-notes:empty) {
+		--paper-x: 30px;
+	}
+}
 
 /* =========== FOOTER =========== */
 footer { 
