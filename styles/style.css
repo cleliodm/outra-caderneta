@@ -19,6 +19,7 @@ seletores personalizados:
 	--color-text: #161616;
 	--color-emphasis: #e6e6e6;
 	--color-emphasis2: #615754;
+	--color-emphasis3: #d6d6d6;
 	--color-a-internal: #794735;
 	--color-a-external: #794735;
 	
@@ -67,7 +68,7 @@ header {
 	color: var(--color-bkg);
 	text-decoration: underline 2px;
 	}
-#header-search button, .section-subscribe button, .placeholder, header button {
+header button, header .placeholder {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -78,13 +79,12 @@ header {
 	cursor: pointer;
 	border: 2px solid transparent;
 }
-.placeholder {   /* TEMP, botões */
+#tag-button, header .placeholder {   /* TEMP, botões */
 	padding: 4px 15px;
 }
-	#header-search button:hover, .section-subscribe button:hover, .placeholder:hover, header button:hover {
+	header button:hover, header .placeholder:hover {
 		color: var(--color-emphasis);
 		background-color: var(--color-emphasis2);
-		border: 1px dashed var(--color-bkg);
 		border: 2px dashed var(--color-bkg);
 		
 	}
@@ -127,7 +127,21 @@ main {
 	border-top: 1px dashed var(--color-main);
 	background-color: var(--color-bkg);
 }
-
+footer button, footer .placeholder, footer button {
+	color: var(--color-emphasis);
+	background-color: var(--color-main);
+	font: bold 0.9rem var(--font-a);
+	cursor: pointer;
+}
+footer .placeholder {   /* TEMP, botões */
+	padding: 4px 15px;
+}
+	footer button:hover, footer .placeholder:hover {
+		color: var(--color-main);
+		background-color: var(--color-emphasis3);
+		border: 2px dashed var(--color-main);
+		
+	}
 /* =========== LINKS =========== */
 a {
 	font: 0.9rem/1 var(--font-a);

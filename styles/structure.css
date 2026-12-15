@@ -44,22 +44,21 @@ header {
 #header-title h1 {
 	line-height: 2.8rem;
 }
-#header-nav-wrapper {
+#nav-wrapper, #nav-search-wrapper {
 	position: relative;
-	/* display: none; */
 }
-#header-nav-button {
-	display: none;
-}
-#header-nav {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: flex-start;
-	gap: 12px 20px;	
-	margin: 28px 0px 30px 0px;
-	padding: 0px 20px 0px 0px;
-}
-#header-search {  /* bloco todo */
+	#nav-button, #search-button {
+		display: none;
+	}
+	#header-nav {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		gap: 12px 20px;	
+		margin: 28px 0px 30px 0px;
+		padding: 0px 20px 0px 0px;
+	}
+#search-wrapper {  /* bloco todo */
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px 0;
@@ -70,36 +69,40 @@ header {
 		width: 100%;
 		max-width: 240px;
 	}
-	#header-search input {
+	#search-wrapper input {
 		flex: 1;
-		height: 32px;
+		height: 30px;
 		min-width: 0;
 	}
-	#header-search button {
+	#search-wrapper button {
 		flex-shrink: 0;
-		height: 32px;
+		height: 30px;
 		width: 45px;
 	}
-header .section-subscribe {  /* bloco todo */
+#tag-wrapper {
+	padding-top: 15px;
+	width: 100%;
+}
+.section-subscribe {  /* bloco todo */
 	display: flex;
 	flex-wrap: wrap;
 	margin-top: 30px;
-	gap: 6px;
+	gap: 5px;
 }
-	header .fsubscribe { /* só form (input+button) */
+	.fsubscribe { /* só form (input+button) */
 		display: flex;
 		align-items: center;
 		max-width: 260px;
 		margin-bottom: 6px;
 	}
-	header .section-subscribe input {
+	.section-subscribe input {
 		flex: 1;
-		height: 32px;
+		height: 30px;
 		min-width: 0;
 	}
-	header .section-subscribe button {
+	.section-subscribe button {
 		flex-shrink: 0;
-		height: 32px;
+		height: 30px;
 		width: 80px;
 	}
 header .section-rss {

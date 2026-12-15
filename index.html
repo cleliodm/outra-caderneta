@@ -22,11 +22,12 @@
 			<p>por clélio de melo</p>
 			</section>
 			
-			<div id="header-nav-wrapper">
-				<button id="header-nav-button" type="button" aria-label="abrir-menu" aria-expanded="false" aria-controls="header-nav"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+			<section id="nav-wrapper">
+				<button id="nav-button" type="button" aria-label="abrir menu" aria-expanded="false" aria-controls="header-nav"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
 					<!-- google icon de menu: -->
 					<span class="material-symbols-outlined" aria-hidden="true">menu</span>
 				</button>
+
 				<nav id="header-nav" aria-label="menu principal">
 					<a href="pages/sobre.html" rel="author">sobre</a>
 					<a href="pages/template-post.html">ensaios</a>
@@ -35,9 +36,14 @@
 					<a href="pages/template-post.html">blog</a>
 					<a href="pages/blogroll.html">blogroll</a>
 				</nav>
-			</div>
+			</section>
 			
-			<section id="header-search">
+			<section id="search-wrapper">
+				<button id="search-button" type="button" aria-label="abrir pesquisa" aria-expanded="false" aria-controls="fsearch"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+					<!-- google icon de lupa: -->
+					<span class="material-symbols-outlined" aria-hidden="true">search</span>
+				</button>
+
 				<form id="fsearch" action="#" method="get" role="search" autocomplete="off">
 					<input type="search" name="buscar" placeholder="pesquisar..." aria-label="buscar" size="30">
 					<button type="submit" aria-label="pesquisar">
@@ -45,7 +51,16 @@
 						<span class="material-symbols-outlined" aria-hidden="true">search</span>
 					</button>
 				</form>
-				<p class="placeholder">por tags v</p>
+			</section>	
+			
+			<section id="tag-wrapper">
+				<button id="tag-button" type="button" aria-label="lista de tags" aria-expanded="false" aria-controls="tag-list"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+					por tags
+				</button>
+				
+				<ul id="tag-list" hidden> <!-- fica hidden porque menu fechado por padrão -->
+					<li><a href="#">várias tags</a></li>
+				</ul>
 			</section>
 
 			<section class="section-subscribe">
@@ -80,9 +95,6 @@
 					<p>
 						Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio nobis perferendis voluptatem ab sunt dicta placeat sapiente, necessitatibus labore velit odio, tenetur cum optio nihil modi iste voluptate doloremque id! Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis, possimus repellendus quis vel obcaecati ipsa, minima id, odit aut molestiae facere sapiente rem eius quo cumque officia laudantium repudiandae quam. Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore repellat numquam odio laborum dolorum omnis, nesciunt accusamus assumenda. Vero odit veritatis amet vitae magni sequi! Enim architecto voluptatum ipsum tenetur? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Animi nihil quasi veniam amet at voluptatum et qui recusandae laboriosam cupiditate maxime, perspiciatis sint officiis eaque laudantium assumenda sit, atque dolorem?
 					</p>
-					<p>
-						Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio nobis perferendis voluptatem ab sunt dicta placeat sapiente, necessitatibus labore velit odio, tenetur cum optio nihil modi iste voluptate doloremque id! Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis, possimus repellendus quis vel obcaecati ipsa, minima id, odit aut molestiae facere sapiente rem eius quo cumque officia laudantium repudiandae quam. Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore repellat numquam odio laborum dolorum omnis, nesciunt accusamus assumenda. Vero odit veritatis amet vitae magni sequi! Enim architecto voluptatum ipsum tenetur? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Animi nihil quasi veniam amet at voluptatum et qui recusandae laboriosam cupiditate maxime, perspiciatis sint officiis eaque laudantium assumenda sit, atque dolorem?
-					</p>
 				</article>
 				<aside class="paper-notes"></aside>
 			</div>
@@ -108,20 +120,20 @@
 	<!--  ======== JAVA! ======= -->
 	<script>
 		//	cria na memória uma constante de dado nome varre o html buscando uma tag de id exato para associar a essa constante:
-		const wrapperMenu = document.getElementById('header-nav-wrapper');
-		const btnMenu = document.getElementById('header-nav-button');
+		const wrapperMenu = document.getElementById('nav-wrapper');
+		const btnMenu = document.getElementById('nav-button');
 		const navMenu = document.getElementById('header-nav');
 
 		//	fica "ouvindo um elemeto" na espera de uma ação (aqui, um clique) e diz o que fazer quando ela acontecer, que é o que está dentro dos {} em "() => {}":
 		btnMenu.addEventListener('click', () => {
  			//	toggle booleano (true/false) para a constante "estaAberto", a depender de se "navMenu" (tag header-nav) contém a classe "aberto": se tiver, ele remove, se não tiver, ele adiciona:
 			const estaAberto = navMenu.classList.toggle('aberto');
-			// atualizações dos campos "aria-label" e "aria-extended" do btnMenu (header-nav-button) para informar se o menu está aberto ou não;
+			// atualizações dos campos "aria-label" e "aria-extended" do btnMenu (nav-button) para informar se o menu está aberto ou não;
   			btnMenu.setAttribute('aria-expanded', estaAberto);
 	  		btnMenu.setAttribute('aria-label', estaAberto ? 'fechar menu' : 'abrir menu');
 		});
 		
-		// quando um clique acontece no document inteiro (o html), "evento.target" informa qual elemento recebeu o clique. aqui, o ".contains(...)" pergunta à "wrapperMenu" (header-nav-wrapper, a <div> pai) se o clique ocorreu dentro dela (booleano), e o ! inverte o resultado:
+		// quando um clique acontece no document inteiro (o html), "evento.target" informa qual elemento recebeu o clique. aqui, o ".contains(...)" pergunta à "wrapperMenu" (nav-wrapper, a <div> pai) se o clique ocorreu dentro dela (booleano), e o ! inverte o resultado:
 		document.addEventListener('click', (evento) => {
 			//	se (...) for verdadeiro (aqui, se o clique não foi dentro do wrapper), executa o bloco {...}: força o fechamento do menu e atualiza os aria-expanded e aria-label. 
 			if (!wrapperMenu.contains(evento.target)) {
