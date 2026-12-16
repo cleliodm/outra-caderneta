@@ -16,54 +16,72 @@
 <body>
     <div class="frame"> <!-- para criar a CSSgrid e organizar os blocos -->
 		<header>
-			<section id="header-title">
+			<div id="header-title">
 			<h1><a href="../index.html">outra caderneta</a></h1>
 			<p>por clélio de melo</p>
-			</section>
+			</div>
 			
-			<nav id="header-nav" aria-label="menu principal">
-				<a href="sobre.html" rel="author">sobre</a>
-				<a href="template-post.html">ensaios</a>
-				<a href="template-post.html">poesia</a>
-				<a href="template-post.html">ficção</a>
-				<a href="template-post.html">blog</a>
-				<a href="blogroll.html">blogroll</a>
-			</nav>
+			<div id="nav-wrapper">
+				<button id="nav-button" type="button" aria-label="abrir menu" aria-expanded="false" aria-controls="header-nav"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+					<!-- google icon de menu: -->
+					<span class="material-symbols-outlined" aria-hidden="true">menu</span>
+				</button>
+				<nav id="header-nav" aria-label="menu principal">
+					<a href="sobre.html" rel="author">sobre</a>
+					<a href="template-post.html">ensaios</a>
+					<a href="template-post.html">poesia</a>
+					<a href="template-post.html">ficção</a>
+					<a href="template-post.html">blog</a>
+					<a href="blogroll.html">blogroll</a>
+				</nav>
+			</div>
 			
-			<section id="search-wrapper">
+			<div id="search-wrapper">
+				<button id="search-button" type="button" aria-label="abrir pesquisa" aria-expanded="false" aria-controls="fsearch"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+					<!-- google icon de lupa: -->
+					<span class="material-symbols-outlined" aria-hidden="true">search</span>
+				</button>
 				<form id="fsearch" action="#" method="get" role="search" autocomplete="off">
-					<input type="search" name="buscar" placeholder="pesquisar..." aria-label="buscar" size="19">
+					<input type="search" name="buscar" placeholder="pesquisar..." aria-label="buscar">
 					<button type="submit" aria-label="pesquisar">
 						<!-- google icon de lupa: -->
 						<span class="material-symbols-outlined" aria-hidden="true">search</span>
 					</button>
 				</form>
-				<p class="placeholder">por tags v</p>
-			</section>
+			</div>	
+			
+			<div id="tag-wrapper">
+				<button id="tag-button" type="button" aria-label="lista de tags" aria-expanded="false" aria-controls="tag-list"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+					por tags
+				</button>
+				<ul id="tag-list"> 
+					<li><a href="#">várias tags</a></li>
+				</ul>
+			</div>
 
-			<section class="section-subscribe">
+			<div class="div-subscribe">
 				<p>receba atualizações por e-mail (sem spam, juro):</p>
 				<form class="fsubscribe" action="#" method="post" autocomplete="off">
-					<input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required size="20">
+					<input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required>
 					<button type="submit" aria-label="assinar">assinar</button>
 				</form>
-				<p class="section-rss">ou assine o RSS: </p>
+				<p class="div-rss">ou assine o RSS: </p>
 				<p class="placeholder">RSS</p>
-			</section>
+			</div>
 		</header>
 		
 		<main>
 			<div class="paper">
 				<div class="paper-header">
-					<section>
+					<div>
 						<h1>blogroll</h1>
-                    </section>
-					<section id="paper-header-info">
+                    </div>
+					<div id="paper-header-info">
 						<p><strong>página</strong></p>
 						<p>(data de criação)</p>
 						<p>(última modificação)</p>
 						<p>(visualizar modificações)</p>
-					</section>
+					</div>
 				</div>
                 <article class="paper-page">
                     <p>blogs que recomendo:</p>
@@ -85,19 +103,19 @@
 		</main>
 		
 		<footer>
-			<section id="footer-basic">
+			<div id="footer-basic">
 				<p><strong>aqui vem o rodapé</strong></p>
 				<p><em>blog sendo criado por clélio de melo, na raça e na ignorância.</em></p>
-			</section>
-			<section class="section-subscribe">
+			</div>
+			<div class="div-subscribe">
 				<p>receba atualizações por e-mail (sem spam, juro):</p>
 				<form class="fsubscribe" action="#" method="post" autocomplete="off">
 					<input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required size="20">
 					<button type="submit" aria-label="assinar">assinar</button>
 				</form>
-				<p class="section-rss">ou assine o RSS: </p>
+				<p class="div-rss">ou assine o RSS: </p>
 				<p class="placeholder">RSS</p>
-			</section>
+			</div>
 		</footer>
 	</div>	
 </body>

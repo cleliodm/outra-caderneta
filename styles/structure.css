@@ -17,7 +17,8 @@ seletores personalizados:
 	padding: 0;
 	border: 1px dashed rgb(163, 1, 150); /* TEMP */ 
 }
-html, body {
+html,
+body {
 	border: 0px;
 }
 
@@ -44,7 +45,9 @@ header {
 #header-title h1 {
 	line-height: 2.8rem;
 }
-#nav-wrapper, #nav-search-wrapper {
+#nav-wrapper,
+#search-wrapper,
+#tag-wrapper {
 	position: relative;
 }
 	#nav-button, #search-button {
@@ -55,8 +58,8 @@ header {
 		flex-wrap: wrap;
 		justify-content: flex-start;
 		gap: 12px 20px;	
-		margin: 28px 0px 30px 0px;
-		padding: 0px 20px 0px 0px;
+		margin: 28px 0 30px 0;
+		padding: 0 20px 0 0;
 	}
 #search-wrapper {  /* bloco todo */
 	display: flex;
@@ -69,12 +72,12 @@ header {
 		width: 100%;
 		max-width: 240px;
 	}
-	#search-wrapper input {
+	#fsearch input {
 		flex: 1;
 		height: 30px;
 		min-width: 0;
 	}
-	#search-wrapper button {
+	#fsearch button {
 		flex-shrink: 0;
 		height: 30px;
 		width: 45px;
@@ -83,7 +86,24 @@ header {
 	padding-top: 15px;
 	width: 100%;
 }
-.section-subscribe {  /* bloco todo */
+	#tag-list {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 100%;
+		box-sizing: border-box;
+		list-style: none;
+		margin: 6px 0 0 0;
+		padding: 10px;
+		background-color: var(--color-emphasis2);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+		z-index: 110;
+	}
+	#tag-list.aberto {
+		display: block;
+	}
+.div-subscribe {  /* bloco todo */
 	display: flex;
 	flex-wrap: wrap;
 	margin-top: 30px;
@@ -95,17 +115,17 @@ header {
 		max-width: 260px;
 		margin-bottom: 6px;
 	}
-	.section-subscribe input {
+	.div-subscribe input {
 		flex: 1;
 		height: 30px;
 		min-width: 0;
 	}
-	.section-subscribe button {
+	.div-subscribe button {
 		flex-shrink: 0;
 		height: 30px;
 		width: 80px;
 	}
-header .section-rss {
+header .div-rss {
 	width: 100%;	
 }
 
@@ -172,7 +192,8 @@ main {
 
 /* ======= se MAIN < 770px, notes vai para baixo ======= */
 @container main-area (max-width: 770px) {
-	.paper, .paper:has(.paper-notes:empty) {
+	.paper,
+	.paper:has(.paper-notes:empty) {
 		--paper-x: 50px; /* reduz o recuo lateral de todos os blocos */
 		width: 100%;
 		max-width: 650px;
@@ -183,7 +204,8 @@ main {
 			"paper-page"
 			"paper-notes";
 	}
-	.paper-page, .paper-notes {
+	.paper-page,
+	.paper-notes {
 		padding-left: var(--paper-x);
 		padding-right: var(--paper-x);
 	}
@@ -191,7 +213,8 @@ main {
 
 /* ======= se MAIN < 670px, layout + compacto ======= */
 @container main-area (max-width: 670px) {
-	.paper, .paper:has(.paper-notes:empty) {
+	.paper,
+	.paper:has(.paper-notes:empty) {
 		--paper-x: 30px;
 	}
 }
@@ -201,6 +224,6 @@ footer {
 	text-align: right;
 	padding: 30px 40px 70px 70px;
 }
-footer .section-subscribe {  /* bloco todo */
+footer .div-subscribe {  /* bloco todo */
 	display: none;
 }

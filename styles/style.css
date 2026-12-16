@@ -50,7 +50,8 @@ header {
 	#header-title a:hover {
 		color: var(--color-bkg);
 	}
-	#header-title a:hover::after, #header-nav a:hover:after { 	/* tira as setinhas aplicadas por padrão em links */
+	#header-title a:hover::after,
+	#header-nav a:hover:after { 	/* tira as setinhas aplicadas por padrão em links */
 		content: none;
 	}
 #header-title p {
@@ -68,7 +69,8 @@ header {
 	color: var(--color-bkg);
 	text-decoration: underline 2px;
 	}
-header button, header .placeholder {
+header button,
+header .placeholder {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -79,7 +81,8 @@ header button, header .placeholder {
 	cursor: pointer;
 	border: 2px solid transparent;
 }
-#tag-button, header .placeholder {   /* TEMP, botões */
+#tag-button,
+header .placeholder {   /* TEMP, botões */
 	padding: 4px 15px;
 }
 	header button:hover, header .placeholder:hover {
@@ -104,6 +107,11 @@ main {
 	font: bold	1.8rem/1.1 var(--font-p);
 	color: var(--color-main);
 }
+.paper-header-info {
+	display: inline-flex;
+	gap: 5px;
+	align-items: end;
+}
 .paper-page h2 {
 	font: 1.6rem/1.1 var(--font-p);
 	color: var(--color-main);
@@ -122,12 +130,26 @@ main {
 .paper-notes p {
 	font: italic 0.9rem var(--font-notes);
 }
+main .placeholder {
+	color: var(--color-emphasis);
+	background-color: var(--color-main);
+	font: normal 0.9rem var(--font-a);
+	cursor: pointer;
+	padding: 4px 8px;
+}
+	main .placeholder:hover {
+		color: var(--color-main);
+		background-color: var(--color-emphasis3);
+		border: 2px dashed var(--color-main);
+	}
+	
 /* =========== FOOTER =========== */
- footer {
+footer {
 	border-top: 1px dashed var(--color-main);
 	background-color: var(--color-bkg);
 }
-footer button, footer .placeholder, footer button {
+footer button,
+footer .placeholder {
 	color: var(--color-emphasis);
 	background-color: var(--color-main);
 	font: bold 0.9rem var(--font-a);
@@ -136,11 +158,11 @@ footer button, footer .placeholder, footer button {
 footer .placeholder {   /* TEMP, botões */
 	padding: 4px 15px;
 }
-	footer button:hover, footer .placeholder:hover {
+	footer button:hover,
+	footer .placeholder:hover {
 		color: var(--color-main);
 		background-color: var(--color-emphasis3);
 		border: 2px dashed var(--color-main);
-		
 	}
 /* =========== LINKS =========== */
 a {
