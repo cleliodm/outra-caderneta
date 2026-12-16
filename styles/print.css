@@ -1,0 +1,14 @@
+@charset "UTF-8";
+
+/*	LAYOUT PARA IMPRESSÃO
+
+seletores personalizados:
+	#	= 	id (p/ elemento individual)
+	.	= 	class (p/ vários de elementos)
+	:	= 	pseudo-class (p/ estados especiais, ex.: :hover, :focus)
+	::	= 	pseudo-element (p/ parte específica de um elemento, e.: ::before, ::after, ::first-letter)
+	>	= 	children (elemento interno a outro)
+	--	=	variáveis
+*/
+
+
