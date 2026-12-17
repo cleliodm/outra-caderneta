@@ -1,0 +1,233 @@
+@charset "UTF-8";
+
+/* ===== LAYOUT RESPONSIVO (header sobe se TELA < 900px) =====
+obs.:	
+	celular: 600px a 786x
+	tablet: 786px a 992px
+	desktop: 992px a 1200px
+
+seletores personalizados:
+	#	= 	id (p/ elemento individual)
+	.	= 	class (p/ vários de elementos)
+	:	= 	pseudo-class (p/ estados especiais, ex.: :hover, :focus)
+	::	= 	pseudo-element (p/ parte específica de um elemento, e.: ::before, ::after, ::first-letter)
+	>	= 	children (elemento interno a outro)
+	--	=	variáveis
+*/
+
+@media screen and (max-width: 900px) {
+	.frame {
+		grid-template-columns: minmax(0, 1fr);	/* apenas 1 coluna, ocupando 100%, blindada contra estouro */
+		grid-template-rows: auto 1fr auto;	/* header, depois main, depois footer */
+		grid-template-areas:
+			"header"
+			"main"
+			"footer";
+	}
+	/* =============== HEADER =============== */
+	header {
+		position: static; /* cancela o sticky */ 
+		align-self: stretch; 
+		min-height: auto; /* remove o min-height de 100vh do layout padrão */
+		padding: 10px 22px;
+		display: grid;
+		grid-template-columns: 1fr auto auto;
+		grid-template-rows: auto auto;
+		align-items: center;
+		gap: 12px 22px;
+	}
+	#header-title {
+		grid-column: 3;
+		grid-row: 1 / 3;  
+		text-align: right;
+		align-self: start;
+	}
+		#header-title h1 {
+			margin: 0;
+			line-height: 1;
+		}
+		#header-title a {
+			font: 1.6rem/1 var(--font-title);
+		}
+		#header-title p {
+			font-size: 0.9rem;
+			margin: 4px 0 0 0;
+			white-space: nowrap;
+		}
+	#nav-wrapper {
+		grid-column: 1 / 3;
+		grid-row: 1;
+	}
+		#header-nav { 	
+			justify-content: space-between;  /* espaça ponta a ponta */
+			gap: 15px;
+			padding: 0;
+			margin: 0;
+		}
+		#header-nav a {
+			font-size: 0.95rem;
+		}
+	#search-wrapper {   /* bloco de pesquisa */
+		grid-column: 1;
+		grid-row: 2;
+	}
+		#fsearch {    /* só form+button */
+			max-width: none;
+		}
+	#tag-wrapper {
+		grid-column: 2;
+		grid-row: 2;
+		width: auto;
+		padding-top: 0;
+		white-space: nowrap;  /* proíbe o texto de quebrar */
+	}
+		#tag-list {
+			position: absolute;
+			top: 100%;
+			right: 0;
+			min-width: 180px;
+			margin-top: 6px;
+			z-index: 100;
+		}
+
+	header .div-subscribe {
+		display: none;
+	}
+
+	/* ============ MAIN ============= */
+	main {
+		padding: 24px 12px 40px 12px;
+	}
+	/* ============ FOOTER ============= */
+	footer {
+		padding-left: 40px;
+	}
+	footer .div-subscribe {  /* bloco todo */
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: right;
+		gap: 6px 15px;
+		margin-top: 30px;
+	}
+	footer .div-subscribe > p:first-child {  /* texto pedindo o e-mail */
+		margin: 0;
+	}
+	footer .fsubscribe { /* só form (input+button) */
+		display: flex;
+		align-items: center;
+		flex: 1 1 250px;   /* largura min, max e ideal (flex-grow, flex-shrink e flex-basis) */
+		max-width: 350px;
+		min-width: 0;
+	}
+	footer .div-subscribe input {
+		flex: 1;
+		height: 30px;
+		min-width: 0;
+	}
+	footer .div-subscribe button {
+		flex-shrink: 0;
+		height: 30px;
+		width: 80px;
+		min-width: 50px;
+	}
+	footer .div-rss {
+		flex-basis: 100%;   /* obriga a tentar ocupar toda a linha, empurra pra baixo se já estiver ocupado */
+		margin: 8px 0 0 0;
+	}
+}
+/* ======= se VIEWPORT < 515px, nav sanduíche ======= */
+@media (max-width: 515px) {
+	header {
+		position: relative;  /* faz header inteiro ser referência */
+		grid-template-columns: auto auto auto 1fr;
+		grid-template-rows: auto;
+		align-items: end;
+		padding: 14px 18px;
+		gap: 8px;
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+	#nav-wrapper,
+	#search-wrapper,
+	#tag-wrapper {
+		position: static;  /* menu ignora o wrapper e segue o <header> */
+		grid-row: 1;
+		display: inline-flex;
+		align-items: end;
+	}
+	#nav-wrapper { grid-column: 1;}
+	#search-wrapper { grid-column: 2;}
+	#tag-wrapper { grid-column: 3;}
+
+	#header-title {
+		grid-column: 4;
+		grid-row: 1;
+		padding-left: 8px;
+		min-width: 0;
+	}
+		#header-title a {
+			font-size: 1.35rem; /* reduz o título no celular */
+		}
+		#header-title p {
+			white-space: normal; /* quebra a linha se não couber */
+			font-size: 0.8rem;
+		}
+	#nav-button,
+	#search-button,
+	#tag-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 32px;
+		padding: 0 0.55rem;
+	}
+	
+	/* linha flutuante compartilhada pelos 3 painéis: */
+	#header-nav,
+	#fsearch,
+	#tag-list {
+		display: none;
+		position: absolute;   /* flutua sem empurrar o header */
+		top: 100%;   /* cola na base do header */
+    	left: 0;   /* começa na esquerda */
+		width: 100%;
+		min-width: 44px;
+		height: auto;
+		box-sizing: border-box;
+		padding: 8px 18px; 
+		margin: 0;
+    	z-index: 100; /* garante que fique por cima do resto do site */
+		background-color: var(--color-emphasis2);
+	}
+	#header-nav.aberto,
+	#tag-list.aberto { 	/* javascript */
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 8px 14px;
+	}
+	/* form de busca aberto na linha flutuante */
+	#fsearch.aberto {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: 0;
+	}
+	#fsearch input {
+		flex: 1;
+		height: 32px;
+		min-width: 0;
+	}
+	#fsearch button {
+		flex-shrink: 0;
+		width: 45px;
+		height: 32px;
+	}
+	#header-nav a {
+		padding: 0.3rem 0.2rem;
+		font-size: 0.9rem;
+	}
+}
+

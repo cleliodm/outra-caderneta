@@ -1,0 +1,39 @@
+src/
+├── components/ 
+│   ├── Header.astro      <-- PascalCase
+│   └── Footer.astro      <-- PascalCase
+├── layouts/  (espécie de component especial)
+│   └── Layout.astro      <-- PascalCase
+├── pages/  (obrigatória)
+│   └── index.astro       <-- kebab-case
+└── styles/
+    └── global.css        <-- kebab-case
+
+
+
+• meu-blog/
+	• public/   (arquivos estáticos, que o astro não modifica)
+		• favicon.ico 
+	• src/      (conteúdo processado e otimizado pelo astro)
+		• assets/   (arquivos de mídia que serão comprimidos)
+			• desenhos/     (imagens originais)
+		• components/       (peças reutilizáveis de interface)
+			• Header.astro 
+			• Footer.astro 
+		• content/      (conteúdo em .md)
+			• textos/ 
+			• desenhos/ 
+			• historico/ (versão anterior dos textos editados, com mesmo nome do arquivo original)
+		• layouts/      (moldes estruturais, "components" especiais)
+			• Base.astro
+		• pages/        (arquivos que viram url)
+			• index.astro 
+			• sobre.astro 
+			• blogroll.astro 
+			• [categoria].astro (rota dinâmica que gera as listas)
+			• [id].astro    (rota dinâmica que gera a página individual de cada post)
+		• styles/ 
+			• structure.css 
+			• style.css 
+			• mobile.css 
+			• print.css 
