@@ -66,18 +66,18 @@ header {
 	flex-wrap: wrap;
 	gap: 10px 0;
 }
-	#fsearch {  /* só form (input+button) */
+	#form-search {  /* só form (input+button) */
 		display: flex;
 		align-items: center;
 		width: 100%;
 		max-width: 240px;
 	}
-	#fsearch input {
+	#form-search input {
 		flex: 1;
 		height: 30px;
 		min-width: 0;
 	}
-	#fsearch button {
+	#form-search button {
 		flex-shrink: 0;
 		height: 30px;
 		width: 45px;

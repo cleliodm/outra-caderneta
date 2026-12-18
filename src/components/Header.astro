@@ -15,20 +15,21 @@
         </button>
         <nav id="header-nav" aria-label="menu principal">
             <a href="/sobre" rel="author">sobre</a>
-            <a href="/ensaios">ensaios</a>
+            <a href="/ensaio">ensaio</a>
             <a href="/poesia">poesia</a>
             <a href="/ficcao">ficção</a>
-            <a href="/blog">blog</a>
+            <a href="/desenho">desenho</a>
+			<a href="/blog">blog</a>
             <a href="/blogroll">blogroll</a>
         </nav>
     </div>
     
     <div id="search-wrapper">
-        <button id="search-button" type="button" aria-label="abrir pesquisa" aria-expanded="false" aria-controls="fsearch"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+        <button id="search-button" type="button" aria-label="abrir pesquisa" aria-expanded="false" aria-controls="form-search"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
             <!-- google icon de lupa: -->
             <span class="material-symbols-outlined" aria-hidden="true">search</span>
         </button>
-        <form id="fsearch" action="#" method="get" role="search" autocomplete="off">
+        <form id="form-search" action="#" method="get" role="search" autocomplete="off">
             <input type="search" name="buscar" placeholder="pesquisar..." aria-label="buscar">
             <button type="submit" aria-label="pesquisar">
                 <!-- google icon de lupa: -->
@@ -58,68 +59,5 @@
 </header>
 
 <script>
-	// Mapeia os 3 grupos do header (wrapper, botão gatilho, painel que abre e textos de acessibilidade)
-		const controlesHeader = [
-			{
-				wrapper: document.getElementById('nav-wrapper'),
-				botao: document.getElementById('nav-button'),
-				painel: document.getElementById('header-nav'),
-				labelAbrir: 'abrir menu',
-				labelFechar: 'fechar menu'
-			},
-			{
-				wrapper: document.getElementById('search-wrapper'),
-				botao: document.getElementById('search-button'),
-				painel: document.getElementById('fsearch'),
-				labelAbrir: 'abrir pesquisa',
-				labelFechar: 'fechar pesquisa'
-			},
-			{
-				wrapper: document.getElementById('tag-wrapper'),
-				botao: document.getElementById('tag-button'),
-				painel: document.getElementById('tag-list'),
-				labelAbrir: 'lista de tags',
-				labelFechar: 'fechar lista de tags'
-			}
-		];
-	
-		// Função auxiliar para fechar um item específico
-		function fecharItem(item) {
-			item.painel.classList.remove('aberto');
-			item.botao.setAttribute('aria-expanded', 'false');
-			item.botao.setAttribute('aria-label', item.labelAbrir);
-		}
-	
-		// Adiciona o evento de clique para cada um dos 3 botões
-		controlesHeader.forEach((itemAtual) => {
-			itemAtual.botao.addEventListener('click', () => {
-				const vaiAbrir = !itemAtual.painel.classList.contains('aberto');
-	
-				// 1. Fecha todos os outros painéis primeiro (evita sobreposição na linha flutuante)
-				controlesHeader.forEach((outroItem) => {
-					if (outroItem !== itemAtual) {
-						fecharItem(outroItem);
-					}
-				});
-	
-				// 2. Alterna o estado do painel clicado
-				itemAtual.painel.classList.toggle('aberto', vaiAbrir);
-				itemAtual.botao.setAttribute('aria-expanded', vaiAbrir);
-				itemAtual.botao.setAttribute('aria-label', vaiAbrir ? itemAtual.labelFechar : itemAtual.labelAbrir);
-	
-				// 3. Se abriu a pesquisa, já coloca o cursor dentro do campo de texto
-				if (vaiAbrir && itemAtual.painel.id === 'fsearch') {
-					itemAtual.painel.querySelector('input').focus();
-				}
-			});
-		});
-	
-		// Fecha qualquer painel aberto se o usuário clicar fora do wrapper correspondente
-		document.addEventListener('click', (evento) => {
-			controlesHeader.forEach((item) => {
-				if (!item.wrapper.contains(evento.target)) {
-					fecharItem(item);
-				}
-			});
-		});
+
 </script>

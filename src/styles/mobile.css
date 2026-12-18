@@ -71,7 +71,7 @@ seletores personalizados:
 		grid-column: 1;
 		grid-row: 2;
 	}
-		#fsearch {    /* só form+button */
+		#form-search {    /* só form+button */
 			max-width: none;
 		}
 	#tag-wrapper {
@@ -185,7 +185,7 @@ seletores personalizados:
 	
 	/* linha flutuante compartilhada pelos 3 painéis: */
 	#header-nav,
-	#fsearch,
+	#form-search,
 	#tag-list {
 		display: none;
 		position: absolute;   /* flutua sem empurrar o header */
@@ -209,18 +209,18 @@ seletores personalizados:
 		gap: 8px 14px;
 	}
 	/* form de busca aberto na linha flutuante */
-	#fsearch.aberto {
+	#form-search.aberto {
 		display: flex;
 		flex-wrap: nowrap;
 		align-items: center;
 		gap: 0;
 	}
-	#fsearch input {
+	#form-search input {
 		flex: 1;
 		height: 32px;
 		min-width: 0;
 	}
-	#fsearch button {
+	#form-search button {
 		flex-shrink: 0;
 		width: 45px;
 		height: 32px;

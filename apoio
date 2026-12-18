@@ -10,7 +10,6 @@ src/
     └── global.css        <-- kebab-case
 
 
-
 • meu-blog/
 	• public/   (arquivos estáticos, que o astro não modifica)
 		• favicon.ico 
@@ -23,7 +22,7 @@ src/
 		• content/      (conteúdo em .md)
 			• textos/ 
 			• desenhos/ 
-			• historico/ (versão anterior dos textos editados, com mesmo nome do arquivo original)
+			• historico/ (versão anterior dos textos editados, com mesmo nome do arquivo original + "-vx")
 		• layouts/      (moldes estruturais, "components" especiais)
 			• Base.astro
 		• pages/        (arquivos que viram url)

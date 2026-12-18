@@ -37,11 +37,11 @@
 			</div>
 			
 			<div id="search-wrapper">
-				<button id="search-button" type="button" aria-label="abrir pesquisa" aria-expanded="false" aria-controls="fsearch"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+				<button id="search-button" type="button" aria-label="abrir pesquisa" aria-expanded="false" aria-controls="form-search"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
 					<!-- google icon de lupa: -->
 					<span class="material-symbols-outlined" aria-hidden="true">search</span>
 				</button>
-				<form id="fsearch" action="#" method="get" role="search" autocomplete="off">
+				<form id="form-search" action="#" method="get" role="search" autocomplete="off">
 					<input type="search" name="buscar" placeholder="pesquisar..." aria-label="buscar">
 					<button type="submit" aria-label="pesquisar">
 						<!-- google icon de lupa: -->
@@ -126,7 +126,7 @@
 			{
 				wrapper: document.getElementById('search-wrapper'),
 				botao: document.getElementById('search-button'),
-				painel: document.getElementById('fsearch'),
+				painel: document.getElementById('form-search'),
 				labelAbrir: 'abrir pesquisa',
 				labelFechar: 'fechar pesquisa'
 			},
@@ -164,7 +164,7 @@
 				itemAtual.botao.setAttribute('aria-label', vaiAbrir ? itemAtual.labelFechar : itemAtual.labelAbrir);
 	
 				// 3. Se abriu a pesquisa, já coloca o cursor dentro do campo de texto
-				if (vaiAbrir && itemAtual.painel.id === 'fsearch') {
+				if (vaiAbrir && itemAtual.painel.id === 'form-search') {
 					itemAtual.painel.querySelector('input').focus();
 				}
 			});
