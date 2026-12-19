@@ -14,8 +14,8 @@
 # ---                           para linha divisória (hr)
 title: "sobre retomar o que mal comecei"
 category: "blog"
-pubDate: 2025-10-09
-# upDate:
+pubDate: 2019-01-12
+upDate: 2025-10-10
 tags:  ["internet", "blog"]
 description: "(...) é curioso que, anos depois, o que me faz querer voltar ao blog seja justamente isso: a internet não é a mesma coisa."
 ---

@@ -15,7 +15,7 @@
 title: "sobre uma conhecida que não conheci"
 category: "ensaio"
 pubDate: 2026-12-14
-upDate: 2026-12-14
+upDate: 2026-12-15
 tags:  ["poesia", "blog", "luto", "memória"]
 description: "acordei pensando naquela moça de novo. nunca sei qual foi o gatilho — se há algum —, mas segue acontecendo a cada três ou quatro anos. não lembro de ter sonhado com ela, mas talvez foi isso."
 ---
@@ -60,11 +60,9 @@ fui pesquisar de novo, mas dessa vez eu tinha Facebook. depois de um tempinho ac
 
 nunca soube mais nada sobre ela. até hoje, o pouco que encontro com o que sei é esse vídeo e uma ou outra menção saudosa em alguma rede social. não sei o que fazia, quantos anos tinha, onde estudava ou trabalhava. não sei como faleceu. não sei quem ela foi, nem como as pessoas próximas a viam ou que narrativa tinham dela. ou qual têm hoje, é claro, depois da sua morte. eu tive a minha, de alguma forma.
 
-o estranho é que, desde então, a cada dois ou três anos acabo me lembrando de novo daquela poeta culta e chique. a cada vez, acho que lembro mais de mim, lembrando dela, do que dela. já não tenho contato com aquele amigo que também estava no café, mas da última vez que lhe perguntei — há muitos anos — ele disse não lembrar de nada. do dia, dela, do zine, nada. será que ela se lembrava?
+o estranho é que, desde então, a cada dois ou três anos acabo me lembrando de novo daquela poeta culta e chique. a cada vez, acho que lembro mais de mim, lembrando dela, do que dela. já não tenho contato com aquele amigo que também estava no café, mas da última vez que lhe perguntei — há muitos anos — ele disse não lembrar de nada. do dia, dela, do zine, nada. será que ela se lembrava? 
 
-e como precisou de pouco pra eu criar uma história, uma imagem dessa pessoa. sabe-se lá o que ela projetava de si pros outros, quais narrativas ela tentava escrever de si mesma — pra si mesma? —, por que ela produziu aqueles zines, por que publicou um blog, por que parou. o que ela diria se soubesse o que pensei dela, o que diriam os outros, ao seu redor.
-
-já não tenho contato com aquele amigo que também estava no café, mas da última vez que lhe perguntei — há muitos anos — ele disse não lembrar de nada. do dia, dela, do zine, nada. será que ela se lembrava?
+e como precisou de pouco pra eu criar uma história, uma imagem dessa pessoa. sabe-se lá o que ela projetava de si pros outros, quais narrativas ela tentava escrever de si mesma — pra si mesma? —, por que ela produziu aquelas zines, por que publicou um blog, por que parou. o que ela diria se soubesse o que pensei dela, o que diriam os outros, ao seu redor.
 
 mas acho que o lance é esse, não é? não temos uma narrativa. só há narrativa.
 

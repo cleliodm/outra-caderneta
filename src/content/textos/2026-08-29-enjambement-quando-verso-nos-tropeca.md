@@ -15,7 +15,7 @@
 title: "enjambement: quando o verso nos tropeça"
 category: "ensaio"
 pubDate: 2026-08-29
-# upDate: 
+upDate: 2026-09-24
 tags:  ["ana c", "augusto dos anjos", "drummond", "literatura", "poesia", "prosa"]
 description: '(...) O poema é todo incrível, e suas estrofes finais são famosíssimas. Já vi o verso “Uma flor nasceu na rua!” pichado em mais de um lugar, vive sendo citado. Mas “Quarenta anos e nenhum problema/ resolvido, sequer colocado” sempre me pegou.'
 ---
@@ -67,7 +67,7 @@ Ainda que não seja um metrificado — ou seja, com uma quantidade fixa de síla
 
 Apesar de comporem juntos um todo, os versos têm seu impacto individual bem demarcado pelas pausas finais. **Isso cria uma cadência espaçada, um ritmo mesmo**, que reforça o pessimismo das imagens e pinta o tom seco do poema. Até a quarta estrofe inicia seguindo essa tendência: “Vomitar esse tédio sobre a cidade.”
 
-Então, com o verso seguinte, vem o estranhamento: toda essa melancolia, esse tédio, parecem ser estranhamente amenizados por “Quarenta anos e nenhum problema”, porque nos soa natural que esse seja o fim da frase. Só para, imediatamente depois, serem **intensificados pelo avesso com “resolvido”** (*tropeço* no sentido), **reforçado ainda pela pausa da vírgula** (*tropeço* no ritmo) e por “sequer colocado”, encerrando — agora sim — a frase.
+Então, com o verso seguinte, vem o estranhamento: toda essa melancolia, esse tédio, parecem ser estranhamente amenizados por “Quarenta anos e nenhum problema”, porque nos soa natural que esse seja o fim da frase. Só para, imediatamente depois, **serem intensificados pelo avesso com “resolvido”** (*tropeço* no sentido), **reforçado ainda pela pausa da vírgula** (*tropeço* no ritmo) e por “sequer colocado”, encerrando — agora sim — a frase.
 
 Se os versos fossem “Quarenta anos e nenhum problema resolvido,/ sequer colocado.”, com certeza o impacto seria bem menor.
 
