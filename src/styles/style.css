@@ -13,6 +13,14 @@ seletores personalizados:
 
 @import url("https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Limelight&display=swap"); /* fontes */
 
+* {	/* seletor universal p/ todos os elementos da página */ 
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	
+	/* TEMP: */ 
+	border: 1px dashed rgb(163, 1, 150);
+}
 :root {	/* raiz da árvore do documento, serve para o arquivo inteiro, variáveis globais */
 	--color-main: #3f3430;
 	--color-bkg: #aaaaaa;
@@ -28,12 +36,13 @@ seletores personalizados:
 	--font-a: "Geist Mono", Courier, monospace;
 	--font-notes: Arial, Verdana, Helvetica, sans-serif;
 }
+html,
+body {
+	border: 0px;
+}
 body {	/* seletor universal, todos os elementos do body */
 	font: normal 1rem/1.5 var(--font-p);
 }
-/* .frame { 		tela inteira
-	background-color: var(--color-bkg);
-} */
 
 /* =============== HEADER =============== */
 header {

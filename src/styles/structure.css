@@ -1,14 +1,12 @@
 @charset "UTF-8";
 
-/* ===== LAYOUT PADRÃO (largura de tela acima de 900px) =====
-		
-seletores personalizados:
-	#	= 	id (p/ elemento individual)
-	.	= 	class (p/ vários de elementos)
-	:	= 	pseudo-class (p/ estados especiais, ex.: :hover, :focus)
-	::	= 	pseudo-element (p/ parte específica de um elemento, e.: ::before, ::after, ::first-letter)
-	>	= 	children (elemento interno a outro)
-	--	=	variáveis
+/* 	seletores personalizados:
+		#	= 	id (p/ elemento individual)
+		.	= 	class (p/ vários de elementos)
+		:	= 	pseudo-class (p/ estados especiais, ex.: :hover, :focus)
+		::	= 	pseudo-element (p/ parte específica de um elemento, e.: ::before, ::after, ::first-letter)
+		>	= 	children (elemento interno a outro)
+		--	=	variáveis
 */
 
 * {	/* seletor universal, p/ todos os elementos da página */  
@@ -20,16 +18,6 @@ seletores personalizados:
 html,
 body {
 	border: 0px;
-}
-
-.frame {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 300px; /* coluna 1 (esq): espaço livre, mas sem estourar a largura da tela; coluna 2 (dir): 300px fixos */
-	grid-template-rows: 1fr auto; /* linha 1 (main): cresce conforme o conteúdo; linha 2 (footer): altura automática */
-	grid-template-areas: /* desenho visual da grid */
-		"main	header"
-		"footer	header";
-	min-height: 100vh; /* 100% viewport height */
 }
 /* =============== HEADER =============== */
 header {

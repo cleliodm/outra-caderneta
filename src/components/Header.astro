@@ -1,35 +1,45 @@
 ---
 
+import { getCollection } from 'astro:content';
+
+// busca os posts de textos e desenhos e reúne em todosPosts:
+const textos = await getCollection('textos');
+const desenhos = await getCollection('desenhos');
+const todosPosts = [ ...textos, ...desenhos ];
+
+// extrai as tags (ou vazio, "|| []"), remove duplicadas ("set") e ordena algabeticamente ("sort"):
+const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || []))].sort();
+
 ---
 
 <header>
     <div id="header-title">
-    <h1><a href="index.html">outra caderneta</a></h1>
+    <h1><a href="/">outra caderneta</a></h1>
     <p>por clélio de melo</p>
     </div>
     
     <div id="nav-wrapper">
-        <button id="nav-button" type="button" aria-label="abrir menu" aria-expanded="false" aria-controls="header-nav"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+        <button id="nav-button" type="button" aria-label="abrir menu" aria-expanded="false" aria-controls="nav-list"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
             <!-- google icon de menu: -->
             <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </button>
-        <nav id="header-nav" aria-label="menu principal">
+        <nav id="nav-list" aria-label="menu principal">
             <a href="/sobre" rel="author">sobre</a>
             <a href="/ensaio">ensaio</a>
             <a href="/poesia">poesia</a>
             <a href="/ficcao">ficção</a>
             <a href="/desenho">desenho</a>
-			<a href="/blog">blog</a>
+            <a href="/blog">blog</a>
             <a href="/blogroll">blogroll</a>
         </nav>
     </div>
     
     <div id="search-wrapper">
-        <button id="search-button" type="button" aria-label="abrir pesquisa" aria-expanded="false" aria-controls="form-search"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+        <button id="search-button" type="button" aria-label="abrir pesquisa" aria-expanded="false" aria-controls="search-form"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
             <!-- google icon de lupa: -->
             <span class="material-symbols-outlined" aria-hidden="true">search</span>
         </button>
-        <form id="form-search" action="#" method="get" role="search" autocomplete="off">
+        <form id="search-form" action="#" method="get" role="search" autocomplete="off">
             <input type="search" name="buscar" placeholder="pesquisar..." aria-label="buscar">
             <button type="submit" aria-label="pesquisar">
                 <!-- google icon de lupa: -->
@@ -42,22 +52,94 @@
         <button id="tag-button" type="button" aria-label="lista de tags" aria-expanded="false" aria-controls="tag-list"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
             por tags
         </button>
-        <ul id="tag-list"> 
-            <li><a href="#">várias tags</a></li>
+        <ul id="tag-list" hidden> 
+			<!-- abrir {} sinaliza javascript: -->
+			{todasTags.map( (tag) => ( // passa por cada item de todasTags, um por vez, definindo-as como variável "tag"
+            	/* monta o endereço do link juntando o que está entre crases (texto fixo /tags/) e o a variável entre ${...}: */
+				<li><a href={`/tags/${tag}`}>#{tag}</a></li>
+			))}
         </ul>
     </div>
 
-    <div class="div-subscribe">
+    <div class="subscribe-div">
         <p>receba atualizações por e-mail (sem spam, juro):</p>
-        <form class="fsubscribe" action="#" method="post" autocomplete="off">
+        <form class="subscribe-form" action="#" method="post" autocomplete="off">
             <input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required>
             <button type="submit" aria-label="assinar">assinar</button>
         </form>
-        <p class="div-rss">ou assine o RSS: </p>
+        <p class="rss-div">ou assine o RSS: </p>
         <p class="placeholder">RSS</p>
     </div>
 </header>
 
-<script>
+<style>
+    header {
+		position: static; /* cancela o sticky */ 
+		align-self: stretch; 
+		min-height: auto; /* remove o min-height de 100vh do layout padrão */
+		padding: 10px 22px;
+		display: grid;
+		grid-template-columns: 1fr auto auto;
+		grid-template-rows: auto auto;
+		align-items: center;
+		gap: 12px 22px;
+	}
+	#header-title {
+		grid-column: 3;
+		grid-row: 1 / 3;  
+		text-align: right;
+		align-self: start;
+	}
+		#header-title h1 {
+			margin: 0;
+			line-height: 1;
+		}
+		#header-title a {
+			font: 1.6rem/1 var(--font-title);
+		}
+		#header-title p {
+			font-size: 0.9rem;
+			margin: 4px 0 0 0;
+			white-space: nowrap;
+		}
+	#nav-wrapper {
+		grid-column: 1 / 3;
+		grid-row: 1;
+	}
+		#nav-list { 	
+			justify-content: space-between;  /* espaça ponta a ponta */
+			gap: 15px;
+			padding: 0;
+			margin: 0;
+		}
+		#nav-list a {
+			font-size: 0.95rem;
+		}
+	#search-wrapper {   /* bloco de pesquisa */
+		grid-column: 1;
+		grid-row: 2;
+	}
+		#search-form {    /* só form+button */
+			max-width: none;
+		}
+	#tag-wrapper {
+		grid-column: 2;
+		grid-row: 2;
+		width: auto;
+		padding-top: 0;
+		white-space: nowrap;  /* proíbe o texto de quebrar */
+	}
+		#tag-list {
+			position: absolute;
+			top: 100%;
+			right: 0;
+			min-width: 180px;
+			margin-top: 6px;
+			z-index: 100;
+		}
 
-</script>
+	header .subscribe-div {
+		display: none;
+	}
+
+</style>

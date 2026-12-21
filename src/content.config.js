@@ -1,0 +1,35 @@
+// arquivo que funciona como manual de instruções para o astro encontrar e manipular os posts.
+
+import { defineCollection } from 'astro:content'; // cria coleções (como se fossem gavetas)
+import { glob } from 'astro/loaders'; // varre as pastas procurando .md
+import { z } from 'astro/zod'; // define os campos no topo dos arquivos .md
+
+// molde padrão para os posts (textos, histórico e desenhos), para evitar repetição:
+const postSchema = z.object ({
+    title: z.string(), // exige title e o define como string (texto)
+    category: z.string(), 
+    pubDate: z.coerce.date(), // lê e define pubDate como convertível ao formato de data local
+    upDate: z.coerce.date().optional(),  // campo opcional
+    tags: z.array(z.string()).optional(), // define tags como array (lista de palavras) de ao menos um item
+    description: z.string(), 
+})
+
+// busca pela coleção de textos:
+const textos = defineCollection ({
+    loader: glob ({ pattern: '**/*.md', base: '.src/content/textos' }),
+    schema: postSchema,
+});
+
+// busca pela coleção de desenhos:
+const desenhos = defineCollection ({
+    loader: glob ({ pattern: '**/*.md', base: '.src/content/desenhos' }),
+    schema: postSchema,
+});
+
+// busca coleção de histórico, para controle de alterações:
+const historico = defineCollection ({
+    loader: glob ({ pattern: '**/*.md', base: '.src/content/historico' }),
+    schema: postSchema,
+});
+
+export const collections = { textos, desenhos, historico };

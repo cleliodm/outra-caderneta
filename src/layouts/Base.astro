@@ -5,9 +5,7 @@ importa componentes, lê dados e define variáveis. roda na hora de montagem do 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
     
-import '../styles/structure.css';
 import '../styles/style.css'; 
-import '../styles/mobile.css'; 
 import '../styles/print.css';
 
 const { pageTitle = 'outra caderneta | por clélio de melo' } = Astro.props; //cria uma constante pageTitle e a preenche com um conteúdo equivalente retirado de Astro.props; se vier vazio, preenche com 'outra caderneta...'.
@@ -22,13 +20,12 @@ corpo do html normal, onde começa o documento em si.  -->
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
 	<link rel="icon" href="/images/favicon.ico" />
-    <!-- <link rel="icon" href="/images/favicon.svg" /> -->
+    <!--<link rel="icon" href="/images/favicon.svg" />-->
 	<title>{pageTitle}</title>
 
     <!-- google icons e googe fonts: -->
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,400,0,0&icon_names=menu,search" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,400,0,0&icon_names=menu,search, rss_feed" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Limelight&display=swap" />
-
 </head>
 
 <body>
@@ -45,3 +42,33 @@ corpo do html normal, onde começa o documento em si.  -->
 </body>
 
 </html>
+
+<style>
+    /* padrão mobile first: */
+    body { 
+        grid-template-columns: minmax(0, 1fr);	/* apenas 1 coluna, ocupando 100%, blindada contra estouro */
+            grid-template-rows: auto 1fr auto;	/* header, depois main, depois footer */
+            grid-template-areas:
+                "header"
+                "main"
+                "footer";
+    }
+    /* header vai pra direita: */
+    @media (min-width: 900px) {
+        body {
+            display: grid;
+                grid-template-columns: minmax(0, 1fr) 300px; /* coluna 1 (esq): espaço livre, mas sem estourar a largura da tela; coluna 2 (dir): 300px fixos */
+            grid-template-rows: 1fr auto; /* linha 1 (main): cresce conforme o conteúdo; linha 2 (footer): altura automática */
+            grid-template-areas: /* desenho visual da grid */
+                "main	header"
+                "footer	header";
+            min-height: 100vh; /* 100% viewport height */
+        }
+    }
+</style>
+
+
+<!-- obs.:	
+	 celular: 600px a 786x
+	 tablet: 786px a 992px
+	 desktop: 992px a 1200px -->
