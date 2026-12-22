@@ -1,17 +1,83 @@
 ---
 
----
+import { getCollection } from 'astro:content';
 
-<div id="footer-basic">
-    <p><strong>aqui vem o rodapé</strong></p>
-    <p><em>blog sendo criado por clélio de melo, na raça e na ignorância.</em></p>
-</div>
-<div class="subscribe-div">
-    <p>receba atualizações por e-mail (sem spam, juro):</p>
-    <form class="subscribe-form" action="#" method="post" autocomplete="off">
-        <input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required size="20">
-        <button type="submit" aria-label="assinar">assinar</button>
-    </form>
-    <p class="rss-div">ou assine o RSS: </p>
-    <p class="placeholder">RSS</p>
-</div>
+---
+<footer>
+    <div id="footer-basic">
+        <p><strong>aqui vem o rodapé</strong></p>
+        <p><em>blog sendo criado por clélio de melo, na raça e na ignorância.</em></p>
+    </div>
+    
+    <div class="subscribe-div">
+        <p class="subscribe-text">receba atualizações por e-mail (sem spam, juro):</p>
+    
+        <form class="subscribe-form" action="#" method="post" autocomplete="off">
+            <input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required size="20"/>
+            <button type="submit" aria-label="assinar">assinar</button>
+        </form>
+    
+        <p id="rss-text">ou assine o RSS:
+            <!-- google icon de RSS: -->
+            <a id="rss-button" href="/rss-feed.xml" aria-label="assinar feed RSS">
+                <span class="material-symbols-outlined" aria-hidden="true">rss_feed</span>
+            </a>
+        </p>
+    </div>
+</footer>
+
+
+<style>
+    footer {
+        border-top: 1px dashed var(--color-main);
+	    background-color: var(--color-bkg);
+        padding-left: 40px;
+    }
+    button {
+	color: var(--color-emphasis);
+	background-color: var(--color-main);
+	font: bold 0.9rem var(--font-a);
+	cursor: pointer;
+}
+        button:hover {
+            color: var(--color-main);
+            background-color: var(--color-emphasis3);
+            border: 2px dashed var(--color-main);
+        }
+    .subscribe-div {  /* bloco todo */
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: right;
+        gap: 6px 15px;
+        margin-top: 30px;
+    }
+        .subscribe-div > p:first-child {  /* texto pedindo o e-mail */
+            margin: 0;
+        }
+    .subscribe-form { /* só form (input+button) */
+        display: flex;
+        align-items: center;
+        flex: 1 1 250px;   /* largura min, max e ideal (flex-grow, flex-shrink e flex-basis) */
+        max-width: 350px;
+        min-width: 0;
+    }
+        .subscribe-div input {
+            flex: 1;
+            height: 30px;
+            min-width: 0;
+        }
+        .subscribe-div button {
+            flex-shrink: 0;
+            height: 30px;
+            width: 80px;
+            min-width: 50px;
+        }
+    .rss-div {
+        display: inline-flex;
+        margin: 8px 0 0 0;
+        gap: 10px;
+		align-items: center;
+    }
+
+</style>

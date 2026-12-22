@@ -1,0 +1,56 @@
+
+		
+<main>
+	<div class="paper">
+		<div class="paper-header">
+			<div>
+				<h1>título do post</h1>
+			</div>
+			<div id="paper-header-info">
+				<p><strong>(categoria)</strong></p>
+				<p>(data de criação)</p>
+				<p>(última modificação)</p>
+				<p>(visualizar modificações)</p>
+			</div>
+		</div>
+		<article class="paper-page">
+			<h2>este é o corpo do post</h2>
+			<p>
+				Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio nobis perferendis voluptatem ab sunt dicta placeat sapiente, necessitatibus labore velit odio, tenetur cum optio nihil modi iste voluptate doloremque id! Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis, possimus repellendus quis vel obcaecati ipsa, minima id, odit aut molestiae facere sapiente rem eius quo cumque officia laudantium repudiandae quam. Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore repellat numquam odio laborum dolorum omnis, nesciunt accusamus assumenda. Vero odit veritatis amet vitae magni sequi! Enim architecto voluptatum ipsum tenetur? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Animi nihil quasi veniam amet at voluptatum et qui recusandae laboriosam cupiditate maxime, perspiciatis sint officiis eaque laudantium assumenda sit, atque dolorem?
+			</p>
+			<p>
+				Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio nobis perferendis voluptatem ab sunt dicta placeat sapiente, necessitatibus labore velit odio, tenetur cum optio nihil modi iste voluptate doloremque id! Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis, possimus repellendus quis vel obcaecati ipsa, minima id, odit aut molestiae facere sapiente rem eius quo cumque officia laudantium repudiandae quam. Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore repellat numquam odio laborum dolorum omnis, nesciunt accusamus assumenda. Vero odit veritatis amet vitae magni sequi! Enim architecto voluptatum ipsum tenetur? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Animi nihil quasi veniam amet at voluptatum et qui recusandae laboriosam cupiditate maxime, perspiciatis sint officiis eaque laudantium assumenda sit, atque dolorem?
+			</p>
+		</article>
+		<aside class="paper-notes"></aside>
+	</div>
+</main>
+
+
+<!--  ======== JAVA! ======= -->
+<script>
+	//	cria na memória uma constante de dado nome varre o html buscando uma tag de id exato para associar a essa constante:
+	const wrapperMenu = document.getElementById('nav-wrapper');
+	const btnMenu = document.getElementById('nav-button');
+	const navMenu = document.getElementById('header-nav');
+
+	//	fica "ouvindo um elemeto" na espera de uma ação (aqui, um clique) e diz o que fazer quando ela acontecer, que é o que está dentro dos {} em "() => {}":
+	btnMenu.addEventListener('click', () => {
+		//	toggle booleano (true/false) para a constante "estaAberto", a depender de se "navMenu" (tag header-nav) contém a classe "aberto": se tiver, ele remove, se não tiver, ele adiciona:
+		const estaAberto = navMenu.classList.toggle('aberto');
+		// atualizações dos campos "aria-label" e "aria-extended" do btnMenu (nav-button) para informar se o menu está aberto ou não;
+		btnMenu.setAttribute('aria-expanded', estaAberto);
+		btnMenu.setAttribute('aria-label', estaAberto ? 'fechar menu' : 'abrir menu');
+	});
+	
+	// quando um clique acontece no document inteiro (o html), "evento.target" informa qual elemento recebeu o clique. aqui, o ".contains(...)" pergunta à "wrapperMenu" (nav-wrapper, a <div> pai) se o clique ocorreu dentro dela (booleano), e o ! inverte o resultado:
+	document.addEventListener('click', (evento) => {
+		//	se (...) for verdadeiro (aqui, se o clique não foi dentro do wrapper), executa o bloco {...}: força o fechamento do menu e atualiza os aria-expanded e aria-label. 
+		if (!wrapperMenu.contains(evento.target)) {
+			navMenu.classList.remove ('aberto');
+			btnMenu.setAttribute('aria-expanded', 'false');
+			btnMenu.setAttribute('aria-label', 'abrir menu');
+		}
+	});
+</script>
+

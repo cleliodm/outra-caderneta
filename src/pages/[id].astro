@@ -1,0 +1,28 @@
+---
+
+import { getCollection, render } from 'astro:content'; // o render transforma o conteúdo markdown em <content /> (html)
+import Base from '../layouts/Base.astro';
+
+---
+<Base pageTitle={post.data.title}>
+
+	<div class="post-header">
+		<!--
+		<div class="post-title">
+		
+		</div>
+		-->
+
+		<div id="post-info">
+			<p><strong>(categoria)</strong></p>
+			<p>(data de criação)</p>
+			<p>(última modificação)</p>
+			<p>(visualizar modificações)</p>
+		</div>
+	</div>
+	<article class="post-content">
+		
+	</article>
+	<aside class="paper-notes"></aside>
+
+</Base>

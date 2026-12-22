@@ -1,7 +1,6 @@
 @charset "UTF-8";
 
-/* ============ ESTILOS PADRÃO =============
-
+/* ========= ESTILOS PADRÃO =========
 seletores personalizados:
 	#	= 	id (p/ elemento individual)
 	.	= 	class (p/ vários de elementos)
@@ -17,7 +16,6 @@ seletores personalizados:
 	box-sizing: border-box;
 	margin: 0;
 	padding: 0;
-	
 	/* TEMP: */ 
 	border: 1px dashed rgb(163, 1, 150);
 }
@@ -36,71 +34,18 @@ seletores personalizados:
 	--font-a: "Geist Mono", Courier, monospace;
 	--font-notes: Arial, Verdana, Helvetica, sans-serif;
 }
-html,
-body {
-	border: 0px;
-}
-body {	/* seletor universal, todos os elementos do body */
+body {		/* seletor universal p/ todos os elementos do body */
 	font: normal 1rem/1.5 var(--font-p);
 }
 
-/* =============== HEADER =============== */
-header {
-	box-shadow: 0px 1px 4px #0000004b;	/* desloc. hor., desloc. vert., embaçamento, cor */
-	background-color: var(--color-main);
-	color: var(--color-emphasis);
-	font-style: italic;
+html,	/* por conta do border TEMP: */
+body {
+	border: 0px;
 }
-#header-title a {
-	font: 2.5rem/1.25 var(--font-title);
-	color: var(--color-emphasis);
-	text-decoration: none;	
-}
-	#header-title a:hover {
-		color: var(--color-bkg);
-	}
-	#header-title a:hover::after,
-	#header-nav a:hover:after { 	/* tira as setinhas aplicadas por padrão em links */
-		content: none;
-	}
-#header-title p {
-	color: var(--color-emphasis);
-}
-#header-nav {
-	background-color: var(--color-main);
-}
-#header-nav a {
-	font: normal 0.95rem/1 var(--font-a);
-	text-decoration: none;
-	color: var(--color-emphasis);
-}
-	#header-nav a:hover {
-	color: var(--color-bkg);
-	text-decoration: underline 2px;
-	}
-header button,
-header .placeholder {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	font: bold 0.9rem var(--font-a);
-	text-decoration: none;
-	color: var(--color-main);
-	background-color: var(--color-emphasis);
-	cursor: pointer;
-	border: 2px solid transparent;
-}
-#tag-button,
-header .placeholder {   /* TEMP, botões */
-	padding: 4px 15px;
-}
-	header button:hover, header .placeholder:hover {
-		color: var(--color-emphasis);
-		background-color: var(--color-emphasis2);
-		border: 2px dashed var(--color-bkg);
-		
-	}
-/* ============ MAIN ============= */
+
+
+
+/* ============ MAIN ============= 
 main {
 	background-color: var(--color-bkg);
 }
@@ -152,84 +97,35 @@ main .placeholder {
 		border: 2px dashed var(--color-main);
 	}
 	
-/* =========== FOOTER =========== */
-footer {
-	border-top: 1px dashed var(--color-main);
-	background-color: var(--color-bkg);
-}
-footer button,
-footer .placeholder {
-	color: var(--color-emphasis);
-	background-color: var(--color-main);
-	font: bold 0.9rem var(--font-a);
-	cursor: pointer;
-}
-footer .placeholder {   /* TEMP, botões */
-	padding: 4px 15px;
-}
-	footer button:hover,
-	footer .placeholder:hover {
-		color: var(--color-main);
-		background-color: var(--color-emphasis3);
-		border: 2px dashed var(--color-main);
-	}
-/* =========== LINKS =========== */
+
+/* =========== LINKS ===========
+
 a {
 	font: 0.9rem/1 var(--font-a);
 	color: var(--color-a-internal);
 	text-decoration: none;
 	cursor: pointer;
 }
-	/* .a::after {
-		content: " ↘" / ""; 	/* a /+"" para leitores de tela ignorarem 
-	} */
 	a:hover {
 		color: var(--color-text);
 		text-decoration: underline 2px;
 	}
 	a:hover::after {
-		content: " ↘" / ""; 	/* a /+"" para leitores de tela ignorarem */	
+		content: " ↘" / ""; 	/* a /+"" para leitores de tela ignorarem 	
+	}
+	#rss-text a:hover::after { /* exceção para link do rss 
+		content: none	
 	}
 a[rel~="external"] {
 	color: var(--color-a-external);
 }
 	/* a[rel~="external"]::after {
 		content: " ↗" / ""; 	/* a /+"" para leitores de tela ignorarem 	
-	}	*/
+	}	
 	a[rel~="external"]:hover {
 		color: var(--color-text);
 	}
 	a[rel~="external"]:hover::after {
-		content: " ↗" / ""; 	/* a /+"" para leitores de tela ignorarem */
+		content: " ↗" / ""; 	/* a /+"" para leitores de tela ignorarem 
 	}
-
-	/* ============== SOBRE.HTML ============== */
-#author {   
-	border-top: 1px dashed #161616;
-	display: flex;
-	align-items: end;
-	justify-content: flex-end;
-	gap: 20px;
-	padding-top: 25px;
-}
-#author p {
-	text-align: right;
-	margin-top: 1rem;
-	margin-bottom: 0;
-	border: 0;
-}
-#author strong {
-	color: var(--color-main);
-}
-#author img {
-	border: 2px dashed var(--color-bkg);
-}
-
-/* ============== ETC. ============== */
-#blogroll {
-	list-style-type: "→  ";
-	padding-left: 1.4rem;
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(200px,1fr));	/* duas colunas, mas viram uma se a largura for menor que 200px */
-	gap: 0.5rem 4rem;
-}
+*/
