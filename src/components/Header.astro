@@ -14,8 +14,8 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
 
 <header>
     <div id="header-title">
-    <p><a href="/">meu blog</a></p>
-    <p>por mim</p>
+    <p><a href="/">outra caderneta</a></p>
+    <p>por clélio de melo</p>
     </div>
     
     <div id="nav-wrapper">
@@ -83,116 +83,54 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
 </header>
 
 <style>
-	/* padrão mobile-first: até 520px */
+	/* === MOBILE-FIRST compacto: até 580px === */
 	header {
 		display: grid;
-		position: relative;  /* faz header inteiro ser referência dos filhos */
 		grid-template-columns: auto auto auto 1fr;
-		grid-template-rows: auto;
-		align-items: end;
+		grid-template-rows: 1fr auto;
 		max-width: 100%; 
-		padding: 12px 18px;
-		gap: 10px;
+		padding: 18px 18px 0 18px; 
+		gap: 0 12px;
 		background-color: var(--color-main);
-		box-shadow: 0px 1px 4px #0000004b;	/* desloc. hor., desloc. vert., embaçamento, cor */
+		box-shadow: 0px 1px 4px #0000004b;	/* desl. horiz., desl. vert., embaçamento */
 		color: var(--color-emphasis);
-		/* font-style: italic; */
+		margin-bottom: 14px;
+		font-style: italic;
 	}
 	#header-title {
-		grid-column: 4;
-		grid-row: 1;
-		padding-left: 8px;
+		grid-column: 1 / -1;
+		grid-row: 1 / -1;
+		padding: 0 0 5px 0;
 		min-width: 0;
 		justify-self: end;
 	}
-	#header-title a {
-		font: 1.5rem/1.25 var(--font-title);
-		color: var(--color-emphasis);
-		text-decoration: none;	
-	}
-		#header-title a:hover {
-			color: var(--color-bkg);
+		#header-title p {
+			white-space: normal; /* quebra a linha se não couber */
+			font-size: 0.9rem;
+			text-align: right;
 		}
-		#header-title a:hover::after,
-		#nav-list a:hover:after { 	/* tira as setinhas aplicadas por padrão em links */
-			content: none;
+		#header-title a {
+			font: 1.5rem/1.15 var(--font-title);
+			color: var(--color-emphasis);
+			text-decoration: none;	
 		}
-	#header-title p {
-		white-space: normal; /* quebra a linha se não couber */
-		font-size: 0.9rem;
-		text-align: right;
-	}
-
+			#header-title a:hover {
+				color: var(--color-bkg);
+			}
+			#header-title a:hover::after,
+			#nav-list a:hover:after { 	/* tira as setinhas aplicadas por padrão em links */
+				content: none; 
+			} 
 	#nav-wrapper { grid-column: 1;}
 	#search-wrapper { grid-column: 2;}
 	#tag-wrapper { grid-column: 3;}
 
 	#nav-wrapper,
-	#search-wrapper {
-		position: static;  /* menu ignora o wrapper e segue o <header> */
-		grid-row: 1;
-		display: inline-flex;
-		align-items: end;
-	}
+	#search-wrapper,
 	#tag-wrapper {
-		position: relative; /* vira referência para o filho (a caixa dropdown) */
-		grid-column: 3;
-		grid-row: 1;
+		position: relative;  /* vira referência para o filho */
 		display: inline-flex;
 		align-items: end;
-	}
-	/* linha flutuante compartilhada pelos 2 painéis: */
-	#nav-list,
-	#search-form {
-		display: none;
-		position: absolute;   /* flutua sem empurrar o header */
-		top: 100%;   /* cola na base do header */
-    	left: 0;   /* começa na esquerda */
-		width: 100%;
-		min-width: 44px;
-		height: auto;
-		box-sizing: border-box;
-		padding: 8px 18px; 
-		margin: 0;
-    	z-index: 100; /* garante que fique por cima do resto do site */
-		background-color: var(--color-emphasis2);
-	}
-		#nav-list.aberto { 	/* javascript */
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			justify-content: flex-start;
-			gap: 8px 14px;
-		}
-		/* form de busca aberto na linha flutuante */
-		#search-form.aberto {
-			display: flex;
-			flex-wrap: nowrap;
-			align-items: center;
-			gap: 0;
-		}
-	#tag-list {
-		display: none;
-		position: absolute;
-		top: 110%; /* prende o >topo< da lista na base do botão (100%) + 10% de respiro */
-		left: 0;
-		min-width: 180px;
-		max-height: 240px;  /* trava a altura */ 
-		overflow-y: auto;  /* cria rolagem caso haja transbordamento vertical */
-		list-style: none;
-		z-index: 100;
-		background-color: var(--color-emphasis2);
-		box-shadow: 0px 1px 4px #0000004b;
-	}
-	#tag-list.aberto { 
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-	input {
-		flex: 1;
-		height: 30px;
-		min-width: 0;
 	}
 	button {
 		display: inline-flex;
@@ -206,88 +144,179 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
 		background-color: var(--color-emphasis);
 		cursor: pointer;
 		border: 2px solid transparent;
+		box-shadow: 0px 1px 4px #0000002a;
 	}
 		button:hover {
 			color: var(--color-emphasis);
 			background-color: var(--color-emphasis2);
 			border: 2px dashed var(--color-bkg);
 		}
-	#search-form button {
-		flex-shrink: 0;
-		width: 45px;
-		height: 30px;
-	}
-	#nav-list a {
-		padding: 0.3rem 0.2rem;
-		font: normal 0.95rem/1 var(--font-a);
-		text-decoration: none;
-		color: var(--color-emphasis);
-	}
-		#nav-list a:hover {
-			color: var(--color-bkg);
-			text-decoration: underline 2px;
-		}
-	.subscribe-div {
+	#nav-button { anchor-name: --nav-anchor; }
+	#search-button { anchor-name: --search-anchor;}
+
+	#nav-list,
+	#search-form,
+	#tag-list {	  /* conteúdo dos três botões fechados */
 		display: none;
 	}
-	
-	/* > 900px 
-		@media (max-width: 900px) {
-		header {
-			position: static; /* cancela o sticky 
-			align-self: stretch;
-			min-height: auto; /* remove o min-height de 100vh do layout padrão 
-			padding: 10px 22px;
-			display: grid;
-			grid-template-columns: 1fr auto auto;
-			grid-template-rows: auto auto;
+		#nav-list.aberto,
+		#search-form.aberto {
+			display: flex;
+			box-sizing: border-box;
+			position: fixed;   /* baseado nos anchors */
+			top: anchor(bottom); 
+			left: anchor(left); 
+			right: 0;
+			width: auto;
+			max-width: 518px;
 			align-items: center;
-			gap: 12px 22px;
+			border-bottom-right-radius: 26px ;
+			border-bottom-left-radius: 26px ;
+			padding: 10px 25px; 
+			margin: 0;
+			z-index: 100; /* garante que fique por cima do resto do site */
+			background-color: var(--color-emphasis2);
+			box-shadow: 0px 1px 4px #0000004b;
 		}
+		#nav-list.aberto {
+			position-anchor: --nav-anchor;
+			flex-wrap: wrap;
+			height: auto;
+			min-height: 46px;
+			justify-content: flex-start;
+			gap: 6px 10px;
+		}
+			#nav-list a {
+				padding: 0.3rem 0.2rem;
+				font: normal 0.9rem/1 var(--font-a);
+				text-decoration: none;
+				color: var(--color-emphasis);
+			}
+				#nav-list a:hover {
+					color: var(--color-bkg);
+					text-decoration: underline 2px;
+				}
+		#search-form.aberto {
+			position-anchor: --search-anchor;
+			flex-wrap: nowrap;
+			height: 46px;
+			gap: 0;
+		}
+			#search-form input {
+				flex: 1 1 0; /* -grow, -shrink, -basis */
+				min-width: 20px;
+				height: 30px;
+				border: 2px transparent;
+			}
+			#search-form button {
+				flex: 0 0 45px;
+				width: 45px;
+				height: 30px;
+				border-bottom-left-radius: 0;
+			}
+		#tag-list.aberto { 
+			display: flex;
+			flex-direction: column;
+			position: absolute;
+			top: 110%; /* prende o >topo< da lista na base do botão (100%) + 10% de respiro */
+			left: 0;
+			min-width: 180px;
+			max-height: 240px;  /* trava a altura */ 
+			overflow-y: auto;  /* cria rolagem caso haja transbordamento vertical */
+			list-style: none;
+			gap: 8px;
+		}
+	.subscribe-div {	
+		display: none;
+	}
+
+	/* === TELAS MAIORES: a partir de 580px  === */	
+	@media (min-width: 580px) {
+		header {
+		display: grid;
+		grid-template-columns: 2fr 1fr auto;
+		grid-template-rows: auto;
+		gap: 16px 20px;
+		padding: 18px 18px 14px 18px;
+	}
 		#header-title {
 			grid-column: 3;
 			grid-row: 1 / 3;
-			text-align: right;
+			top: 0;
 			align-self: start;
 		}
-			#header-title h1 {
-				margin: 0;
-				line-height: 1;
-			}
-			#header-title a {
-				font: 1.6rem/1 var(--font-title);
-			}
-			#header-title p {
-				font-size: 0.9rem;
-				margin: 4px 0 0 0;
-				white-space: nowrap;
-			}
 		#nav-wrapper {
 			grid-column: 1 / 3;
-			grid-row: 1;
-		}
-			#nav-list {
-				justify-content: space-between;  /* espaça ponta a ponta 
-				gap: 15px;
-				padding: 0;
-				margin: 0;
-			}
-			#nav-list a {
-				font-size: 0.95rem;
-			}
-		#search-wrapper {   /* bloco de pesquisa 
-			grid-column: 1;
 			grid-row: 2;
+			top: 0;
+			min-width: 430px;
+			max-width: 550px;
 		}
-			#search-form {    /* só form+button 
-				max-width: none;
-			}
+		#search-wrapper {
+			grid-column: 1;
+			grid-row: 1;
+			top: 0;
+			align-self: end;
+			max-width: 400px;
+		}
 		#tag-wrapper {
 			grid-column: 2;
-			grid-row: 2;
+			grid-row: 1;
+			top: 0;
+			align-self: end;
+		}
+		button { border-radius: 0; }
+		#nav-button { display: none; }
+		#search-button { display: none; }
+
+		#nav-list,
+		#search-form
+		 {	  /* conteúdo dos três botões fechados */
+			display: flex;
+			position: static;
 			width: auto;
-			padding-top: 0;
-			white-space: nowrap;  /* proíbe o texto de quebrar 
+			max-width: none;
+			align-items: flex-end;
+			margin: 0;
+			background-color: none;
+			box-shadow: none;
+			flex: 1;
+			justify-content: space-between;
+			}
+	}
+	/* === DESKTOP: a partir de 920px === */
+	@media (min-width: 920px) {
+		header {
+			display: block;
+			position: sticky;
+			bottom: 0; /* trava quando o fundo do header alcançar o fundo da janela */
+			align-self: end;
+			min-height: 100vh; /* ocupa tudo se couber, ou cresce e empurra o scroll */
+			padding: 58px 30px 20px 18px;
+			margin: 0;
+			z-index: 100;
+		}
+		#header-title p { text-align: left; }
+		#header-title a { font: 2.5rem/1.25 var(--font-title);}
+
+		#nav-wrapper {
+			margin: 20px 0;
+			display: block;
+			min-width: 0;
+		}
+			#nav-list {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: flex-start;
+				gap: 6px;
+			}
+		#search-wrapper {
+			margin-top: 45px;
+			display: block;
+			min-width: 0;
+		}
+		#tag-wrapper {
+			margin-top: 10px;
 		}
 			#tag-list {
 				position: absolute;
@@ -297,12 +326,36 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
 				margin-top: 6px;
 				z-index: 100;
 			}
-		header .subscribe-div {
-			display: none;
+		.subscribe-div {
+			display: flex;
+			flex-wrap: wrap;
+			margin: 40px 0;
+			gap: 6px;
 		}
+			.subscribe-form {
+				display: flex;
+				flex: 1 1 100%;
+				min-width: 0;
+			}
+			.subscribe-form input {
+				flex: 1 1 0; /* -grow, -shrink, -basis */
+				min-width: 20px;
+				height: 30px;
+				border: 2px transparent;
+			}
+			.rss-div {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				margin-top: 15px;
+			}	
+				.rss-div a:hover::after {
+					content: none;
+				}
 	}
-
 </style>
+
+<!-- tags? clicar fora? fechar outros -->
 
 <script>
 	//	cria na memória uma constante de dado nome e varre o html buscando uma tag de id exato para associar a essa constante:

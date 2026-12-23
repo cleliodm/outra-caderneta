@@ -16,8 +16,8 @@ seletores personalizados:
 	box-sizing: border-box;
 	margin: 0;
 	padding: 0;
-	/* TEMP: */ 
-	border: 1px dashed rgb(163, 1, 150);
+	/* TEMP: 
+	border: 1px dashed rgb(163, 1, 150); */
 }
 :root {	/* raiz da árvore do documento, serve para o arquivo inteiro, variáveis globais */
 	--color-main: #3f3430;
@@ -97,8 +97,8 @@ main .placeholder {
 		border: 2px dashed var(--color-main);
 	}
 	
-
-/* =========== LINKS ===========
+*/
+/* =========== LINKS =========== */
 
 a {
 	font: 0.9rem/1 var(--font-a);
@@ -111,21 +111,20 @@ a {
 		text-decoration: underline 2px;
 	}
 	a:hover::after {
-		content: " ↘" / ""; 	/* a /+"" para leitores de tela ignorarem 	
+		content: " ↘" / ""; 	/* a /+"" para leitores de tela ignorarem */	
 	}
-	#rss-text a:hover::after { /* exceção para link do rss 
+	#rss-text a:hover::after { /* exceção para link do rss */
 		content: none	
 	}
 a[rel~="external"] {
 	color: var(--color-a-external);
 }
 	/* a[rel~="external"]::after {
-		content: " ↗" / ""; 	/* a /+"" para leitores de tela ignorarem 	
-	}	
+		content: " ↗" / ""; 	/* a /+"" para leitores de tela ignorarem 
+	} */
 	a[rel~="external"]:hover {
 		color: var(--color-text);
 	}
 	a[rel~="external"]:hover::after {
-		content: " ↗" / ""; 	/* a /+"" para leitores de tela ignorarem 
+		content: " ↗" / ""; 	/* a /+"" para leitores de tela ignorarem */
 	}
-*/
