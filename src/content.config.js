@@ -16,19 +16,19 @@ const postSchema = z.object ({
 
 // busca pela coleção de textos:
 const textos = defineCollection ({
-    loader: glob ({ pattern: '**/*.md', base: '.src/content/textos' }),
+    loader: glob ({ pattern: '**/*.md', base: './src/content/textos' }),
     schema: postSchema,
 });
 
 // busca pela coleção de desenhos:
 const desenhos = defineCollection ({
-    loader: glob ({ pattern: '**/*.md', base: '.src/content/desenhos' }),
+    loader: glob ({ pattern: '**/*.md', base: './src/content/desenhos' }),
     schema: postSchema,
 });
 
 // busca coleção de histórico, para controle de alterações:
 const historico = defineCollection ({
-    loader: glob ({ pattern: '**/*.md', base: '.src/content/historico' }),
+    loader: glob ({ pattern: '**/*.md', base: './src/content/historico' }),
     schema: postSchema,
 });
 

@@ -19,7 +19,7 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
     </div>
     
     <div id="nav-wrapper">
-		<button id="nav-button" type="button" aria-label="abrir menu" aria-expanded="false" aria-controls="nav-list"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+		<button id="nav-button" type="button" aria-label="abrir menu" aria-expanded="false" aria-controls="nav-list"> <!--  label diz o que é, expanded informa se está open e controls refere o que ele controla -->
             <!-- google icon de menu: -->
             <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </button>
@@ -36,7 +36,7 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
     </div>
     
     <div id="search-wrapper">
-		<button id="search-button" type="button" aria-label="abrir pesquisa" aria-expanded="false" aria-controls="search-form"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+		<button id="search-button" type="button" aria-label="abrir pesquisa" aria-expanded="false" aria-controls="search-form"> <!--  label diz o que é, expanded informa se está open e controls refere o que ele controla -->
             <!-- google icon de lupa: -->
             <span class="material-symbols-outlined" aria-hidden="true">search</span>
         </button>
@@ -51,7 +51,7 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
     </div>	
     
     <div id="tag-wrapper">
-        <button id="tag-button" type="button" aria-label="lista de tags" aria-expanded="false" aria-controls="tag-list"> <!--  label diz o que é, expanded informa se está aberto e controls refere o que ele controla -->
+        <button id="tag-button" type="button" aria-label="lista de tags" aria-expanded="false" aria-controls="tag-list"> <!--  label diz o que é, expanded informa se está open e controls refere o que ele controla -->
             por tags 
         </button>
 
@@ -118,7 +118,8 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
 				color: var(--color-bkg);
 			}
 			#header-title a:hover::after,
-			#nav-list a:hover:after { 	/* tira as setinhas aplicadas por padrão em links */
+			#nav-list a:hover::after,
+			#tag-list a:hover::after { 	/* tira as setinhas aplicadas por padrão em links */
 				content: none; 
 			} 
 	#nav-wrapper { grid-column: 1;}
@@ -152,21 +153,22 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
 			border: 2px dashed var(--color-bkg);
 		}
 	#nav-button { anchor-name: --nav-anchor; }
-	#search-button { anchor-name: --search-anchor;}
+	#search-button { anchor-name: --search-anchor; }
+	#tag-button { anchor-name: --tag-anchor; }
 
 	#nav-list,
 	#search-form,
-	#tag-list {	  /* conteúdo dos três botões fechados */
+	#tag-list {	  /* os três botões fechados */
 		display: none;
 	}
-		#nav-list.aberto,
-		#search-form.aberto {
+		#nav-list.open,	/*os três botões abertos */
+		#search-form.open,
+		#tag-list.open {
 			display: flex;
 			box-sizing: border-box;
 			position: fixed;   /* baseado nos anchors */
 			top: anchor(bottom); 
 			left: anchor(left); 
-			right: 0;
 			width: auto;
 			max-width: 518px;
 			align-items: center;
@@ -178,25 +180,26 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
 			background-color: var(--color-emphasis2);
 			box-shadow: 0px 1px 4px #0000004b;
 		}
-		#nav-list.aberto {
+		#nav-list.open {
 			position-anchor: --nav-anchor;
 			flex-wrap: wrap;
 			height: auto;
 			min-height: 46px;
-			justify-content: flex-start;
-			gap: 6px 10px;
+			justify-content: flex;
+			gap: 14px 17px;
 		}
-			#nav-list a {
-				padding: 0.3rem 0.2rem;
-				font: normal 0.9rem/1 var(--font-a);
-				text-decoration: none;
-				color: var(--color-emphasis);
+			#nav-list a,
+			#tag-list a {
+			font: normal 0.9rem/1 var(--font-a);
+			text-decoration: none;
+			color: var(--color-emphasis);
+		}
+			#nav-list a:hover,
+			#tag-list a:hover {
+				color: var(--color-bkg);
+				text-decoration: underline 2px;
 			}
-				#nav-list a:hover {
-					color: var(--color-bkg);
-					text-decoration: underline 2px;
-				}
-		#search-form.aberto {
+		#search-form.open {
 			position-anchor: --search-anchor;
 			flex-wrap: nowrap;
 			height: 46px;
@@ -214,18 +217,21 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
 				height: 30px;
 				border-bottom-left-radius: 0;
 			}
-		#tag-list.aberto { 
-			display: flex;
+		#tag-list.open { 
+			position-anchor: --tag-anchor;
 			flex-direction: column;
-			position: absolute;
-			top: 110%; /* prende o >topo< da lista na base do botão (100%) + 10% de respiro */
-			left: 0;
-			min-width: 180px;
-			max-height: 240px;  /* trava a altura */ 
-			overflow-y: auto;  /* cria rolagem caso haja transbordamento vertical */
+			/* width: max-content;*/
+			width: max-content;
+			max-height: 200px;  /* trava a altura para criar rolagem */
+			overflow-y: auto;
+			scrollbar-gutter: stable;
+			align-items: start;
 			list-style: none;
-			gap: 8px;
-		}
+			gap: 6px;
+		} 
+			#tag-list.open li {
+				white-space: nowrap;
+			}
 	.subscribe-div {	
 		display: none;
 	}
@@ -308,7 +314,7 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
 				display: flex;
 				flex-wrap: wrap;
 				justify-content: flex-start;
-				gap: 6px;
+				gap: 15px;
 			}
 		#search-wrapper {
 			margin-top: 45px;
@@ -355,42 +361,55 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
 	}
 </style>
 
-<!-- tags? clicar fora? fechar outros -->
-
-<script>
-	//	cria na memória uma constante de dado nome e varre o html buscando uma tag de id exato para associar a essa constante:
-	const navButton = document.getElementById('nav-button');
-	const navList = document.getElementById('nav-list');
-
-	const searchButton = document.getElementById('search-button');
-	const searchForm = document.getElementById('search-form');
-
-	const tagButton = document.getElementById('tag-button');
-	const tagList = document.getElementById('tag-list');
-
-	//	fica "ouvindo um elemeto" na espera de uma ação (aqui, um clique) e diz o que fazer quando ela acontecer, que é o que está dentro dos {} em "() => {}". a ? diz para só executar se o elemento existir:
-	navButton?.addEventListener('click', () => {
-		//	toggle booleano (true/false) para a constante "estaAberto", a depender de se "navList" contém a classe "aberto": se tiver, ele remove, se não tiver, ele adiciona:
-		const estaAberto = navList?.classList.toggle('aberto');
-		// atualizações dos campos "aria-label" e "aria-extended" do navButton para informar se o menu está aberto ou não:
-		navButton.setAttribute('aria-expanded', String(estaAberto));
-		navButton.setAttribute('aria-label', estaAberto ? 'fechar menu' : 'abrir menu');
+<script is:inline> /* indica javascript puro, sem typescript, pro vscode parar de encher o saco */
+	// const cria uma variável (wrappers) que não será reatribuída. os [] a definem como array, pra evitar repetição de código, contendo os 3 pares botão+lista+aria, cujas propriedades são definidas dentro de cada {}:
+	const wrappers = [
+		{
+			button: document.getElementById('nav-button'),
+			content: document.getElementById('nav-list'),
+			labelOpen: 'fechar menu',
+			labelClosed: 'abrir menu',
+		},
+		{
+			button: document.getElementById('search-button'),
+			content: document.getElementById('search-form'),
+			labelOpen: 'fechar pesquisa',
+			labelClosed: 'abrir pesquisa',
+		},
+		{
+			button: document.getElementById('tag-button'),
+			content: document.getElementById('tag-list'),
+			labelOpen: 'fechar lista de tags',
+			labelClosed: 'abrir lista de tags',
+		},
+	];
+	// abre ou fecha um wrapper e mantém o botão correspondente atualizado:
+	function openWrapper(wrapper, isOpen) {
+		// toggle da classe ".open" para o CSS. quando os () contêm um só argumento, é um toggle cego on/off; quando há um segundo valor (booleano), o toggle vira ordem direta:
+		wrapper.content.classList.toggle('open', isOpen);
+		// atualiza os arias sobre o estado do wrapper. setAttribute() exige sempre dois argumentos (nome do atributo, valor). String() transforma o booleano true em "true". "(x) ? (y) : (z)" significa "if (x) = true, (y), else (z).:
+		wrapper.button.setAttribute('aria-expanded', String(isOpen));
+		wrapper.button.setAttribute('aria-label', isOpen ? wrapper.labelOpen : wrapper.labelClosed);
+	}
+	// fecha todos os wrappers e atualiza os estados dos 3 botões. () vazios significam que ela é executada sem exigir nenhum valor:
+	function closeWrappers() {
+		// forEach percorre a lista "wrappers" em loop, colocando cada item por vez na variável "wrapper". => (arrow function) indica o que fazer com cada wrapper: executar a função openWrapper, entregando o item (wrapper) da vez e o valor "false":
+		wrappers.forEach((wrapper) => openWrapper(wrapper, false));
+	}
+	// escuta os cliques na página inteira. no addEventListener (tipo, ação), o 'click'(aspas simples) é  palavra-chave nativa do navegador, nome oficial de um evento. dentro do {}, as instruções que a função deve executar e guardar na variável temporária "(event)":
+	document.addEventListener('click', (event) => {
+		// wrappers.find busca em "wrappers" o primeiro objeto que passe no teste descrito depois de => : o alvo do click (event.target) está contido (contains) no item (wrapper.button)? se sim, esse alvo é guardado em "clickedWrapper"; senão, essa variável fica "undefined"(vazia):
+		const clickedWrapper = wrappers.find( (wrapper) => wrapper.button.contains(event.target) );
+		
+		if (clickedWrapper) { // "if (pergunta) {ação para resposta "sim"} else {ação para resposta "não"}. a pergunta aqui é "clickWrapper" tem algum valor?
+			// 3 ações: 1) wasOpen recebe true se "clickWrapper.content" tiver a classe "open"; 2) executa closeWrappers; 3) se wasOpen for false (!) executa openWrapper no clickedWrapper entregando o valor true:
+			const wasOpen = clickedWrapper.content.classList.contains('open');
+			closeWrappers(); 
+			if (!wasOpen) openWrapper(clickedWrapper, true); // quando o if tem apenas uma instrução para executar, pode-se omitir as {}. ! inverte o valor.
+		}
+		// o primeiro () é booleano true/false (a pergunta do else "if"). o segundo () contém o teste de .some: a variável "wrapper" [o terceiro () ] contém o alvo do click (event) em wrapper.content? se for verdadeiro para algum dos itens de (wrappers), devolve o valor "true"; senão, "false". ! inverte a resposta final.
+		else if ( !wrappers.some( (wrapper) => wrapper.content.contains(event.target) ) ) {
+		closeWrappers();
+		}
 	});
-	
-	searchButton?.addEventListener('click', () => {
-		//	toggle booleano (true/false) para a constante "estaAberto", a depender de se "searchForm" contém a classe "aberto": se tiver, ele remove, se não tiver, ele adiciona:
-		const estaAberto = searchForm?.classList.toggle('aberto');
-		// atualizações dos campos "aria-label" e "aria-extended" do searchButton para informar se o menu está aberto ou não:
-		searchButton.setAttribute('aria-expanded', String(estaAberto));
-		searchButton.setAttribute('aria-label', estaAberto ? 'fechar pesquisa' : 'abrir pesquisa');
-	});
-
-	tagButton?.addEventListener('click', () => {
-		//	toggle booleano (true/false) para a constante "estaAberto", a depender de se "tag" contém a classe "aberto": se tiver, ele remove, se não tiver, ele adiciona:
-		const estaAberto = tagList?.classList.toggle('aberto');
-		// atualizações dos campos "aria-label" e "aria-extended" do tagButton para informar se o menu está aberto ou não:
-		tagButton.setAttribute('aria-expanded', String(estaAberto));
-		tagButton.setAttribute('aria-label', estaAberto ? 'fechar lista de tags' : 'abrir lista de tags');
-	});
-
 </script>

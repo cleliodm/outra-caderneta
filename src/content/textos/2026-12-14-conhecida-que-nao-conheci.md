@@ -68,7 +68,7 @@ mas acho que o lance é esse, não é? não temos uma narrativa. só há narrati
 
 *
 
-da última vez que me lembrei da poeta, acabei comentando essa história num post do blog de uma amiga. agosto de 2022. agora, 2026, reaproveitei boa parte daquele comentário pra fazer este post. já é [um tema que tem ocupado](/2025-11-13-lembranca-como-retalho) boa parte da minha vida nos últimos anos, achei que seria massa dar a ele alguma forma, de novo.
+da última vez que me lembrei da poeta, acabei comentando essa história num [post do blog de uma amiga](). agosto de 2022. agora, 2026, reaproveitei boa parte daquele comentário pra fazer este post. já é [um tema que tem ocupado](/2025-11-13-lembranca-como-retalho) boa parte da minha vida nos últimos anos, achei que seria massa dar a ele alguma forma, de novo.
 
 é mesmo curioso como ela me marcou com tão pouco. e, sei lá, acho bonito que toda vez que volta, ela se amarra à escrita de alguma forma.
 
