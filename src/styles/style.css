@@ -34,16 +34,60 @@ seletores personalizados:
 	--font-a: "Geist Mono", Courier, monospace;
 	--font-notes: Arial, Verdana, Helvetica, sans-serif;
 }
-body {		/* seletor universal p/ todos os elementos do body */
-	font: normal 1rem/1.5 var(--font-p);
-}
-
-html,	/* por conta do border TEMP: */
+/* seletor universal p/ todos os elementos do body: */
 body {
-	border: 0px;
+	font: normal 1rem/1.5 var(--font-p);
+	background-color: var(--color-bkg);
 }
 
+/* por conta do border TEMP: */
+html, body { border: 0px; }
 
+/* ============ BOTÕES E FORMS ============= */
+button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 30px;
+	padding: 0 0.55rem;
+	font: bold 0.9rem var(--font-a);
+	text-decoration: none;
+	color: var(--color-main);
+	background-color: var(--color-emphasis);
+	cursor: pointer;
+	border: 2px solid transparent;
+	border-radius: 0;
+	box-shadow: 0px 1px 4px #0000002a;
+}
+	button:hover {
+		color: var(--color-emphasis);
+		background-color: var(--color-emphasis2);
+		border: 2px dashed var(--color-bkg);
+	}
+input {
+	flex: 1 1 0; /* -grow, -shrink, -basis */
+	min-width: 20px;
+	height: 30px;
+	border: 2px transparent;
+}
+/* =========== LINKS =========== */
+/* padrão, internos: */
+a {
+	font: 0.9rem/1 var(--font-a);
+	color: var(--color-a-internal);
+	text-decoration: none;
+	cursor: pointer;
+}
+	a:hover {
+		color: var(--color-text);
+		text-decoration: underline 2px;
+	}
+	a:hover::after { content: " ↘" / ""; } /* (/+"") p/ leitores de tela ignorarem a seta */
+
+/* externos: */
+	a[rel~="external"] { color: var(--color-a-external); }
+		a[rel~="external"]:hover { color: var(--color-text); }
+		a[rel~="external"]:hover::after { content: " ↗" / ""; } /* (/+"") p/ leitores de tela ignorarem a seta */
 
 /* ============ MAIN ============= 
 main {
@@ -96,35 +140,5 @@ main .placeholder {
 		background-color: var(--color-emphasis3);
 		border: 2px dashed var(--color-main);
 	}
-	
-*/
-/* =========== LINKS =========== */
 
-a {
-	font: 0.9rem/1 var(--font-a);
-	color: var(--color-a-internal);
-	text-decoration: none;
-	cursor: pointer;
-}
-	a:hover {
-		color: var(--color-text);
-		text-decoration: underline 2px;
-	}
-	a:hover::after {
-		content: " ↘" / ""; 	/* a /+"" para leitores de tela ignorarem */	
-	}
-	#rss-text a:hover::after { /* exceção para link do rss */
-		content: none	
-	}
-a[rel~="external"] {
-	color: var(--color-a-external);
-}
-	/* a[rel~="external"]::after {
-		content: " ↗" / ""; 	/* a /+"" para leitores de tela ignorarem 
-	} */
-	a[rel~="external"]:hover {
-		color: var(--color-text);
-	}
-	a[rel~="external"]:hover::after {
-		content: " ↗" / ""; 	/* a /+"" para leitores de tela ignorarem */
-	}
+*/

@@ -1,0 +1,82 @@
+---
+
+import { getCollection } from "astro:content";
+
+---
+<!-- seção aparece no HEADER se a tela for maior que 920px, no FOODER se a tela for menor -->
+
+<div class="subscribe-div">
+    <p class="subscribe-text">receba atualizações por e-mail (sem spam, juro):</p>
+    
+    <form class="subscribe-form" action="#" method="post" autocomplete="off">
+        <input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required/>
+        <button type="submit" aria-label="assinar">assinar</button>
+    </form>
+
+    <div class="rss-div">
+        <p>ou assine o RSS: </p>
+        <!-- google icon de RSS: -->
+        <a href="/rss-feed.xml" aria-label="assinar feed RSS">
+            <span class="material-symbols-outlined" aria-hidden="true">rss_feed</span>
+        </a>
+    </div>
+</div>
+
+<style>
+    /* === padrão MOBILE FIRST (até 920px) === */
+    .subscribe-div {
+        flex-direction: column;
+        gap: 6px;
+    }
+    .subscribe-form {
+        display: flex;
+        wrap: nowrap;
+		width: 100%;
+		max-width: 420px;
+		align-self: end;
+    }
+        .subscribe-form button,
+        .rss-div a {
+            color: var(--color-emphasis);
+            background-color: var(--color-main);
+            border: 2px solid transparent;
+	        border-radius: 0;
+        }
+            .subscribe-form button:hover,
+            .rss-div a:hover {
+                color: var(--color-emphasis2);
+		        background-color: var(--color-emphasis3);
+                border: 2px dashed var(--color-emphasis2);
+            }
+    .rss-div {
+        display: inline-flex;
+        align-self: end;
+        align-items: center;
+        padding-top: 6px;
+        gap: 10px;
+    }
+	    .rss-div a:hover::after { content: none } /* exceção da setinha para o link do rss */
+    
+    /* === padrão MOBILE FIRST (até 920px) === */
+    @media (min-width: 920px) {
+            .subscribe-form button,
+            .rss-div a {
+                color: var(--color-main);
+	            background-color: var(--color-emphasis);
+                border: 2px solid transparent;
+	            border-radius: 0;
+            }
+                .subscribe-form button:hover,
+                .rss-div a:hover {
+                    color: var(--color-emphasis);
+		            background-color: var(--color-emphasis2);
+		            border: 2px dashed var(--color-bkg);
+                }
+        .rss-div {
+            align-self: start;
+        }
+    }
+</style>
+
+<script>
+</script>

@@ -29,19 +29,16 @@ corpo do html normal, onde começa o documento em si.  -->
 </head>
 
 <body>
-
+    
     <Header />
 
     <main>
-        
         <slot />
-    
     </main>
 
     <Footer />
 
 </body>
-
 </html>
 
 <style>
@@ -49,12 +46,13 @@ corpo do html normal, onde começa o documento em si.  -->
 	    celulares e telas pequenas: 360px a 440px
         tablets e telas médias:     768px a 1024px
         notebooks                   1280px a
-        desktop:                    1920px ou mais */
-
+        desktop:                    1920px ou mais
+    */
     /* === MOBILE-FIRST: até 920px === */
-    body { 
-        display: block;
-    }
+    
+    :global(header .subscribe-div) { display: none; }
+    :global(footer .subscribe-div) { display: flex; }
+
     /* === DESKTOP: a partir de 920px  === */
     @media (min-width: 920px) {
         body {
@@ -66,14 +64,17 @@ corpo do html normal, onde começa o documento em si.  -->
                 "footer	header";
             min-height: 100vh; /* 100% viewport height */
         }
-        :global(header) { /* porque header (e footer) são escopados de outros arquivos */
-            grid-area: header;
-        }
-        main {
-            grid-area: main;
-	    }
-        :global(footer) {
-            grid-area: footer;
-        }
+        
+        /* ":global()" porque header (e footer) são escopados de outros arquivos: */
+        :global(header) { grid-area: header; }
+            :global(header .subscribe-div) { display: flex; }
+
+        main { grid-area: main; }
+        
+        :global(footer) { grid-area: footer; }
+            :global(footer .subscribe-div) { display: none; }
     }
 </style>
+
+<script>
+</script>
