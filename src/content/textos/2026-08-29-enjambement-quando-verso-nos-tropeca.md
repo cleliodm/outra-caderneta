@@ -16,7 +16,7 @@ title: "enjambement: quando o verso nos tropeça"
 category: "ensaio"
 pubDate: 2026-08-29
 upDate: 2026-09-24
-tags:  ["ana c", "augusto dos anjos", "drummond", "literatura", "poesia", "prosa"]
+tags:  ["ana-c", "augusto-dos-anjos", "drummond", "literatura", "poesia", "prosa"]
 description: '(...) O poema é todo incrível, e suas estrofes finais são famosíssimas. Já vi o verso “Uma flor nasceu na rua!” pichado em mais de um lugar, vive sendo citado. Mas “Quarenta anos e nenhum problema/ resolvido, sequer colocado” sempre me pegou.'
 ---
 

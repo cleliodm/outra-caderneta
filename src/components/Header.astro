@@ -3,13 +3,13 @@
 import { getCollection } from "astro:content";
 import Subscribe from "../components/Subscribe.astro";
 
-// busca os posts de textos e desenhos e reúne em todosPosts:
+// busca os posts de textos e desenhos e reúne em allPosts:
 const textos = await getCollection('textos');
 const desenhos = await getCollection('desenhos');
-const todosPosts = [ ...textos, ...desenhos ];
+const allPosts = [ ...textos, ...desenhos ];
 
 // extrai as tags (ou vazio, "|| []"), remove duplicadas ("set") e ordena algabeticamente ("sort"):
-const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || []))].sort();
+const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].sort();
 
 ---
 
@@ -58,7 +58,7 @@ const todasTags = [...new Set(todosPosts.flatMap((post) => post.data.tags || [])
 
         <ul id="tag-list"> 
 			<!-- abrir {} no astro sinaliza javascript: -->
-			{todasTags.map( tag => ( /* .map passa por cada item de todasTags, um por vez, definindo-as como a var "tag" */
+			{allTags.map( tag => ( /* .map passa por cada item de allTags, um por vez, definindo-as como a var "tag" */
             	/* => (arrow function) transforma "tag" no que vem a seguir: o endereço do link. as crases criam texto dinâmico; /tags/ é texto fixo; ${...}: é espaço reservado para o valor atual de uma var */
 				<li><a href={`/tags/${tag}`}>#{tag}</a></li>
 			))}

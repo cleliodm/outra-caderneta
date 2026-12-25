@@ -1,7 +1,10 @@
 ---
 
 import { getCollection, render } from 'astro:content'; // o render transforma o conteúdo markdown em <content /> (html)
-import Base from '../layouts/Base.astro';
+import Base from "../layouts/Base.astro";
+
+const { post } = Astro.props;
+const { Content } = await render(post); // componente que o astro prepara pra exibir o corpo de um arquivo markdown
 
 ---
 <Base pageTitle={post.data.title}>
@@ -20,9 +23,16 @@ import Base from '../layouts/Base.astro';
 			<p>(visualizar modificações)</p>
 		</div>
 	</div>
+	
 	<article class="post-content">
-		
+		<Content />
 	</article>
+	
 	<aside class="paper-notes"></aside>
-
 </Base>
+
+<style>
+</style>
+
+<script>
+</script>

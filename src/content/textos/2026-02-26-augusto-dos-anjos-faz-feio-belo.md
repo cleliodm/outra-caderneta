@@ -16,7 +16,7 @@ title: "augusto dos anjos faz o feio do belo"
 category: "ensaio"
 pubDate: 2026-02-26
 upDate: 2026-08-27
-tags:  ["augusto dos anjos", "poesia", "literatura"]
+tags:  ["augusto-dos-anjos", "poesia", "literatura"]
 description: '(...) O poema é todo incrível, e suas estrofes finais são famosíssimas. Já vi o verso “Uma flor nasceu na rua!” pichado em mais de um lugar, vive sendo citado. Mas “Quarenta anos e nenhum problema/ resolvido, sequer colocado” sempre me pegou.'
 ---
 

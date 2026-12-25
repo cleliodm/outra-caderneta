@@ -17,7 +17,7 @@ category: "poesia"
 pubDate: 2026-11-12
 # upDate: 
 # tags:  [""]
-description: ""
+description: "(...) meu nome sempre será / meu, um nome que não manca"
 ---
 
 # questão de física
