@@ -7,8 +7,7 @@ import Subscribe from "../components/Subscribe.astro";
 const textos = await getCollection('textos');
 const desenhos = await getCollection('desenhos');
 const allPosts = [ ...textos, ...desenhos ];
-
-// extrai as tags (ou vazio, "|| []"), remove duplicadas ("set") e ordena algabeticamente ("sort"):
+// extrai as tags (pode vir vazio, "|| []"), remove duplicadas (set) e ordena algabeticamente (sort):
 const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].sort();
 
 ---
@@ -58,8 +57,8 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
 
         <ul id="tag-list"> 
 			<!-- abrir {} no astro sinaliza javascript: -->
-			{allTags.map( tag => ( /* .map passa por cada item de allTags, um por vez, definindo-as como a var "tag" */
-            	/* => (arrow function) transforma "tag" no que vem a seguir: o endereço do link. as crases criam texto dinâmico; /tags/ é texto fixo; ${...}: é espaço reservado para o valor atual de uma var */
+			{allTags.map( tag => ( // .map passa por cada item de allTags, um por vez, definindo-as como a var "tag"
+            	// => (arrow function) transforma "tag" no que vem a seguir: o endereço do link. as crases criam texto dinâmico; /tags/ é texto fixo; ${...}: é espaço reservado para o valor atual de uma var:
 				<li><a href={`/tags/${tag}`}>#{tag}</a></li>
 			))}
         </ul>
@@ -201,7 +200,7 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
 		grid-template-columns: 2fr 1fr auto;
 		grid-template-rows: auto;
 		gap: 16px 20px;
-		padding: 18px 18px 14px 18px;
+		padding: 18px 22px 14px 22px;
 	}
 		#header-title {
 			grid-column: 3;
@@ -256,7 +255,7 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
 			bottom: 0; /* trava quando o fundo do header alcançar o fundo da janela */
 			align-self: end;
 			min-height: 100vh; /* ocupa tudo se couber, ou cresce e empurra o scroll */
-			padding: 58px 30px 20px 18px;
+			padding: 58px 40px 20px 20px;
 			margin: 0;
 			z-index: 100;
 			gap: 14px;
@@ -276,7 +275,7 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
 		}
 		#tag-wrapper {
 			align-self: start;
-			padding-bottom: 22px;
+			padding-bottom: 18px;
 		}
 			#tag-list {
 				position: absolute;

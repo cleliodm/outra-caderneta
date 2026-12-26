@@ -4,7 +4,7 @@
 <!-- seção aparece no HEADER se a tela for maior que 920px, no FOODER se a tela for menor -->
 
 <div class="subscribe-div">
-    <p class="subscribe-text">receba atualizações por e-mail (sem spam, juro):</p>
+    <p class="subscribe-text">receba atualizações por e-mail<br>(sem spam, juro):</p>
     
     <form class="subscribe-form" action="#" method="post" autocomplete="off">
         <input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required/>
@@ -55,7 +55,7 @@
     }
 	    .rss-div a:hover::after { content: none } /* exceção da setinha para o link do rss */
     
-    /* === padrão MOBILE FIRST (até 920px) === */
+    /* === DESKTOP (a partir de 920px) === */
     @media (min-width: 920px) {
             .subscribe-form button,
             .rss-div a {

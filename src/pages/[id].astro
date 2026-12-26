@@ -1,37 +1,34 @@
 ---
 
-import { getCollection, render } from 'astro:content'; // o render transforma o conteúdo markdown em <content /> (html)
+import { render } from 'astro:content';
 import Base from "../layouts/Base.astro";
 
 const { post } = Astro.props;
-const { Content } = await render(post); // componente que o astro prepara pra exibir o corpo de um arquivo markdown
+const { Content } = await render(post); // render processa os markdowns para serem puxados pro html via <content />; await espera a operação assíncrona ser concluída.
 
 ---
-<Base pageTitle={post.data.title}>
+<Base pageTitle={`${post.data.title} | outra caderneta`}> <!-- (``) criam string; ${...} inserem um valor de uma expressão js -->
+		<div id="post-grid">
 
-	<div class="post-header">
-		<!--
-		<div class="post-title">
-		
-		</div>
-		-->
+			<div id="post-header">
+				<p><strong>(categoria)</strong></p>
+				<p>(data de criação)</p>
+				<p>(última modificação)</p>
+				<p>(visualizar modificações)</p>
+			</div>
+			
+			<article id="post-content">
+			
+				<Content />
+			</article>
+			
+			<aside id="post-notes"></aside>
 
-		<div id="post-info">
-			<p><strong>(categoria)</strong></p>
-			<p>(data de criação)</p>
-			<p>(última modificação)</p>
-			<p>(visualizar modificações)</p>
 		</div>
-	</div>
-	
-	<article class="post-content">
-		<Content />
-	</article>
-	
-	<aside class="paper-notes"></aside>
 </Base>
 
 <style>
+
 </style>
 
 <script>

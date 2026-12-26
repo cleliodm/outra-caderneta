@@ -26,31 +26,3 @@
 	</div>
 </main>
 
-
-<!--  ======== JAVA! ======= -->
-<script>
-	//	cria na memória uma constante de dado nome varre o html buscando uma tag de id exato para associar a essa constante:
-	const wrapperMenu = document.getElementById('nav-wrapper');
-	const btnMenu = document.getElementById('nav-button');
-	const navMenu = document.getElementById('header-nav');
-
-	//	fica "ouvindo um elemeto" na espera de uma ação (aqui, um clique) e diz o que fazer quando ela acontecer, que é o que está dentro dos {} em "() => {}":
-	btnMenu.addEventListener('click', () => {
-		//	toggle booleano (true/false) para a constante "estaAberto", a depender de se "navMenu" (tag header-nav) contém a classe "aberto": se tiver, ele remove, se não tiver, ele adiciona:
-		const estaAberto = navMenu.classList.toggle('aberto');
-		// atualizações dos campos "aria-label" e "aria-extended" do btnMenu (nav-button) para informar se o menu está aberto ou não;
-		btnMenu.setAttribute('aria-expanded', estaAberto);
-		btnMenu.setAttribute('aria-label', estaAberto ? 'fechar menu' : 'abrir menu');
-	});
-	
-	// quando um clique acontece no document inteiro (o html), "evento.target" informa qual elemento recebeu o clique. aqui, o ".contains(...)" pergunta à "wrapperMenu" (nav-wrapper, a <div> pai) se o clique ocorreu dentro dela (booleano), e o ! inverte o resultado:
-	document.addEventListener('click', (evento) => {
-		//	se (...) for verdadeiro (aqui, se o clique não foi dentro do wrapper), executa o bloco {...}: força o fechamento do menu e atualiza os aria-expanded e aria-label. 
-		if (!wrapperMenu.contains(evento.target)) {
-			navMenu.classList.remove ('aberto');
-			btnMenu.setAttribute('aria-expanded', 'false');
-			btnMenu.setAttribute('aria-label', 'abrir menu');
-		}
-	});
-</script>
-
