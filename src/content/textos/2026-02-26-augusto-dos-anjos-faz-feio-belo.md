@@ -20,8 +20,6 @@ tags:  ["augusto-dos-anjos", "poesia", "literatura"]
 description: '(...) O poema é todo incrível, e suas estrofes finais são famosíssimas. Já vi o verso “Uma flor nasceu na rua!” pichado em mais de um lugar, vive sendo citado. Mas “Quarenta anos e nenhum problema/ resolvido, sequer colocado” sempre me pegou.'
 ---
 
-# augusto dos anjos faz o feio do belo
-
 Um dos poetas que me fez realmente gostar de poesia na adolescência foi o Augusto dos Anjos. Trevoso e nascido no século 19, ele tem uma mistura muito única de eloquência e rigor formal com imagens macabras, misticismo, pessimismo existencial e vocabulário rebuscado. Tudo pra conquistar qualquer jovem *edgy* metido a intelectual.
 
 Mesmo sem entender boa parte das palavras — talvez até por causa disso — os poemas dele têm algo de hipnótico, que prende nossa atenção e se agarra na memória.

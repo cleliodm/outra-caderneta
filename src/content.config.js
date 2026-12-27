@@ -8,9 +8,9 @@ import { z } from 'astro/zod'; // define os campos no topo dos arquivos .md
 const postSchema = z.object ({
     title: z.string(), // exige title e o define como string (texto)
     category: z.string(), 
-    pubDate: z.coerce.date(), // lê e define pubDate como convertível ao formato de data local
+    pubDate: z.coerce.date(), // lê e define pubDate como convertível ao formato date do javascript (UTC padrão). na hora de chamar em um .astro, lembrar de usar ".toLocaleDateString('pt-BR')"
     upDate: z.coerce.date().optional(),  // campo opcional
-    tags: z.array(z.string()).optional(), // define tags como array (lista de palavras) de ao menos um item
+    tags: z.array(z.string()).optional(), // define tags como array (lista de palavras) permitindo lista vazia
     description: z.string(), 
 })
 // busca pela coleção de textos:
@@ -23,7 +23,7 @@ const desenhos = defineCollection ({
     loader: glob ({ pattern: '**/*.md', base: './src/content/desenhos' }),
     schema: postSchema,
 });
-// busca coleção de histórico, para controle de alterações:
+// busca pela coleção de histórico, para controle de alterações:
 const historico = defineCollection ({
     loader: glob ({ pattern: '**/*.md', base: './src/content/historico' }),
     schema: postSchema,

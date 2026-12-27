@@ -20,8 +20,6 @@ tags:  ["luto", "morte"]
 description: "talvez o que me incomode mais seja notar como nos apoiamos nesses retalhos para conseguirmos lidar com a situação atual, com a pessoa atual. como enxergarmos ela hoje através, em parte, da imagem que selecionamos — de novo, de propósito ou não — da pessoa que ela foi."
 ---
 
-# a lembrança como um retalho
-
 posso dizer que tenho a sorte(?) de ainda não ter lidado com a morte de pessoas muito próximas a mim. digo, próximas mesmo. já perdi parentes distantes, alguns conhecidos, alguns parentes de pessoas bem próximas. ainda assim, foram poucos no total. nunca fui a um funeral ou velório.
 
 o que vivo de mais parecido com um luto — sinto como um luto, não sei se todos concordariam com essa palavra — envolve uma doença degenerativa de alguém muito próximo. essa pessoa está viva, mas nossa relação foi transformada drástica e permanentemente. o que tínhamos antes se foi.

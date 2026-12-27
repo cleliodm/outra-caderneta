@@ -43,9 +43,21 @@ body {
 html, body { border: 0px; }
 
 /* ============ MAIN ============= 
-main {
-	background-color: var(--color-bkg);
+#texto-header h1 {
+	font: bold	1.8rem/1.1 var(--font-p);
+	color: var(--color-main);
+	}
+#texto-content h2 {
+	font: 1.6rem/1.1 var(--font-p);
+	color: var(--color-main);
+	margin-bottom: 1rem;
 }
+#texto-content p {
+	margin-bottom: 1.5rem;
+}
+
+		#texto-tags a:not(:last-child)::after { content: ","; }).
+
 .paper {
 	background-color: var(--color-emphasis);
 	box-shadow: 0px 1px 4px #0000004b;
@@ -123,6 +135,7 @@ input {
 	height: 30px;
 	border: 2px transparent;
 }
+
 /* =========== LINKS =========== */
 /* padrão, internos: */
 a {

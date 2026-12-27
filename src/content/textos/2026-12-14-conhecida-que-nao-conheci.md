@@ -20,8 +20,6 @@ tags:  ["poesia", "blog", "luto", "memória"]
 description: "acordei pensando naquela moça de novo. nunca sei qual foi o gatilho — se há algum —, mas segue acontecendo a cada três ou quatro anos. não lembro de ter sonhado com ela, mas talvez foi isso."
 ---
 
-# sobre uma conhecida que não conheci
-
 acordei pensando naquela moça de novo. nunca sei qual foi o gatilho — se há algum —, mas segue acontecendo a cada três ou quatro anos. não lembro de ter sonhado com ela, mas talvez foi isso.
 
 *

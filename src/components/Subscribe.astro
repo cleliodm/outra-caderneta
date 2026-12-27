@@ -4,7 +4,7 @@
 <!-- seção aparece no HEADER se a tela for maior que 920px, no FOODER se a tela for menor -->
 
 <div class="subscribe-div">
-    <p class="subscribe-text">receba atualizações por e-mail<br>(sem spam, juro):</p>
+    <p class="subscribe-text">receba atualizações por e-mail (sem spam, juro):</p>
     
     <form class="subscribe-form" action="#" method="post" autocomplete="off">
         <input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required/>
@@ -21,9 +21,12 @@
 </div>
 
 <style>
-    /* === padrão MOBILE FIRST (até 920px) === */
+    /* === padrão MOBILE FIRST (até 595px) === */
     .subscribe-div {
-        flex-direction: column;
+        /* display é definido no base.astro */
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
         gap: 6px;
     }
     .subscribe-form {
@@ -50,11 +53,15 @@
         display: inline-flex;
         align-self: end;
         align-items: center;
-        padding-top: 6px;
+        padding-top: 4px;
         gap: 10px;
     }
 	    .rss-div a:hover::after { content: none } /* exceção da setinha para o link do rss */
     
+     /* === TELAS MÉDIAS (a partir de 595px) === */
+    @media (min-width: 595px) {
+        .subscribe-div { flex-direction: column; }
+    }
     /* === DESKTOP (a partir de 920px) === */
     @media (min-width: 920px) {
             .subscribe-form button,

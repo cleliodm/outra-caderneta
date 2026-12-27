@@ -1,33 +1,114 @@
 ---
 
-import { render } from 'astro:content';
-import Base from "../layouts/Base.astro";
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
 
+// busca todos os posts e gera uma URL para cada um. o export permite que astro consiga chamar a  "getStaticPaths" de fora deste arquivo:
+export async function getStaticPaths() {
+	const textos = await getCollection('textos');
+	const desenhos = await getCollection('desenhos');
+	// reune as duas listas acima numa só (allPosts):
+	const allPosts = [ ...textos, ...desenhos ];
+	// return devolve "allPosts" [transformada pelo .map()] quando getStaticPaths é chamada; o map chama cada item da lista individualmente e o transforma em pacote de configuração para o astro, contendo duas "etiquetas" (params, props):
+	return allPosts.map((post) => ({
+		// para cada arquivo, chamado temporariamente pelo.map de "post, fabrica e devolve um pacote (valor) contendo a URL (params) e os dados do arquivo (em props)"
+		params: { id: post.id }, 
+		props: { post }, 
+	}))
+}
 const { post } = Astro.props;
-const { Content } = await render(post); // render processa os markdowns para serem puxados pro html via <content />; await espera a operação assíncrona ser concluída.
+const { Content } = await render(post); // render processa os markdowns para serem puxados pro html via <Content />; await espera a operação assíncrona ser concluída.
+const eDesenho = post.collection === 'desenhos';
 
 ---
 <Base pageTitle={`${post.data.title} | outra caderneta`}> <!-- (``) criam string; ${...} inserem um valor de uma expressão js -->
-		<div id="post-grid">
+	{eDesenho ? (	/* se eDesenho for verdadeiro, opera o primeiro (), senão, opera o segundo: */
 
-			<div id="post-header">
-				<p><strong>(categoria)</strong></p>
-				<p>(data de criação)</p>
-				<p>(última modificação)</p>
-				<p>(visualizar modificações)</p>
+		/* === GRID PARA DESENHOS === */
+		<div id="desenho-grid">
+			
+			<div id="desenho-header">
+				<h1>{post.data.title}</h1> 
+				<p id="desenho-category"><strong>{post.data.category}</strong></p>
+				<p id="desenho-pubdate">{post.data.pubDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
+				<hr />
+				{post.data.tags && ( /* map passa item por item da lista, chamando-os de "tag"; href gera os links usando a tag e `` para a / do url: */
+					<p id="desenho-tags">
+						{post.data.tags.map( (tag) => (
+							<a href={`/&{tag}`}>#{tag}</a>
+						))}
+					</p>
+				)}
+				<p id="desenho-tags">{post.data.tags}</p>
 			</div>
 			
-			<article id="post-content">
-			
+			<article id="desenho-content">
 				<Content />
 			</article>
 			
-			<aside id="post-notes"></aside>
-
+			<aside id="desenho-notes">
+				<p>{post.data.description}</p>
+			</aside>
 		</div>
+	) : ( 	
+		/* === GRID PARA TEXTOS === */
+		<div id="texto-grid">
+			
+			<div id="texto-header">
+				<h1>{post.data.title}</h1>
+
+				<p id="texto-category"><strong>{post.data.category}</strong></p>
+				<p id="texto-pubdate">publicado em: {post.data.pubDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
+				{post.data.upDate && ( /* && funciona como um "se": caso esse campo estiver vazio, não gera os <p>: */
+					/* para inserir dois <p> nessa regra, tive que envolvê-los num elemento pai <>: */
+					<> 
+					<p id="texto-update">última atualização: {post.data.upDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
+					<button id="texto-button" type="button" aria-label="ver edições" aria-pressed="false" aria-controls="#">ver edições</button>
+					</>
+				)}
+				<hr /> 
+				{post.data.tags && ( /* map passa item por item da lista, chamando-os de "tag"; href gera os links usando a tag e `` para a / do url: */
+					<p id="texto-tags">
+						{post.data.tags.map( (tag) => (
+							<a href={`/&{tag}`}>#{tag}</a>
+						))}
+					</p>
+				)}
+			</div>
+			
+			<article id="texto-content">
+				<Content />
+			</article>
+			
+			<aside id="texto-notes"></aside>
+		</div>
+	)}
 </Base>
 
 <style>
+#texto-grid {
+	display: grid;
+	background-color: var(--color-emphasis);
+	box-shadow: 0px 1px 4px #0000004b;
+}
+#texto-header {
+	display: inline-flex;
+	align-items: end;
+	border-bottom: 1px solid var(--color-main);
+	background-color: var(--color-emphasis);
+	gap: 5px;
+}
+#texto-notes { 
+	text-align: left;
+}
+	#texto-notes h2 {
+	font: 1.6rem/1.1 var(--font-p);
+	color: var(--color-main);
+	}
+	#texto-notes p {
+		font: italic 0.9rem var(--font-notes);
+	}
+
 
 </style>
 

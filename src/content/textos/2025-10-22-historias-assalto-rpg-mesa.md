@@ -20,8 +20,6 @@ tags:  ["ttrpg", "heist"]
 description: "(...) preparando a sessão, pesquisei um pouco sobre esse tipo de história e cheguei numa aula de uma escritora, dubladora e marionetista (!) chamada mary robinette kowal. o que seria um narrador de rpg senão um marionetista imaginário? ela era a pessoa que eu queria ouvir."
 ---
 
-# sobre histórias de assalto e rpg de mesa
-
 este ano narrei uma aventurinha de rpg de mesa pela primeira vez. chamei uns amigos que nunca tinham jogado, pra experimentarmos todos juntos, sem pressão, e escolhi um sistema relativamente simples: o scum and villainy. por ser muito baseado em golpes e histórias de assalto, ele é perfeito pra histórias de um só encontro. além de ser bem divertido!
 
 preparando a sessão, pesquisei um pouco sobre esse tipo de história e cheguei numa aula (aula? apresentação? um vídeo) de uma escritora, dubladora e marionetista (!) chamada mary robinette kowal. o que seria um narrador de rpg senão um marionetista imaginário? ela era a pessoa que eu queria ouvir. 

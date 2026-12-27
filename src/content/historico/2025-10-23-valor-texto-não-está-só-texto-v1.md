@@ -20,8 +20,6 @@ tags:  ["literatura", "crítica"]
 description: '(...) Qualquer um poderia gostar de Paulo Coelho, ou até preferi-lo ao Dostoiévski, mas relativizar demais nos faria “abrir tanto a porta que acabaríamos dizendo que os dois são iguais. E isso não podemos aceitar”.'
 ---
 
-# o valor de um texto não está só no texto
-
 Lá pra 2017, 2016, participei de um “oficina” gratuita de escrita criativa aqui em BH. Entre aspas, assim, porque não foi bem uma oficina. Uma palestra, aula talvez. Um só encontro, de duas ou três horas, em que o professor apresentou algumas ideias e provocações sobre escrita, recheadas de exemplos, com uma projeção de powerpoint. Não houve nenhum exercício na hora.
 
 Lá pro meio da palestra, surgiu a velha discussão do que seria ou não **literário**. Éramos mais ou menos 20 pessoas, de diversas idades e áreas de atuação ou estudo. Começou com uma daquelas perguntas de professor que mais querem deixar a ideia no ar do que buscar, de fato, respostas. Não foi muito bem-feita na hora, mas fisgou a turma.

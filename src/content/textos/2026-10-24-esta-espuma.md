@@ -20,8 +20,6 @@ pubDate: 2026-10-24
 description: "o suicídio que seria / matarmos as palavras"
 ---
 
-# esta espuma
-
 o suicídio que seria  
 matarmos as palavras  
 todas, uma a uma, sem  

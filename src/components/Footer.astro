@@ -12,14 +12,23 @@ import Subscribe from "../components/Subscribe.astro";
 </footer>
 
 <style>
+    /* === PADRÃO: mobile e telas médias === */
     footer {
         display: flex;
         flex-direction: column;
         border-top: 1px dashed var(--color-main);
-        padding: 30px 20px 45px 180px;
+        padding: 30px 22px 45px 22px;
         gap: 1.5rem;
         text-align: right;
    	    background-color: var(--color-bkg);
+    }
+    /* === TELAS MÉDIAS: acima de 595px: === */
+    @media (min-width: 595px) {
+        footer { padding: 30px 30px 45px 140px; }
+    }
+    /* === DESKTOP: acima de 920px === */
+    @media (min-width: 920px) {
+        footer { padding: 30px 30px 45px 180px; }
     }
 </style>
 

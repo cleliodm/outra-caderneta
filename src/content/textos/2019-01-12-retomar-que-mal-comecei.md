@@ -20,8 +20,6 @@ tags:  ["internet", "blog"]
 description: "(...) é curioso que, anos depois, o que me faz querer voltar ao blog seja justamente isso: a internet não é a mesma coisa."
 ---
 
-# sobre retomar o que mal comecei
-
 passei uns bons anos flertando com a ideia de voltar a ter um blog. tive alguns quando adolescente; uns sozinho, outros com amigos, nenhum durou muito tempo. larguei mão lá pela época do fim do orkut (R.I.P.), por desânimo. a internet já não era a mesma coisa.
 
 é curioso que, anos depois, o que me faz querer voltar ao blog seja justamente isso: a internet não é a mesma coisa.

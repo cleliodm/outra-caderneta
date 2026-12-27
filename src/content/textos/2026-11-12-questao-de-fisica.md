@@ -20,8 +20,6 @@ pubDate: 2026-11-12
 description: "(...) meu nome sempre será / meu, um nome que não manca"
 ---
 
-# questão de física
-
 a dicção no singular  
 uma certeza de que, natural  
 meu nome sempre será  

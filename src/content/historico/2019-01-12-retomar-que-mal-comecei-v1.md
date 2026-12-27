@@ -20,8 +20,6 @@ tags:  ["internet", "blog"]
 description: "(...) Quero usar este canto para articular e registrar o que estiver lendo ou pesquisando por conta própria, no meu próprio ritmo, e qualquer outra coisa que eu sentir que se encaixa."
 ---
 
-# sobre retomar o que mal comecei
-
 Depois de alguns anos me enganando lá no Medium, resolvi voltar ao bom e velho blog. Por lá nunca postei nada, tirando um ou outro poema que eu já tinha publicado em outro lugar. A ideia, na época, era usar aquela plataforma legal e cheia de recursos como motivação pra continuar estudando depois de ter me formado. Eu sabia que não estava pronto para tentar um mestrado, mas não queria abandonar o estudo em si.
 
 Não deu certo, mas nem foi por culpa do Medium: várias bagunças na vida, vacilos, outras prioridades etc. Agora estou tentando de novo, só que em um espaço meu. Muita coisa mudou naquela plataforma, que em nada me agrada hoje, e muita coisa mudou no meu próprio consumo de internet. Venho acompanhando mais blogs e newsletters — desde o ano passado, mas ainda mais neste ano — e acho que, se for para produzir algo, que seja fora de uma rede social.

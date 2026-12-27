@@ -20,8 +20,6 @@ tags:  ["literatura", "narrador", "romance"]
 description: '(...) essa é a premissa. diante de uma tentativa da lila de inexistir, elena assume o papel de narradora para força à amiga um de protagonista, uma existência central da história das duas, em torno da qual todo o resto acontece. “vamos ver quem ganha dessa vez”. o truque é que esse protagonismo não é pleno.'
 ---
 
-# sobre narrar-se pelo protagonismo alheio
-
 estou lendo “a amiga genial”, da elena ferrante, e gostando muito. adoro histórias com grande flexibilidade no tempo. ora narra uma cena de perto, segundo a segundo, ora sugere a passagem de semanas, meses, sem uma transição rígida. uma cena entrega seu desfecho antes de explicar o meio do caminho, depois volta ao início pra revelar um detalhe, avança de novo, puxa outra cena lá no futuro, depois volta anos antes no tempo e amarra um raciocínio interrompido.
 
 mas o que mais me fisgou é o jogo de duplo protagonismo, ou de protagonismo em disputa. o livro começa quando elena, lá pelos seus 70 anos de idade, recebe a notícia que sua amiga de infância, lila, resolveu sumir, sem deixar qualquer vestígio, como já tinha lhe dito várias vezes que queria fazer. roupas, fotos, livros, disquetes, documentos, tudo sumiu, como se nunca tivesse existido. elena, irritada, resolve então narrar toda a história que viveram juntas, como uma afronta direta.

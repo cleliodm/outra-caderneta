@@ -7,7 +7,7 @@ import Subscribe from "../components/Subscribe.astro";
 const textos = await getCollection('textos');
 const desenhos = await getCollection('desenhos');
 const allPosts = [ ...textos, ...desenhos ];
-// extrai as tags (pode vir vazio, "|| []"), remove duplicadas (set) e ordena algabeticamente (sort):
+// extrai as tags (pode vir vazio, "|| []"), remove duplicadas (Set) e ordena algabeticamente (sort):
 const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].sort();
 
 ---
@@ -68,7 +68,7 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
 </header>
 
 <style>
-	/* === MOBILE-FIRST compacto: até 580px === */
+	/* === MOBILE-FIRST compacto: até 595px === */
 	header {
 		display: grid;
 		grid-template-columns: auto auto auto 1fr;
@@ -193,8 +193,8 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
 				white-space: nowrap;
 			}
 
-	/* === TELAS MÉDIAS: a partir de 590px  === */	
-	@media (min-width: 590px) {
+	/* === TELAS MÉDIAS: a partir de 595px  === */	
+	@media (min-width: 595px) {
 		header {
 		display: grid;
 		grid-template-columns: 2fr 1fr auto;
