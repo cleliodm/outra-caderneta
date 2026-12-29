@@ -24,8 +24,11 @@ passei uns bons anos flertando com a ideia de voltar a ter um blog. tive alguns 
 
 é curioso que, anos depois, o que me faz querer voltar ao blog seja justamente isso: a internet não é a mesma coisa.
 
-a princípio tive algumas ideias de newsletter. acompanho várias desde a época de faculdade, e esse formato mais íntimo, de conversa mesmo, me agrada muito. mas este blog já existia — ainda que privado, e quase sem conteúdo — e acho que me dá mais possibilidades de categorizar os textos, editá-los etc.
+a princípio tive algumas ideias de newsletter[^1]. acompanho várias desde a época de faculdade, e esse formato mais íntimo, de conversa mesmo, me agrada muito. mas este blog já existia — ainda que privado, e quase sem conteúdo — e acho que me dá mais possibilidades de categorizar os textos, editá-los etc[^2].
 
 então é isso. vou tentar usar este canto para pensar alto, registrar o que estiver lendo, vendo... na real, qualquer coisa que eu sentir que se encaixa. no meu ritmo.
 
 estou tão condicionado, por profissão, a revisar os textos dos outros, que voltar a escrever aqui deve me ajudar. dar um ânimo a mais, não sei.
+
+[^1]: teste
+[^2]: opa

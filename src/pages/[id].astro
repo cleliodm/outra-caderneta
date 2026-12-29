@@ -18,97 +18,151 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await render(post); // render processa os markdowns para serem puxados pro html via <Content />; await espera a operação assíncrona ser concluída.
-const eDesenho = post.collection === 'desenhos';
+const isDesenho = post.collection === 'desenhos'; // usada para definir o layout do post
 
 ---
 <Base pageTitle={`${post.data.title} | outra caderneta`}> <!-- (``) criam string; ${...} inserem um valor de uma expressão js -->
-	{eDesenho ? (	/* se eDesenho for verdadeiro, opera o primeiro (), senão, opera o segundo: */
-
-		/* === GRID PARA DESENHOS === */
-		<div id="desenho-grid">
-			
-			<div id="desenho-header">
-				<h1>{post.data.title}</h1> 
-				<p id="desenho-category"><strong>{post.data.category}</strong></p>
-				<p id="desenho-pubdate">{post.data.pubDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
-				<hr />
-				{post.data.tags && ( /* map passa item por item da lista, chamando-os de "tag"; href gera os links usando a tag e `` para a / do url: */
-					<p id="desenho-tags">
-						{post.data.tags.map( (tag) => (
-							<a href={`/&{tag}`}>#{tag}</a>
-						))}
-					</p>
-				)}
-				<p id="desenho-tags">{post.data.tags}</p>
-			</div>
-			
-			<article id="desenho-content">
-				<Content />
-			</article>
-			
-			<aside id="desenho-notes">
+	<!-- a variável isDesenho define a id dinâmica: -->
+	<article id={isDesenho ? 'layout-desenho' : 'layout-texto'}>
+		<h1>{post.data.title}</h1> 
+		<header> 
+			<p id="category"><a href={`/${post.data.category}`}>{post.data.category}</a></p>
+			<p id="pubdate">
+				publicado em: {post.data.pubDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
+			</p>
+			{post.data.upDate && ( /* && funciona como um "se": caso esse campo estiver vazio, não gera os <p>: */
+				<div id="update">
+					<p>atualizado em: {post.data.upDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
+					<button type="button" aria-pressed="false">ver edições</button>
+				</div>
+			)}
+			{post.data.tags && (
+				<p id="tags">
+					{post.data.tags.map( (tag) => (
+						<a href={`/${tag}`}>#{tag}</a>
+					))}
+				</p>
+			)}
+		</header>
+		
+		<div id="content">
+			<Content />
+		</div>
+	
+		<!-- só cria a <aside> se for 'desenho' --> 
+		{isDesenho && (
+			<aside> 
 				<p>{post.data.description}</p>
 			</aside>
-		</div>
-	) : ( 	
-		/* === GRID PARA TEXTOS === */
-		<div id="texto-grid">
-			
-			<div id="texto-header">
-				<h1>{post.data.title}</h1>
+		)}
+		
+		<footer>
+			<nav> {/* post anterior, próximo post */} </nav>
 
-				<p id="texto-category"><strong>{post.data.category}</strong></p>
-				<p id="texto-pubdate">publicado em: {post.data.pubDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
-				{post.data.upDate && ( /* && funciona como um "se": caso esse campo estiver vazio, não gera os <p>: */
-					/* para inserir dois <p> nessa regra, tive que envolvê-los num elemento pai <>: */
-					<> 
-					<p id="texto-update">última atualização: {post.data.upDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
-					<button id="texto-button" type="button" aria-label="ver edições" aria-pressed="false" aria-controls="#">ver edições</button>
-					</>
-				)}
-				<hr /> 
-				{post.data.tags && ( /* map passa item por item da lista, chamando-os de "tag"; href gera os links usando a tag e `` para a / do url: */
-					<p id="texto-tags">
-						{post.data.tags.map( (tag) => (
-							<a href={`/&{tag}`}>#{tag}</a>
-						))}
-					</p>
-				)}
-			</div>
-			
-			<article id="texto-content">
-				<Content />
-			</article>
-			
-			<aside id="texto-notes"></aside>
-		</div>
-	)}
+			<section id="comments"></section>
+		</footer>
+
+	</article>
+	
 </Base>
 
 <style>
-#texto-grid {
-	display: grid;
-	background-color: var(--color-emphasis);
-	box-shadow: 0px 1px 4px #0000004b;
-}
-#texto-header {
-	display: inline-flex;
-	align-items: end;
-	border-bottom: 1px solid var(--color-main);
-	background-color: var(--color-emphasis);
-	gap: 5px;
-}
-#texto-notes { 
-	text-align: left;
-}
-	#texto-notes h2 {
-	font: 1.6rem/1.1 var(--font-p);
-	color: var(--color-main);
+	article {
+		display: grid;
+		padding: 10px 30px 20px 30px; /* tirei 5px(top) daqui e movi para o h1 para ajustar o position:sticky */
+		background-color: var(--color-emphasis);
 	}
-	#texto-notes p {
-		font: italic 0.9rem var(--font-notes);
+	/* === HEADER === */
+	h1 { 
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		padding: 18px 0;
+		background-color: var(--color-emphasis);
+		border-bottom: 1px solid var(--color-main);
 	}
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		border-bottom: 1px solid var(--color-main);
+		padding: 12px 0;
+		gap: 6px 14px;
+		line-height: 1rem;
+	}
+		#category a {
+			font-size: 1rem;
+			font-weight: bold;
+			border: 0;
+		}
+		#update {
+			display: inline-flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 6px 16px;
+			border: 0;
+		}
+			#update::before { margin-right: 0;}
+			#update button,
+			#update button[aria-pressed="true"]:hover {
+				height: min-content;
+				text-decoration: none;
+				color: var(--color-emphasis3);
+				background-color: var(--color-a-internal);
+				border: 2px solid transparent;
+			}
+			#update button[aria-pressed="true"],
+			#update button:hover {
+			color: var(--color-a-internal);
+			background-color: var(--color-emphasis3);
+			border: 2px dashed var(--color-emphasis2);
+			}
+		/* insere "|" entre os itens do header: */
+		header > * + *::before { /* qualquer tag (*) que seja filho direto (>) de header e tenha irmão adjacente (+ *) */
+			content: "|";
+			margin-right: 14px;
+			opacity: 0.5;
+		}	
+		header a:hover::after { content: none; } /* para não aparecer a setinha */
 
+	/* === CONTENT === */
+	/* como o <Content /> vem de outro arquivo (.md), é preciso usar :global() para o que estiver dentro dele. */
+	#content {
+		display: flex;
+		flex-direction: column;
+		gap: 1.4rem; /* espaçamento entre parágrafos */
+		padding: 28px 0;
+	}
+	/* bloco inteiro para footnotes, gerado pelo astro: */
+	#content :global(.footnotes) {
+		padding: 18px 0;
+		margin: 10px 0 2px 0;
+		border-top: 1px solid var(--color-main);
+	}	
+		/* o h2 das footnotes: */
+		#content :global(#footnote-label) { margin-bottom: 1rem; }
+		/* a lista numerada das notas: */
+		#content :global(.footnotes ol) {
+			display: flex;
+			flex-direction: column;
+			padding-left: 1rem;
+			margin: 0;
+			gap: 0.3rem;
+		}	
+				/* só os número de cada item da lista: */
+				#content :global(.footnotes li::marker) {
+					font-weight: bold;
+					font-size: 0.8rem;}
+				/* a setinha curva ao final de cada item: */ 
+				#content :global(a[data-footnote-backref]) { margin-left: 5px; }
+				#content :global(a[data-footnote-backref]:hover::after) { content: none; } /* para não aparecer a setinha de link interno */
+		
+	/*
+	#layout-desenho { }
+		aside { }
+	#layout-texto { }
+		
+	*/
 
 </style>
 

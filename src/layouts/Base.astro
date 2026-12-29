@@ -50,9 +50,19 @@ corpo do html normal, onde começa o documento em si.  -->
     */
     /* === MOBILE-FIRST: até 920px === */
     
-    /* ":global()" porque header (e footer) são escopados de outros arquivos: */
-    :global(header .subscribe-div) { display: none; }
-    :global(footer .subscribe-div) { display: flex; }
+    /* ":global()" porque header (e footer) são escopados de outros arquivos; body > para não aplicar aos header e footer do [id].astro: */
+    :global(body > header),
+    :global(body > footer),
+    main {
+        box-shadow: 0px 1px 4px #0000002f;	/* desl. horiz., desl. vert., embaçamento */
+    }
+    :global(body > header .subscribe-div) { display: none; }
+    main {
+        /* prepara o main para @container: */
+        container-type: inline-size;
+        container-name: main-area;
+    }
+    :global(body > footer .subscribe-div) { display: flex; }
 
     /* === DESKTOP: a partir de 920px  === */
     @media (min-width: 920px) {
@@ -66,13 +76,13 @@ corpo do html normal, onde começa o documento em si.  -->
             min-height: 100vh; /* 100% viewport height */
         }
         
-        :global(header) { grid-area: header; }
-            :global(header .subscribe-div) { display: flex; }
-
-        main { grid-area: main; }
+        :global(body > header) { grid-area: header; }
+            :global(body > header .subscribe-div) { display: flex; }
         
-        :global(footer) { grid-area: footer; }
-            :global(footer .subscribe-div) { display: none; }
+        main { grid-area: main;}
+        
+        :global(body > footer) { grid-area: footer; }
+            :global(body > footer .subscribe-div) { display: none; }
     }
 </style>
 

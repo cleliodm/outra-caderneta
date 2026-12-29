@@ -73,12 +73,11 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
 		display: grid;
 		grid-template-columns: auto auto auto 1fr;
 		grid-template-rows: 1fr auto;
-		padding: 18px 18px 0 18px; 
+		margin: 0 0 30px 0;
+		padding: 22px 18px 0 18px;
 		gap: 0 12px;
 		background-color: var(--color-main);
-		box-shadow: 0px 1px 4px #0000004b;	/* desl. horiz., desl. vert., embaçamento */
 		color: var(--color-emphasis);
-		margin-bottom: 14px;
 	}
 	#header-title {
 		grid-column: 1 / -1;
@@ -188,6 +187,8 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
 			align-items: start;
 			list-style: none;
 			gap: 6px;
+			padding-bottom: 18px;
+
 		} 
 			#tag-list.open li {
 				white-space: nowrap;
@@ -273,10 +274,8 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
 			align-self: stretch;
 			max-width: none;
 		}
-		#tag-wrapper {
-			align-self: start;
-			padding-bottom: 18px;
-		}
+		#tag-wrapper { align-self: start; }
+
 			#tag-list {
 				position: absolute;
 				top: 100%;
