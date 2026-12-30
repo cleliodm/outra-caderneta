@@ -21,14 +21,16 @@
 </div>
 
 <style>
-    /* === padrão MOBILE FIRST (até 595px) === */
+    /* === PADRÃO: MOBILE FIRST (até 618px) === */
     .subscribe-div {
         /* display é definido no base.astro */
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: flex-end;
-        gap: 6px;
+        gap: 8px;
     }
+    .subscribe-div p { text-align: right; }
+
     .subscribe-form {
         display: flex;
         wrap: nowrap;
@@ -58,12 +60,17 @@
     }
 	    .rss-div a:hover::after { content: none } /* exceção da setinha para o link do rss */
     
-     /* === TELAS MÉDIAS (a partir de 595px) === */
-    @media (min-width: 595px) {
+     /* === TELAS MÉDIAS (a partir de 618px) === */
+    @media (min-width: 618px) {
         .subscribe-div { flex-direction: column; }
     }
     /* === DESKTOP (a partir de 920px) === */
     @media (min-width: 920px) {
+            .subscribe-div {
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 15px;
+            }
             .subscribe-form button,
             .rss-div a {
                 color: var(--color-main);

@@ -52,8 +52,7 @@ corpo do html normal, onde começa o documento em si.  -->
     
     /* ":global()" porque header (e footer) são escopados de outros arquivos; body > para não aplicar aos header e footer do [id].astro: */
     :global(body > header),
-    :global(body > footer),
-    main {
+    :global(body > footer) {
         box-shadow: 0px 1px 4px #0000002f;	/* desl. horiz., desl. vert., embaçamento */
     }
     :global(body > header .subscribe-div) { display: none; }

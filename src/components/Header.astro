@@ -29,9 +29,9 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
             <a href="/ensaio">ensaio</a>
             <a href="/poesia">poesia</a>
             <a href="/ficcao">ficção</a>
-            <a href="/desenho">desenho</a>
             <a href="/blog">blog</a>
             <a href="/blogroll">blogroll</a>
+			<a href="/galera">galeria</a>
         </nav>
     </div>
     
@@ -68,12 +68,12 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
 </header>
 
 <style>
-	/* === MOBILE-FIRST compacto: até 595px === */
+	/* === MOBILE-FIRST compacto: até 618px === */
 	header {
 		display: grid;
 		grid-template-columns: auto auto auto 1fr;
 		grid-template-rows: 1fr auto;
-		margin: 0 0 30px 0;
+		margin: 0;
 		padding: 22px 18px 0 18px;
 		gap: 0 12px;
 		background-color: var(--color-main);
@@ -194,8 +194,8 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
 				white-space: nowrap;
 			}
 
-	/* === TELAS MÉDIAS: a partir de 595px  === */	
-	@media (min-width: 595px) {
+	/* === TELAS MÉDIAS: a partir de 618px  === */	
+	@media (min-width: 618px) {
 		header {
 		display: grid;
 		grid-template-columns: 2fr 1fr auto;

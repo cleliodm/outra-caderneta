@@ -6,7 +6,9 @@ import Subscribe from "../components/Subscribe.astro";
 <footer>
     
     <p><strong>outra caderneta</strong> é um blog sendo feito por mim mesmo, clélio de melo, à base de ignorância, teimosia e tutoriais duvidosos.</p>
+    
     <hr />
+    
     <Subscribe />
 
 </footer>
@@ -17,22 +19,27 @@ import Subscribe from "../components/Subscribe.astro";
         display: flex;
         flex-direction: column;
         margin: 50px 0 65px 0;
-	    padding: 20px 30px;
+	    padding: 40px;
         gap: 1.5rem;
         text-align: right;
    	    background-color: var(--color-emphasis);
     }
+    footer p {
+        align-self: flex-end;
+        width: 100%;
+        max-width: 580px;
+    }
     hr {
+        width: 100%;
         border: none;
         border-top: 1px dashed var(--color-main);
     }
-    /* === TELAS MÉDIAS: acima de 595px: === */
-    @media (min-width: 595px) {
-        footer { padding: 30px 30px 45px 140px; }
-    }
+    /* === TELAS MÉDIAS: acima de 618px: ===
+    @media (min-width: 618px) { } */
+
     /* === DESKTOP: acima de 920px === */
     @media (min-width: 920px) {
-        footer { padding: 30px 30px 45px 180px; }
+        hr { display: none; }
     }
 </style>
 

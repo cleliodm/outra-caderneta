@@ -2,6 +2,8 @@
 
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Postnav from '../components/Postnav.astro'
+import Comments from '../components/Comments.astro'
 
 // busca todos os posts e gera uma URL para cada um. o export permite que astro consiga chamar a  "getStaticPaths" de fora deste arquivo:
 export async function getStaticPaths() {
@@ -25,14 +27,15 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 	<!-- a variável isDesenho define a id dinâmica: -->
 	<article id={isDesenho ? 'layout-desenho' : 'layout-texto'}>
 		<h1>{post.data.title}</h1> 
+
 		<header> 
 			<p id="category"><a href={`/${post.data.category}`}>{post.data.category}</a></p>
 			<p id="pubdate">
-				publicado em: {post.data.pubDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
+				publicado: {post.data.pubDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
 			</p>
 			{post.data.upDate && ( /* && funciona como um "se": caso esse campo estiver vazio, não gera os <p>: */
 				<div id="update">
-					<p>atualizado em: {post.data.upDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
+					<p>atualizado: {post.data.upDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
 					<button type="button" aria-pressed="false">ver edições</button>
 				</div>
 			)}
@@ -45,6 +48,8 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 			)}
 		</header>
 		
+		<hr id="header-hr" />
+
 		<div id="content">
 			<Content />
 		</div>
@@ -57,9 +62,9 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 		)}
 		
 		<footer>
-			<nav> {/* post anterior, próximo post */} </nav>
-
-			<section id="comments"></section>
+			<Postnav currentPost ={ post } />
+			<!-- post informa ao postnav qual é o exato post (item da lista) em que o leitor está no momento -->
+			<Comments />
 		</footer>
 
 	</article>
@@ -67,42 +72,50 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 </Base>
 
 <style>
+	/* === PADRÃO: mobile-first (até 920px) === */
 	article {
 		display: grid;
-		padding: 10px 30px 20px 30px; /* tirei 5px(top) daqui e movi para o h1 para ajustar o position:sticky */
+		width: 100%;
+		max-width: 600px;
+		margin-inline: auto; 
+		margin-top: 30px;
+		padding: 15px clamp(30px, 8vw, 56px); /* começa nos 30px, tem 8vw como ideal, e cresce até 56px; */
+		gap: 0;
 		background-color: var(--color-emphasis);
+		box-shadow: 0px 1px 4px #0000002f;	/* desl. horiz., desl. vert., embaçamento */
 	}
-	/* === HEADER === */
+	/* === header === */
 	h1 { 
 		position: sticky;
 		top: 0;
-		z-index: 10;
-		padding: 18px 0;
+		z-index: 20;
+		padding: 32px 0 15px 0;
 		background-color: var(--color-emphasis);
-		border-bottom: 1px solid var(--color-main);
 	}
 	header {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		border-bottom: 1px solid var(--color-main);
-		padding: 12px 0;
-		gap: 6px 14px;
-		line-height: 1rem;
+		padding: 5px 0 15px 0;
+		gap: 5px 14px;
 	}
+		header > * {  /* para definir uma altura igual de linhas no header */
+			display: inline-flex;
+			align-items: center;
+			min-height: 1.3rem;
+		}
 		#category a {
 			font-size: 1rem;
 			font-weight: bold;
 			border: 0;
 		}
 		#update {
-			display: inline-flex;
 			flex-wrap: wrap;
-			align-items: center;
 			gap: 6px 16px;
-			border: 0;
 		}
-			#update::before { margin-right: 0;}
+			#update::before,
+			#tags::before { margin-right: 0;}
+
 			#update button,
 			#update button[aria-pressed="true"]:hover {
 				height: min-content;
@@ -111,32 +124,46 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 				background-color: var(--color-a-internal);
 				border: 2px solid transparent;
 			}
-			#update button[aria-pressed="true"],
+			#update button[ aria-pressed="true" ],
 			#update button:hover {
 			color: var(--color-a-internal);
 			background-color: var(--color-emphasis3);
 			border: 2px dashed var(--color-emphasis2);
 			}
-		/* insere "|" entre os itens do header: */
+		#tags {
+			flex-wrap: wrap;
+			gap: 14px;
+		}
+			#tags a { font-size: 0.8rem;}
+			/* insere "|" entre os itens do header: */
 		header > * + *::before { /* qualquer tag (*) que seja filho direto (>) de header e tenha irmão adjacente (+ *) */
 			content: "|";
 			margin-right: 14px;
 			opacity: 0.5;
 		}	
-		header a:hover::after { content: none; } /* para não aparecer a setinha */
-
-	/* === CONTENT === */
-	/* como o <Content /> vem de outro arquivo (.md), é preciso usar :global() para o que estiver dentro dele. */
+		header a:hover::after { content: none; } /* para não aparecer a setinha nos links */
+	
+	#header-hr {
+		position: sticky;
+		top: var(--h1-height, 0px); /*para ele acompanhar a altura independentemente da quantidade de linhas do título */
+		z-index: 20;
+		width: 100%;
+		margin: 0;
+		border: none;
+		border-bottom: 1px solid var(--color-main);
+	}
+	/* === content ===
+		como o <Content /> vem de outro arquivo (.md), é preciso usar :global() para o que estiver dentro dele. */
 	#content {
 		display: flex;
 		flex-direction: column;
 		gap: 1.4rem; /* espaçamento entre parágrafos */
-		padding: 28px 0;
+		padding: 26px 0;
 	}
 	/* bloco inteiro para footnotes, gerado pelo astro: */
 	#content :global(.footnotes) {
 		padding: 18px 0;
-		margin: 10px 0 2px 0;
+		margin: 4px 0 2px 0;
 		border-top: 1px solid var(--color-main);
 	}	
 		/* o h2 das footnotes: */
@@ -156,15 +183,98 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 				/* a setinha curva ao final de cada item: */ 
 				#content :global(a[data-footnote-backref]) { margin-left: 5px; }
 				#content :global(a[data-footnote-backref]:hover::after) { content: none; } /* para não aparecer a setinha de link interno */
-		
+	
+	footer p { font: normal 0.8rem/1 var(--font-notes); }
+	
 	/*
 	#layout-desenho { }
 		aside { }
 	#layout-texto { }
-		
 	*/
+	
+	/* === DESKTOP: a partir de 920px === */
+	@media (min-width: 920px) {
+		article {  /* posicionamento flexível do article */
+			width: min(600px, 100% - 60px); /* escolhe o valor mínimo dentre os indicados entre vírgulas */
+			margin-left: max(60px, 50% - 270px); 
+			margin-right: auto;
+			margin-top: 60px;
+		}
+	}
+	/* === FOOTNOTES -> SIDENOTES === */
+	@container main-area (min-width: 880px) {
+		article {
+			width: fit-content; /* se adapta ao tamanho do texto com ou sem notas */
+			max-width: calc(100% - 60px); /* para não invadir o header */
+			margin-left: max(60px, 50% - 450px); /* mantém o piso dos 60px e centraliza depois */
+			margin-right: auto;
+		}
+		#content {
+			display: grid;
+			grid-template-columns: minmax(480px, 650px) minmax(180px, 230px);
+			column-gap: 28px;
+			align-items: start;
+		}
+			#content > :global(*) { /* seleciona todos os elementos do texto, para a coluna 1 */
+				grid-column: 1;
+			}
+			#content :global(.footnotes) {
+				grid-column: 2;
+				grid-row: 1;
+				border-top: none;
+				padding: 0;
+				margin: 0;
+			}
+				/* esconde o h2 e a setinha: */
+				#content :global(#footnote-label),
+				#content :global(a[data-footnote-backref]) {
+					display: none;
+				}
+				/* desativa o clique no número sobrescrito */
+				#content :global(sup a) {
+					pointer-events: none;
+					text-decoration: none;
+				}
+				/* estilo coluna de jornal para notas: */
+				#content :global(.footnotes ol) {
+					position: relative;
+					padding-left: 1rem;
+				}
+				#content :global(.footnotes li) {
+					position: absolute;
+					left: 1rem;
+					right: 0;
+					line-height: 1rem;
+				}
+				/* tamanho diferente caso nao haja notas */ 
+				#content:not(:has(.footnotes)) {
+					grid-template-columns: minmax(480px, 650px);
+				}
+	}
 
 </style>
 
 <script>
+	// === ALTURA DO H1 e HR DO HEADER ===
+	const h1 = document.querySelector('article h1');
+	const hr = document.querySelector('#header-hr');
+
+	// "se h1 e hr existirem, execute {}":
+	if (h1 && hr) { 
+		/* cria um observador nativo no navegador para ficar de olho no h1 (observe(h1)): */
+		new ResizeObserver(() => {
+			/* cria/atualiza a var --h1-height com o valor em pixels da altura total observada: */
+			hr.style.setProperty('--h1-height', `${h1.offsetHeight}px`);
+		}).observe(h1);
+	}
+
+	// === TRADUÇÃO: footnotes > notas === 
+	const footnoteLabel = document.querySelector('#footnote-label');
+	
+	if (footnoteLabel) {
+		footnoteLabel.textContent = 'notas';
+	}
+	
+	//=== ALINHAMENTO: sidenotes ===
+
 </script>
