@@ -72,17 +72,17 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 </Base>
 
 <style>
-	/* === PADRÃO: mobile-first (até 920px) === */
+	/* === PADRÃO: mobile-first (até 940px) === */
 	article {
 		display: grid;
 		width: 100%;
 		max-width: 600px;
-		margin-inline: auto; 
+		margin-inline: auto; /* centraliza o article (inline: left + right) */
 		margin-top: 30px;
-		padding: 15px clamp(30px, 8vw, 56px); /* começa nos 30px, tem 8vw como ideal, e cresce até 56px; */
+		padding: 15px clamp(26px, 8vw, 48px); /* laterais: começa nos 26px, tem 8vw (viewport width) como ideal, e cresce até 48px; */
 		gap: 0;
 		background-color: var(--color-emphasis);
-		box-shadow: 0px 1px 4px #0000002f;	/* desl. horiz., desl. vert., embaçamento */
+		box-shadow: var(--shadow);
 	}
 	/* === header === */
 	h1 { 
@@ -99,7 +99,7 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 		padding: 5px 0 15px 0;
 		gap: 5px 14px;
 	}
-		header > * {  /* para definir uma altura igual de linhas no header */
+		header > * {  /* filhos diretos: para definir uma altura igual de linhas no header */
 			display: inline-flex;
 			align-items: center;
 			min-height: 1.3rem;
@@ -113,10 +113,7 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 			flex-wrap: wrap;
 			gap: 6px 16px;
 		}
-			#update::before,
-			#tags::before { margin-right: 0;}
-
-			#update button,
+			#update button, /* "ver edições" */
 			#update button[aria-pressed="true"]:hover {
 				height: min-content;
 				text-decoration: none;
@@ -124,8 +121,8 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 				background-color: var(--color-a-internal);
 				border: 2px solid transparent;
 			}
-			#update button[ aria-pressed="true" ],
-			#update button:hover {
+			#update button[aria-pressed="true"],  /* "ver edições" pressionado */
+			#update button:hover {	
 			color: var(--color-a-internal);
 			background-color: var(--color-emphasis3);
 			border: 2px dashed var(--color-emphasis2);
@@ -135,17 +132,22 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 			gap: 14px;
 		}
 			#tags a { font-size: 0.8rem;}
-			/* insere "|" entre os itens do header: */
+		
+		/* insere "|" entre os itens do header: */
 		header > * + *::before { /* qualquer tag (*) que seja filho direto (>) de header e tenha irmão adjacente (+ *) */
 			content: "|";
 			margin-right: 14px;
 			opacity: 0.5;
-		}	
+		}
+			/* remove a margem depois de | antes desses blocos: */
+			#update::before,
+			#tags::before { margin-right: 0;}
+
 		header a:hover::after { content: none; } /* para não aparecer a setinha nos links */
 	
 	#header-hr {
 		position: sticky;
-		top: var(--h1-height, 0px); /*para ele acompanhar a altura independentemente da quantidade de linhas do título */
+		top: var(--h1-height, 0px); /*o hr acompanha a altura (calculada no script) independentemente da quantidade de linhas do título */
 		z-index: 20;
 		width: 100%;
 		margin: 0;
@@ -153,14 +155,14 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 		border-bottom: 1px solid var(--color-main);
 	}
 	/* === content ===
-		como o <Content /> vem de outro arquivo (.md), é preciso usar :global() para o que estiver dentro dele. */
+		como o <Content /> vem de outro arquivo (.md), é preciso usar :global() para o que estiver dentro dele */
 	#content {
 		display: flex;
 		flex-direction: column;
 		gap: 1.4rem; /* espaçamento entre parágrafos */
 		padding: 26px 0;
 	}
-	/* bloco inteiro para footnotes, gerado pelo astro: */
+	/* para o bloco inteiro do footnotes (gerado pelo astro): */
 	#content :global(.footnotes) {
 		padding: 18px 0;
 		margin: 4px 0 2px 0;
@@ -176,82 +178,75 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 			margin: 0;
 			gap: 0.3rem;
 		}	
-				/* só os número de cada item da lista: */
+				/* só os números de cada item da lista: */
 				#content :global(.footnotes li::marker) {
 					font-weight: bold;
 					font-size: 0.8rem;}
 				/* a setinha curva ao final de cada item: */ 
 				#content :global(a[data-footnote-backref]) { margin-left: 5px; }
 				#content :global(a[data-footnote-backref]:hover::after) { content: none; } /* para não aparecer a setinha de link interno */
-	
-	footer p { font: normal 0.8rem/1 var(--font-notes); }
-	
+	/* fonte do texto das notas (mobile-first): */ 
+	#content :global(.footnotes p) {
+		font: normal 0.85rem/1.3 var(--font-notes);
+	}
 	/*
 	#layout-desenho { }
 		aside { }
 	#layout-texto { }
 	*/
 	
-	/* === DESKTOP: a partir de 920px === */
-	@media (min-width: 920px) {
-		article {  /* posicionamento flexível do article */
-			width: min(600px, 100% - 60px); /* escolhe o valor mínimo dentre os indicados entre vírgulas */
-			margin-left: max(60px, 50% - 270px); 
-			margin-right: auto;
-			margin-top: 60px;
-		}
+	/* === DESKTOP: a partir de 940px === */
+	@media (min-width: 940px) {
+		article { margin-top: 65px; } /* respiro superior do article */
 	}
 	/* === FOOTNOTES -> SIDENOTES === */
-	@container main-area (min-width: 880px) {
-		article {
-			width: fit-content; /* se adapta ao tamanho do texto com ou sem notas */
-			max-width: calc(100% - 60px); /* para não invadir o header */
-			margin-left: max(60px, 50% - 450px); /* mantém o piso dos 60px e centraliza depois */
-			margin-right: auto;
+	@container main-area (min-width: 780px) {
+		article { max-width: 820px; } /* alarga a folha para caber texto + coluna de notas */
+			
+		/* se NÃO tiver footnotes, mantém article estreito: */
+		article:not(:has(:global(.footnotes))) { max-width: 640px; }
+		/* se tiver footnotes: */
+		#content:has(:global(.footnotes)) {
+			position: relative;  /* content vira a referência de posição p/ a coluna das notas */
+			padding-right: 204px; /* 180px da largura das notas + 24px de respiro entre texto e nota */
 		}
-		#content {
-			display: grid;
-			grid-template-columns: minmax(480px, 650px) minmax(180px, 230px);
-			column-gap: 28px;
-			align-items: start;
-		}
-			#content > :global(*) { /* seleciona todos os elementos do texto, para a coluna 1 */
-				grid-column: 1;
-			}
-			#content :global(.footnotes) {
-				grid-column: 2;
-				grid-row: 1;
-				border-top: none;
-				padding: 0;
-				margin: 0;
-			}
-				/* esconde o h2 e a setinha: */
-				#content :global(#footnote-label),
-				#content :global(a[data-footnote-backref]) {
-					display: none;
-				}
-				/* desativa o clique no número sobrescrito */
-				#content :global(sup a) {
-					pointer-events: none;
-					text-decoration: none;
-				}
-				/* estilo coluna de jornal para notas: */
-				#content :global(.footnotes ol) {
-					position: relative;
-					padding-left: 1rem;
-				}
-				#content :global(.footnotes li) {
-					position: absolute;
-					left: 1rem;
-					right: 0;
-					line-height: 1rem;
-				}
-				/* tamanho diferente caso nao haja notas */ 
-				#content:not(:has(.footnotes)) {
-					grid-template-columns: minmax(480px, 650px);
-				}
-	}
 
+		#content :global(.footnotes) {
+			position: absolute;
+			/* alinha com o padding padrão do content: */
+				top: 26px;
+				bottom: 26px;
+			right: 0;
+			width: 180px;  /* largura fixa da coluna de notas */
+			border-top: none;
+			padding: 0;
+			margin: 0;
+		}
+			/* esconde o h2 e a setinha: */
+			#content :global(#footnote-label),
+			#content :global(a[data-footnote-backref]) {
+				display: none;
+			}
+			/* desativa o clique no número sobrescrito */
+			#content :global(sup a) {
+				pointer-events: none;
+				text-decoration: none;
+			}
+			/* estilo "coluna de jornal" para o js posicionar as notas: */
+			#content :global(.footnotes ol) {
+				position: relative;
+				height: 100%;
+				padding-left: 1rem;
+			}
+			#content :global(.footnotes li) {
+				position: absolute;
+				left: 1rem;
+				right: 0;
+			}
+			#content :global(.footnotes p) { 	/* fonte do texto das notas (sidenotes): */ 
+				font: normal 0.8rem/1.25 var(--font-notes);
+			}
+	}
 </style>
 
 <script>
@@ -267,14 +262,61 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 			hr.style.setProperty('--h1-height', `${h1.offsetHeight}px`);
 		}).observe(h1);
 	}
-
 	// === TRADUÇÃO: footnotes > notas === 
 	const footnoteLabel = document.querySelector('#footnote-label');
 	
 	if (footnoteLabel) {
 		footnoteLabel.textContent = 'notas';
 	}
-	
 	//=== ALINHAMENTO: sidenotes ===
+	const content = document.querySelector('#content');
+	const listNotes = document.querySelector('#content .footnotes ol');
+
+	function alinharSidenotes() {
+		if (!listNotes) return; // se o post não (!) tiver notas (se estiver vazio), encerra a função
+		
+		const notes = listNotes.querySelectorAll('li');
+		if (notes.length === 0) return; // se notes não tiver nenhum item, encerra a função
+		const notesOnSide = getComputedStyle(notes[0]).position === 'absolute'; // booleana que confere com o CSS aplicado no momento se a posição do primeiro item da lista (0) é "absolute" (se for, significa que @container está ativado/as notas estão ao lado)
+		
+		if (!notesOnSide) {
+			notes.forEach((note) => (note.style.top = ''));
+			return;
+		}
+		const topList = listNotes.getBoundingClientRect().top; // recebe a distância entre o topo da janela e o topo da lista (top)
+		let limitDown = 0;
+	
+	
+		notes.forEach((nota) => {
+			// Pega o link de retorno (ex: href="#user-content-fnref-1")
+			const linkVolta = nota.querySelector('a[data-footnote-backref]');
+
+			// Remove o "#" para ficar só com o ID do número no texto
+			const idRef = linkVolta?.getAttribute('href')?.replace('#', '');
+			const numeroNoTexto = idRef ? document.getElementById(idRef) : null;
+
+			if (numeroNoTexto) {
+				// Calcula a distância exata do número no texto até o topo da lista
+				const alturaIdeal = numeroNoTexto.getBoundingClientRect().top - topList;
+
+				// Usa a altura ideal, ou empurra para baixo se bater na nota anterior
+				const alturaFinal = Math.max(alturaIdeal, limitDown);
+				nota.style.top = `${alturaFinal}px`;
+
+				// Atualiza o limite para a próxima nota (altura desta + 10px de respiro)
+				limitDown = alturaFinal + nota.offsetHeight + 10;
+			}
+		});
+	}
+
+	// Se o conteúdo e as notas existirem, observa qualquer mudança de tamanho
+	if (content && listNotes) {
+		// O mesmo ResizeObserver que você usou no h1 recalcula tudo ao redimensionar a tela
+		new ResizeObserver(alinharSidenotes).observe(content);
+
+		// Roda também assim que as fontes terminarem de carregar
+		document.fonts?.ready.then(alinharSidenotes);
+	}
+	
 
 </script>

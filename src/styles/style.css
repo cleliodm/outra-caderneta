@@ -23,7 +23,7 @@ seletores personalizados:
 	--color-bkg: #aaaaaa;
 	--color-text: #161616;
 	--color-emphasis: #e6e6e6;
-	--color-emphasis2: #618754;
+	--color-emphasis2: #615754;
 	--color-emphasis3: #d6d6d6;
 	--color-a-internal: #794735;
 	--color-a-external: #794735;
@@ -32,6 +32,8 @@ seletores personalizados:
 	--font-title: "Limelight", var(--font-p);
 	--font-a: "Geist Mono", Courier, monospace;
 	--font-notes: Arial, Verdana, Helvetica, sans-serif;
+
+	--shadow: 0px 1px 4px #0000002f; /* desl. horiz., desl. vert., embaçamento */
 }
 body { /* seletor universal p/ todos os elementos do body */
 	background-color: var(--color-bkg);
@@ -56,7 +58,11 @@ img {
 	max-height: 70vh;
 	width: auto;
 	height: auto;
-	margin-inline: auto; /* left e right ao mesmo tempo */
+	margin-inline: auto;
+	background-color: var(--color-main);
+	padding: 8px;
+	margin: 10px 0; /* left e right ao mesmo tempo */
+
 }
 #content sup { line-height: 0; }  /* número sobrescrito clicável das notas de rodapé */
 	#content sup a {

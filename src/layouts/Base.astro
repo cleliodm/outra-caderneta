@@ -46,28 +46,29 @@ corpo do html normal, onde começa o documento em si.  -->
 	    celulares e telas pequenas: 360px a 440px
         tablets e telas médias:     768px a 1024px
         notebooks                   1280px a
-        desktop:                    1920px ou mais
+        desktop:                    1940px ou mais
     */
-    /* === MOBILE-FIRST: até 920px === */
+    /* === MOBILE-FIRST: até 940px === */
     
     /* ":global()" porque header (e footer) são escopados de outros arquivos; body > para não aplicar aos header e footer do [id].astro: */
-    :global(body > header),
-    :global(body > footer) {
-        box-shadow: 0px 1px 4px #0000002f;	/* desl. horiz., desl. vert., embaçamento */
+    body > :global(header),
+    body > :global(footer) {
+        box-shadow: var(--shadow);	/* insere de forma global a sombra dos "papeis" */
     }
-    :global(body > header .subscribe-div) { display: none; }
+    body > :global(header .subscribe-div) { display: none; }
+    body > :global(footer .subscribe-div) { display: flex; }
+
     main {
         /* prepara o main para @container: */
         container-type: inline-size;
         container-name: main-area;
     }
-    :global(body > footer .subscribe-div) { display: flex; }
 
-    /* === DESKTOP: a partir de 920px  === */
-    @media (min-width: 920px) {
+    /* === DESKTOP: a partir de 940px  === */
+    @media (min-width: 940px) {
         body {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 310px; /* esq: espaço livre, mas sem estourar a largura da tela; dir: 310px fixos */
+            grid-template-columns: minmax(0, 1fr) 290px; /* esq: espaço livre, mas sem estourar a largura da tela; dir: 290px fixos */
             grid-template-rows: 1fr auto; /* main: cresce conforme o conteúdo; footer: altura automática */
             grid-template-areas: /* desenho visual da grid */
                 "main	header"
@@ -75,13 +76,16 @@ corpo do html normal, onde começa o documento em si.  -->
             min-height: 100vh; /* 100% viewport height */
         }
         
-        :global(body > header) { grid-area: header; }
-            :global(body > header .subscribe-div) { display: flex; }
+        body > :global(header) { grid-area: header; }
+            body > :global(header .subscribe-div) { display: flex; }
+            
+        body > :global(footer) { grid-area: footer; }
+            body > :global(footer .subscribe-div) { display: none; }
         
-        main { grid-area: main;}
-        
-        :global(body > footer) { grid-area: footer; }
-            :global(body > footer .subscribe-div) { display: none; }
+        main {
+            grid-area: main;
+            padding-left: 175px; /* valor "piso" da margem esquerda do id>article no desktop */
+        }
     }
 </style>
 

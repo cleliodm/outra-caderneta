@@ -23,6 +23,7 @@ import Subscribe from "../components/Subscribe.astro";
         gap: 1.5rem;
         text-align: right;
    	    background-color: var(--color-emphasis);
+        border-block: 2px dashed color-mix(in srgb, var(--color-main) 40%, transparent); /* mistura duas cores: cor1 %-da-cor1, cor2 */
     }
     footer p {
         align-self: flex-end;
@@ -37,8 +38,8 @@ import Subscribe from "../components/Subscribe.astro";
     /* === TELAS MÉDIAS: acima de 618px: ===
     @media (min-width: 618px) { } */
 
-    /* === DESKTOP: acima de 920px === */
-    @media (min-width: 920px) {
+    /* === DESKTOP: acima de 940px === */
+    @media (min-width: 940px) {
         hr { display: none; }
     }
 </style>
