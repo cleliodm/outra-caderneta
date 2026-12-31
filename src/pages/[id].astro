@@ -30,16 +30,22 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 
 		<header> 
 			<p id="category"><a href={`/${post.data.category}`}>{post.data.category}</a></p>
-			<p id="pubdate">
-				publicado: {post.data.pubDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
+			<p id="pubdate"> publicado: 
+				<time datetime={post.data.pubDate.toISOString()}> <!-- para máquinas -->
+				{post.data.pubDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
+				</time>
 			</p>
 			{post.data.upDate && ( /* && funciona como um "se": caso esse campo estiver vazio, não gera os <p>: */
 				<div id="update">
-					<p>atualizado: {post.data.upDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
+					<p> atualizado:
+						<time datetime={post.data.upDate.toISOString()}>
+						{post.data.upDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
+						</time>
+					</p>
 					<button type="button" aria-pressed="false">ver edições</button>
 				</div>
 			)}
-			{post.data.tags && (
+			{post.data.tags && post.data.tags.length > 0 && (
 				<p id="tags">
 					{post.data.tags.map( (tag) => (
 						<a href={`/${tag}`}>#{tag}</a>
@@ -74,13 +80,11 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 <style>
 	/* === PADRÃO: mobile-first (até 940px) === */
 	article {
-		display: grid;
 		width: 100%;
 		max-width: 600px;
 		margin-inline: auto; /* centraliza o article (inline: left + right) */
 		margin-top: 30px;
 		padding: 15px clamp(26px, 8vw, 48px); /* laterais: começa nos 26px, tem 8vw (viewport width) como ideal, e cresce até 48px; */
-		gap: 0;
 		background-color: var(--color-emphasis);
 		box-shadow: var(--shadow);
 	}
@@ -109,6 +113,10 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 			font-weight: bold;
 			border: 0;
 		}
+		header time {
+			margin-left: 0.4ch; /* dá espaço entre as datas e o texto */
+			white-space: nowrap;
+		} 
 		#update {
 			flex-wrap: wrap;
 			gap: 6px 16px;
@@ -201,16 +209,16 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 	}
 	/* === FOOTNOTES -> SIDENOTES === */
 	@container main-area (min-width: 780px) {
-		article { max-width: 820px; } /* alarga a folha para caber texto + coluna de notas */
-			
-		/* se NÃO tiver footnotes, mantém article estreito: */
-		article:not(:has(:global(.footnotes))) { max-width: 640px; }
-		/* se tiver footnotes: */
+		article { max-width: 640px; } /* largura padrão do article para quando o container aumenta */ 
+		
+		/* se tiver footnotes, alarga o article para caber as notas: */
+		article:has(:global(.footnotes)) { max-width: 820px; }
+		/* se tiver footnotes, altera o content: */
 		#content:has(:global(.footnotes)) {
 			position: relative;  /* content vira a referência de posição p/ a coluna das notas */
 			padding-right: 204px; /* 180px da largura das notas + 24px de respiro entre texto e nota */
 		}
-
+		
 		#content :global(.footnotes) {
 			position: absolute;
 			/* alinha com o padding padrão do content: */
@@ -262,61 +270,65 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 			hr.style.setProperty('--h1-height', `${h1.offsetHeight}px`);
 		}).observe(h1);
 	}
+
 	// === TRADUÇÃO: footnotes > notas === 
 	const footnoteLabel = document.querySelector('#footnote-label');
 	
 	if (footnoteLabel) {
 		footnoteLabel.textContent = 'notas';
 	}
+
 	//=== ALINHAMENTO: sidenotes ===
 	const content = document.querySelector('#content');
-	const listNotes = document.querySelector('#content .footnotes ol');
+	const notesList = document.querySelector('#content .footnotes ol');
 
-	function alinharSidenotes() {
-		if (!listNotes) return; // se o post não (!) tiver notas (se estiver vazio), encerra a função
-		
-		const notes = listNotes.querySelectorAll('li');
-		if (notes.length === 0) return; // se notes não tiver nenhum item, encerra a função
-		const notesOnSide = getComputedStyle(notes[0]).position === 'absolute'; // booleana que confere com o CSS aplicado no momento se a posição do primeiro item da lista (0) é "absolute" (se for, significa que @container está ativado/as notas estão ao lado)
-		
-		if (!notesOnSide) {
-			notes.forEach((note) => (note.style.top = ''));
-			return;
+	function notesToSide() {
+		// === validação; função só acontece se houver footnotes: ===
+		if (!content || !notesList) return; // o ! inverte o valor, o return encerra a função;
+
+		const notes = notesList.querySelectorAll('li'); //busca todas as notas dentro da lista
+		const notesOnSide =
+			notes.length > 0 && // se notes tiver ao menos um item:
+			getComputedStyle(notes[0]).position === 'absolute'; // booleana que confere com o CSS aplicado no momento se a posição do primeiro item da lista (0) é "absolute" (se for, significa que @container está ativado/as notas estão ao lado)
+
+		if (!notesOnSide) { // se as notas não (!) estiverem ao lado:
+			notes.forEach((note) => (note.style.top = '')); // limpa o valor "top" de cada nota
+			content.style.minHeight = ''; //garante que o content tenha uma altura mínima para comportar todas as notas
+			return; // encerra a função
 		}
-		const topList = listNotes.getBoundingClientRect().top; // recebe a distância entre o topo da janela e o topo da lista (top)
-		let limitDown = 0;
+
+		const topList = notesList.getBoundingClientRect().top; // recebe a distância entre o topo da janela e o topo da lista (top)
+		let limitDown = 0; //cria um limite vertical para que as notas não subam uma na outra;
 	
-	
-		notes.forEach((nota) => {
-			// Pega o link de retorno (ex: href="#user-content-fnref-1")
-			const linkVolta = nota.querySelector('a[data-footnote-backref]');
+		// === operação em si: ===
+		notes.forEach((note) => { // para cada <li>:
+			// guarda em linkBack o link de retorno ao texto:
+			const linkBack = note.querySelector('a[data-footnote-backref]');
+			// guarda o href do link: 
+			const href = linkBack?.getAttribute('href');
+			// pega do documento o elemento correspondente ao href e remove o '#'; se não existir, pega null:
+			const numberText = href ? document.getElementById(href.replace('#','')) : null;
 
-			// Remove o "#" para ficar só com o ID do número no texto
-			const idRef = linkVolta?.getAttribute('href')?.replace('#', '');
-			const numeroNoTexto = idRef ? document.getElementById(idRef) : null;
-
-			if (numeroNoTexto) {
-				// Calcula a distância exata do número no texto até o topo da lista
-				const alturaIdeal = numeroNoTexto.getBoundingClientRect().top - topList;
-
-				// Usa a altura ideal, ou empurra para baixo se bater na nota anterior
-				const alturaFinal = Math.max(alturaIdeal, limitDown);
-				nota.style.top = `${alturaFinal}px`;
-
-				// Atualiza o limite para a próxima nota (altura desta + 10px de respiro)
-				limitDown = alturaFinal + nota.offsetHeight + 10;
+			if (numberText) {
+				// Calcula a posição ideal do número no texto em relação ao topo da lista:
+				const idealHeight = numberText.getBoundingClientRect().top - topList;
+				// Usa a altura ideal ou empurra a nota para baixo se a altura bater na nota anterior:
+				const finalHeight = Math.max(idealHeight, limitDown);
+				// aplica ao estilo a posição final calculada:
+				note.style.top = `${finalHeight}px`;
+				// atualiza o limite para a próxima nota = altura atual+ altura da nota + 10px de respiro):
+				limitDown = finalHeight + note.offsetHeight + 10;
 			}
 		});
-	}
-
-	// Se o conteúdo e as notas existirem, observa qualquer mudança de tamanho
-	if (content && listNotes) {
-		// O mesmo ResizeObserver que você usou no h1 recalcula tudo ao redimensionar a tela
-		new ResizeObserver(alinharSidenotes).observe(content);
-
-		// Roda também assim que as fontes terminarem de carregar
-		document.fonts?.ready.then(alinharSidenotes);
+		
+		content.style.minHeight = `${limitDown + 52}px`; // garante, no desktop, que o content terá espaço suficiente para as notas
 	}
 	
+	if (content && notesList) { // se o conteúdo e as notas existirem:
+		// observa mudanças no tamanho e recalcula:
+		new ResizeObserver(notesToSide).observe(content);
+		// também recalcula depois que as fontes forem carregadas, por garantia:
+		document.fonts?.ready.then(notesToSide);
+	}
 
 </script>
