@@ -1,24 +1,24 @@
 ---
 
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getAllSortedPosts } from '../scripts/posts';
+
 import Base from '../layouts/Base.astro';
 import Postnav from '../components/Postnav.astro'
 import Comments from '../components/Comments.astro'
 
 // busca todos os posts e gera uma URL para cada um. o export permite que astro consiga chamar a  "getStaticPaths" de fora deste arquivo:
 export async function getStaticPaths() {
-	const textos = await getCollection('textos');
-	const desenhos = await getCollection('desenhos');
-	// reune as duas listas acima numa só (allPosts):
-	const allPosts = [ ...textos, ...desenhos ];
+	// chama a função criada em posts.js, espera ela ordenar toda a lista por data e a guarda em allPosts:
+	const allPosts = await getAllSortedPosts()
 	// return devolve "allPosts" [transformada pelo .map()] quando getStaticPaths é chamada; o map chama cada item da lista individualmente e o transforma em pacote de configuração para o astro, contendo duas "etiquetas" (params, props):
 	return allPosts.map((post) => ({
 		// para cada arquivo, chamado temporariamente pelo.map de "post, fabrica e devolve um pacote (valor) contendo a URL (params) e os dados do arquivo (em props)"
 		params: { id: post.id }, 
-		props: { post }, 
+		props: { post, allPosts }, 
 	}))
 }
-const { post } = Astro.props;
+const { post, allPosts } = Astro.props;
 const { Content } = await render(post); // render processa os markdowns para serem puxados pro html via <Content />; await espera a operação assíncrona ser concluída.
 const isDesenho = post.collection === 'desenhos'; // usada para definir o layout do post
 
@@ -66,28 +66,29 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 				<p>{post.data.description}</p>
 			</aside>
 		)}
-		
-		<footer>
-			<Postnav currentPost ={ post } />
-			<!-- post informa ao postnav qual é o exato post (item da lista) em que o leitor está no momento -->
-			<Comments />
-		</footer>
-
 	</article>
+	
+	<footer>
+		<Postnav currentPost={post} allPosts={allPosts} />
+		<!-- 'post' informa ao postnav qual é o post (item da lista) atual; 'allposts' entrega a lista de todos -->
+		<Comments />
+	</footer>
 	
 </Base>
 
 <style>
 	/* === PADRÃO: mobile-first (até 940px) === */
-	article {
+	article,
+	footer {
 		width: 100%;
 		max-width: 600px;
 		margin-inline: auto; /* centraliza o article (inline: left + right) */
-		margin-top: 30px;
 		padding: 15px clamp(26px, 8vw, 48px); /* laterais: começa nos 26px, tem 8vw (viewport width) como ideal, e cresce até 48px; */
 		background-color: var(--color-emphasis);
 		box-shadow: var(--shadow);
 	}
+	article { margin-top: 30px; }
+
 	/* === header === */
 	h1 { 
 		position: sticky;
@@ -202,6 +203,12 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 		aside { }
 	#layout-texto { }
 	*/
+	footer {
+		margin-top: 5px;
+		padding: 10px 0;
+		border-top: 2px dashed color-mix(in srgb, var(--color-main) 25%, transparent);
+		background-color: none;
+	}
 	
 	/* === DESKTOP: a partir de 940px === */
 	@media (min-width: 940px) {
@@ -209,7 +216,8 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 	}
 	/* === FOOTNOTES -> SIDENOTES === */
 	@container main-area (min-width: 780px) {
-		article { max-width: 640px; } /* largura padrão do article para quando o container aumenta */ 
+		article,
+		footer { max-width: 640px; } /* largura padrão do article para quando o container aumenta */ 
 		
 		/* se tiver footnotes, alarga o article para caber as notas: */
 		article:has(:global(.footnotes)) { max-width: 820px; }
@@ -284,8 +292,6 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 
 	function notesToSide() {
 		// === validação; função só acontece se houver footnotes: ===
-		if (!content || !notesList) return; // o ! inverte o valor, o return encerra a função;
-
 		const notes = notesList.querySelectorAll('li'); //busca todas as notas dentro da lista
 		const notesOnSide =
 			notes.length > 0 && // se notes tiver ao menos um item:

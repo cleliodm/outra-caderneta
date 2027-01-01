@@ -1,4 +1,76 @@
 ---
-const { currentPost } = Astro.props; 
+
+import { getNeighborPosts } from '../scripts/posts';
+
+const { currentPost, allPosts } = Astro.props; 
+
+// vizinhos da mesma categoria:
+const currentCategory = currentPost.data.category;
+const categoryPosts = allPosts.filter( (p) => p.data.category === currentCategory );
+const categoryNav = getNeighborPosts(categoryPosts, currentPost);
+// vizinhos gerais:
+const allNav = getNeighborPosts(allPosts, currentPost);
 
 ---
+<nav aria-label="navegação entre posts">
+    
+    <!-- === POR CATEGORIA === -->
+    { (categoryNav.newer || categoryNav.older) && ( /* '||' = ou; '&&' então; "existe post mais recente ou post mais antigo?" */
+        
+        <div class="nav-row category-nav">
+            
+            <div class="nav-item newer">
+                {categoryNav.newer && (
+                    <a href={ `/${categoryNav.newer.id}` }>
+                        <span class="label"><strong>{currentCategory}</strong> mais recente: </span>
+                        <span class="title"> {categoryNav.newer.data.title}</span>
+                    </a>
+                )}
+            </div>
+            
+            <div class="nav-item older">
+                {categoryNav.older && (
+                    <a href={ `/${categoryNav.older.id}` }>
+                        <span class="label"><strong>{currentCategory}</strong> mais antigo: </span>
+                        <span class="title">{categoryNav.older.data.title}</span>
+                    </a>
+                )}
+
+            </div>
+        </div>
+    )}
+
+    <!-- === TODOS OS POSTS === -->
+    { (allNav.newer || allNav.older) && (
+        
+        <div class="nav-row all-nav">
+            
+            <div class="nav-item newer">
+                {allNav.newer && (
+                    <a href={ `/${allNav.newer.id}` }>
+                        <span class="label">post mais recente: </span>
+                        <span class="title"> {allNav.newer.data.title}</span>
+                    </a>
+                )}
+            </div>
+            
+            <div class="nav-item older">
+                {allNav.older && (
+                    <a href={ `/${allNav.older.id}` }>
+                        <span class="label">post mais antigo: </span>
+                        <span class="title">{allNav.older.data.title}</span>
+                    </a>
+                )}
+
+            </div>
+        </div>
+    )}
+</nav>
+
+<style>
+
+</style>
+
+<script>
+
+</script>

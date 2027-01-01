@@ -6,9 +6,9 @@ import Subscribe from "../components/Subscribe.astro";
 // busca os posts de textos e desenhos e reúne em allPosts:
 const textos = await getCollection('textos');
 const desenhos = await getCollection('desenhos');
-const allPosts = [ ...textos, ...desenhos ];
+const allPosts = [...textos, ...desenhos];
 // extrai as tags (pode vir vazio, "|| []"), remove duplicadas (Set) e ordena algabeticamente (sort):
-const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].sort();
+const allTags = [...new Set(allPosts.flatMap( (post) => post.data.tags || [] )) ].sort();
 
 ---
 
@@ -31,7 +31,7 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].s
             <a href="/ficcao">ficção</a>
             <a href="/blog">blog</a>
             <a href="/blogroll">blogroll</a>
-			<a href="/galera">galeria</a>
+			<a href="/galeria">galeria</a>
         </nav>
     </div>
     
