@@ -9,7 +9,7 @@ import Subscribe from "../components/Subscribe.astro";
     
     <hr />
     
-    <Subscribe />
+    <Subscribe id="subscribe-footer" />
 
 </footer>
 
@@ -23,7 +23,7 @@ import Subscribe from "../components/Subscribe.astro";
         gap: 1.5rem;
         text-align: right;
    	    background-color: var(--color-emphasis);
-        border-block:2px dashed color-mix(in srgb, var(--color-main) 25%, transparent); /* mistura duas cores: cor1 %-da-cor1, cor2 */
+        border-block: 2px dashed color-mix(in srgb, var(--color-main) 25%, transparent); /* mistura duas cores: cor1 %-da-cor1, cor2 */
     }
     footer p {
         align-self: flex-end;
@@ -33,7 +33,7 @@ import Subscribe from "../components/Subscribe.astro";
     hr {
         width: 100%;
         border: none;
-        border-top: 1px dashed var(--color-main);
+        border-top: var(--border-dotted);
     }
     /* === TELAS MÉDIAS: acima de 618px: ===
     @media (min-width: 618px) { } */

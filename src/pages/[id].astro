@@ -69,9 +69,10 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 	</article>
 	
 	<footer>
+		<Comments />
+
 		<Postnav currentPost={post} allPosts={allPosts} />
 		<!-- 'post' informa ao postnav qual é o post (item da lista) atual; 'allposts' entrega a lista de todos -->
-		<Comments />
 	</footer>
 	
 </Base>
@@ -82,13 +83,15 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 	footer {
 		width: 100%;
 		max-width: 600px;
-		margin-inline: auto; /* centraliza o article (inline: left + right) */
-		padding: 15px clamp(26px, 8vw, 48px); /* laterais: começa nos 26px, tem 8vw (viewport width) como ideal, e cresce até 48px; */
+		margin-inline: auto; /* centraliza o article e o footer (inline: left + right) */
 		background-color: var(--color-emphasis);
 		box-shadow: var(--shadow);
 	}
-	article { margin-top: 30px; }
-
+	article {
+		margin-top: 30px;
+		padding: 15px clamp(26px, 8vw, 48px); /* laterais: começa nos 26px, tem 8vw (viewport width) como ideal, e cresce até 48px */
+	}
+	
 	/* === header === */
 	h1 { 
 		position: sticky;
@@ -134,7 +137,7 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 			#update button:hover {	
 			color: var(--color-a-internal);
 			background-color: var(--color-emphasis3);
-			border: 2px dashed var(--color-emphasis2);
+			border: var(--border-dashed1);
 			}
 		#tags {
 			flex-wrap: wrap;
@@ -161,7 +164,7 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 		width: 100%;
 		margin: 0;
 		border: none;
-		border-bottom: 1px solid var(--color-main);
+		border-bottom: var(--border-solid);
 	}
 	/* === content ===
 		como o <Content /> vem de outro arquivo (.md), é preciso usar :global() para o que estiver dentro dele */
@@ -173,9 +176,9 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 	}
 	/* para o bloco inteiro do footnotes (gerado pelo astro): */
 	#content :global(.footnotes) {
-		padding: 18px 0;
+		padding: 20px 0;
 		margin: 4px 0 2px 0;
-		border-top: 1px solid var(--color-main);
+		border-top: var(--border-solid);
 	}	
 		/* o h2 das footnotes: */
 		#content :global(#footnote-label) { margin-bottom: 1rem; }
@@ -204,12 +207,15 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 	#layout-texto { }
 	*/
 	footer {
-		margin-top: 5px;
-		padding: 10px 0;
-		border-top: 2px dashed color-mix(in srgb, var(--color-main) 25%, transparent);
+		display: flex;
+		flex-direction: column;
+		padding-block: 28px;
+		/* padding lateral fica por conta de cada filho */
+		gap: 46px;
 		background-color: none;
+		border-top: var(--border-dashed1)
 	}
-	
+
 	/* === DESKTOP: a partir de 940px === */
 	@media (min-width: 940px) {
 		article { margin-top: 65px; } /* respiro superior do article */
@@ -217,16 +223,17 @@ const isDesenho = post.collection === 'desenhos'; // usada para definir o layout
 	/* === FOOTNOTES -> SIDENOTES === */
 	@container main-area (min-width: 780px) {
 		article,
-		footer { max-width: 640px; } /* largura padrão do article para quando o container aumenta */ 
+		footer { max-width: 640px; } /* largura padrão do article e do footer para quando o container aumenta */ 
 		
-		/* se tiver footnotes, alarga o article para caber as notas: */
-		article:has(:global(.footnotes)) { max-width: 820px; }
+		/* se tiver footnotes, alarga o article e o footer para caber as notas: */
+		article:has(:global(.footnotes)),
+		article.has(>global(.footnotes)) + footer { max-width: 820px; } /* '+' = 'imediamante depois de'; estiliza o segundo elemento, e apenas se ele vier logo abaixo
+		
 		/* se tiver footnotes, altera o content: */
 		#content:has(:global(.footnotes)) {
 			position: relative;  /* content vira a referência de posição p/ a coluna das notas */
 			padding-right: 204px; /* 180px da largura das notas + 24px de respiro entre texto e nota */
 		}
-		
 		#content :global(.footnotes) {
 			position: absolute;
 			/* alinha com o padding padrão do content: */

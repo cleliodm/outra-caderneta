@@ -1,0 +1,143 @@
+---
+
+---
+<section>
+    <h2>comentários</h2>
+    
+    <ol id="comments-list">
+
+    </ol>
+    
+    <form id="comment-form" aria-label="deixar seu comentário">
+
+        <label for="comment-name">nome: </label>
+        <input type="text" id="comment-name" name="name" required />
+        
+        <label for="comment-email">e-mail <span>(não fica visível)</span>: </label>
+        <input type="email" id="comment-email" name="email" required />
+
+        <label for="comment-blog">seu blog/site <span>(opcional)</span>: </label>
+        <input type="url" id="comment-blog" name="blog" placeholder="https://" />
+        
+        <label for="comment-text">comentário: </label>
+        <textarea id="comment-text" name="text" required></textarea>
+        
+        <div id="comment-send">
+        <button type="submit" id="comment-button">
+            enviar
+        </button>
+        <p> (sujeito a aprovação)</p>
+        </div>
+
+    </form>
+
+</section>
+
+<style>
+
+    /* === PADRÃO: mobile first (até 520px) === */
+    section,
+    #comments-list,
+    #comments-list :global(li) {
+        display: flex;
+        flex-direction: column;
+    }
+    section {
+        padding-inline: clamp(26px, 8vw, 48px); /* laterais: começa nos 26px, tem 8vw (viewport width) como ideal, e cresce até 48px */
+        gap: 20px;
+    }
+    #comments-list {
+        list-style: none;
+        gap: 18px;
+        border-bottom: var(--border-dotted);
+    }
+        #comments-list :global(li) {
+        gap: 6px;
+        padding-bottom: 16px;
+    }
+    #comment-form {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        max-width: 520px;
+        gap: 4px 14px;
+        align-self: center;
+    }
+        #comment-form label { font: normal 0.85rem/1.5 var(--font-a); }
+            #comment-form label span {
+                font-size: 0.75rem;
+                opacity: 0.7;
+            }
+        #comment-form input + label,
+        #comment-form textarea + label { margin-top: 6px; }
+
+        #comment-form input,
+        #comment-form textarea {
+            flex: none; /* anula o flex 1 1 0 global */
+            width: 100%;
+            padding: 8px;
+            font: normal 0.95rem/1.3 var(--font-p);
+            border: 2px solid transparent;
+        } 
+        #comment-form input:focus,
+        #comment-form textarea:focus {
+            outline: none;
+		    border: var(--border-dashed1);
+        }
+        #comment-form textarea {
+            min-height: 200px;
+            resize: vertical; 
+        }
+    #comment-send {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 10px;
+        gap: 16px;
+    }
+        #comment-send p {
+            font: normal 0.75rem/1.5 var(--font-a);
+            opacity: 0.7;
+        }
+        #comment-button {
+            max-width: 90px;
+            color: var(--color-emphasis);
+            background-color: var(--color-main);
+        }
+            #comment-button:hover {
+                color: var(--color-emphasis2);
+                background-color: var(--color-emphasis3);
+                border: var(--border-dashed2);
+            }
+    
+    /* === TELAS MÉDIAS: a partir de 520px === */
+
+    @media (min-width: 520px) {
+        #comment-form { grid-template-columns: 1fr 1fr; }
+        
+        label[for="comment-name"], /* seleciona especificamente a label que tem esse atributo interno */
+        #comment-name { grid-column: 1; }
+
+        label[for="comment-email"],
+        #comment-email {
+            grid-column: 2;
+        }
+        label[for="comment-name"],
+        label[for="comment-email"] {
+            grid-row: 1;
+            margin-top: 0; /* anula o margin-top que separa as linhas no padrão mobile */
+            align-self: end;
+        }
+        #comment-name,
+        #comment-email { grid-row: 2; }
+
+        label[for="comment-blog"],
+        #comment-blog,
+        label[for="comment-text"],
+        #comment-text,
+        #comment-send { grid-column: 1 / -1; }
+    }
+</style>
+
+<script>
+
+</script>

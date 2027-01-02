@@ -52,7 +52,8 @@ const allTags = [...new Set(allPosts.flatMap( (post) => post.data.tags || [] )) 
     
     <div id="tag-wrapper">
         <button id="tag-button" type="button" aria-label="lista de tags" aria-expanded="false" aria-controls="tag-list"> <!--  label diz o que é, expanded informa se está open e controls refere o que ele controla -->
-            por tags 
+            por assunto
+			<span class="material-symbols-outlined chevron" aria-hidden="true">keyboard_arrow_down</span>  
         </button>
 
         <ul id="tag-list"> 
@@ -64,7 +65,7 @@ const allTags = [...new Set(allPosts.flatMap( (post) => post.data.tags || [] )) 
         </ul>
     </div>
 
-	<Subscribe />
+	<Subscribe id="subscribe-header" />
 </header>
 
 <style>

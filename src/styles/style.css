@@ -33,6 +33,11 @@ seletores personalizados:
 	--font-a: "Geist Mono", Courier, monospace;
 	--font-notes: Arial, Verdana, Helvetica, sans-serif;
 
+	--border-solid: 1px solid color-mix(in srgb, var(--color-main) 80%, transparent); 
+	--border-dashed1: 2px dashed color-mix(in srgb, var(--color-main) 40%, transparent);
+	--border-dashed2: 2px dashed color-mix(in srgb, var(--color-bkg) 50%, transparent);
+	--border-dotted: 2px dotted color-mix(in srgb, var(--color-main) 30%, transparent);
+
 	--shadow: 0px 1px 4px #0000002f; /* desl. horiz., desl. vert., embaçamento */
 }
 body { /* seletor universal p/ todos os elementos do body */
@@ -156,7 +161,7 @@ button {
 	button:hover {
 		color: var(--color-emphasis);
 		background-color: var(--color-emphasis2);
-		border: 2px dashed var(--color-bkg);
+		border: var(--border-dashed2);
 	}
 input {
 	flex: 1 1 0; /* -grow, -shrink, -basis */
@@ -164,6 +169,10 @@ input {
 	height: 30px;
 	border: 2px transparent;
 }
+	input:focus {
+		outline: none;
+		border: var(--border-dashed1);
+	}
 
 /* =========== LINKS =========== */
 /* padrão, internos: */

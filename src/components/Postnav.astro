@@ -12,63 +12,101 @@ const categoryNav = getNeighborPosts(categoryPosts, currentPost);
 const allNav = getNeighborPosts(allPosts, currentPost);
 
 ---
+
 <nav aria-label="navegação entre posts">
     
     <!-- === POR CATEGORIA === -->
     { (categoryNav.newer || categoryNav.older) && ( /* '||' = ou; '&&' então; "existe post mais recente ou post mais antigo?" */
         
-        <div class="nav-row category-nav">
+        <div class="category-nav">
             
-            <div class="nav-item newer">
-                {categoryNav.newer && (
-                    <a href={ `/${categoryNav.newer.id}` }>
-                        <span class="label"><strong>{currentCategory}</strong> mais recente: </span>
-                        <span class="title"> {categoryNav.newer.data.title}</span>
-                    </a>
-                )}
-            </div>
-            
-            <div class="nav-item older">
+            <div class="category-older">
                 {categoryNav.older && (
                     <a href={ `/${categoryNav.older.id}` }>
-                        <span class="label"><strong>{currentCategory}</strong> mais antigo: </span>
+                        <span class="label">«&nbsp;<strong>{currentCategory}</strong> anterior: </span>
                         <span class="title">{categoryNav.older.data.title}</span>
                     </a>
                 )}
 
             </div>
-        </div>
-    )}
-
-    <!-- === TODOS OS POSTS === -->
-    { (allNav.newer || allNav.older) && (
-        
-        <div class="nav-row all-nav">
             
-            <div class="nav-item newer">
-                {allNav.newer && (
-                    <a href={ `/${allNav.newer.id}` }>
-                        <span class="label">post mais recente: </span>
-                        <span class="title"> {allNav.newer.data.title}</span>
+            <div class="category-newer">
+                {categoryNav.newer && (
+                    <a href={ `/${categoryNav.newer.id}` }>
+                        <span class="label"><strong>{currentCategory}</strong> seguinte:</span>
+                        <span class="title">{categoryNav.newer.data.title}&nbsp;»</span>
                     </a>
                 )}
             </div>
-            
-            <div class="nav-item older">
+
+        </div>
+    )}
+         <hr />    
+    <!-- === TODOS OS POSTS === -->
+    { (allNav.newer || allNav.older) && (
+        
+        <div class="posts-nav">
+                     
+            <div class="posts-older">
                 {allNav.older && (
                     <a href={ `/${allNav.older.id}` }>
-                        <span class="label">post mais antigo: </span>
+                        <span class="label">«&nbsp;<strong>post</strong> anterior: </span>
                         <span class="title">{allNav.older.data.title}</span>
                     </a>
                 )}
 
             </div>
+
+            <div class="posts-newer">
+                {allNav.newer && (
+                    <a href={ `/${allNav.newer.id}` }>
+                        <span class="label"><strong>post</strong> seguinte:</span>
+                        <span class="title">{allNav.newer.data.title}&nbsp;»</span>
+                    </a>
+                )}
+            </div>
+
         </div>
     )}
 </nav>
 
 <style>
+    nav {
+        width: 100%;
+        padding-inline: 30px;
+    }
 
+    .category-nav,
+    .posts-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: start; /* alinha pela primeira linha de texto =/= do end que alinha pela margem de baixo */
+        gap: 30px;
+    }
+    hr {
+        border: 0;
+        border-top: var(--border-dotted);
+        margin-block: 10px;
+    }
+        /* .category-older,
+        .posts-older {  } */
+        
+        .category-newer,
+        .posts-newer { text-align: right; }
+        
+    .label,
+    .title {
+        font-size: 0.85rem;
+    }
+    .label { 
+        display: inline-block;
+        margin-right: 0.8ch; /* espaço entre o texto e o título */
+        text-decoration: inherit;
+        white-space: nowrap;
+    }
+    .title {
+        font-style: italic;
+    }
 </style>
 
 <script>

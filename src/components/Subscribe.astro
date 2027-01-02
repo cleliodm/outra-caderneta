@@ -1,14 +1,13 @@
 ---
-
+const { id } = Astro.props; // para receber a id do footer ou do header
 ---
 <!-- seção aparece no HEADER se a tela for maior que 940px, no FOODER se a tela for menor -->
 
 <div class="subscribe-div">
-    <p class="subscribe-text">receba atualizações por e-mail (sem spam, juro):</p>
-    
-    <form class="subscribe-form" action="#" method="post" autocomplete="off">
-        <input type="email" name="email" placeholder="digite seu e-mail" aria-label="digite seu e-mail" required/>
-        <button type="submit" aria-label="assinar">assinar</button>
+    <label for={id}>receba atualizações por e-mail (sem spam, juro):</label>
+    <form action="#" method="post" autocomplete="off">
+        <input type="email" id={id} name="email" placeholder="digite seu e-mail" required/>
+        <button type="submit">assinar</button>
     </form>
 
     <div class="rss-div">
@@ -27,29 +26,31 @@
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: flex-end;
-        gap: 8px;
+        gap: 10px;
     }
-    .subscribe-div p { text-align: right; }
+        .subscribe-div label,
+        .subscribe-div p { text-align: right; }
 
-    .subscribe-form {
-        display: flex;
-        wrap: nowrap;
-		width: 100%;
-		max-width: 420px;
-		align-self: end;
-    }
-        .subscribe-form button,
+        .subscribe-div label { font: normal 0.95rem/1.5 var(--font-p); }
+
+        .subscribe-div form {
+            display: flex;
+            align-self: end;
+            width: 100%;
+            max-width: 420px;
+        }
+        .subscribe-div button,
         .rss-div a {
             color: var(--color-emphasis);
             background-color: var(--color-main);
             border: 2px solid transparent;
-	        border-radius: 0;
+            border-radius: 0;
         }
-            .subscribe-form button:hover,
+            .subscribe-div button:hover,
             .rss-div a:hover {
                 color: var(--color-emphasis2);
 		        background-color: var(--color-emphasis3);
-                border: 2px dashed var(--color-emphasis2);
+                border: var(--border-dashed2);
             }
     .rss-div {
         display: inline-flex;
@@ -67,22 +68,19 @@
     /* === DESKTOP (a partir de 940px) === */
     @media (min-width: 940px) {
             .subscribe-div {
-                flex-direction: column;
                 justify-content: flex-start;
                 padding-top: 22px;
             }
-            .subscribe-form button,
+            .subscribe-div button,
             .rss-div a {
                 color: var(--color-main);
 	            background-color: var(--color-emphasis);
-                border: 2px solid transparent;
-	            border-radius: 0;
             }
-                .subscribe-form button:hover,
+                .subscribe-div button:hover,
                 .rss-div a:hover {
                     color: var(--color-emphasis);
 		            background-color: var(--color-emphasis2);
-		            border: 2px dashed var(--color-bkg);
+		            border: var(--border-dashed2);
                 }
     }
 </style>
